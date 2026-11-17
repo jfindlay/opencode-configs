@@ -55,14 +55,40 @@ records what is measured). Version labels name the runtime of the observation.
   punctuation, em-dash usage, sentence-case headings); register by doc type (narrative prose for
   design docs, bullet density for reference docs).
 
-## Theme: agent hierarchy (needs a name)
+## Theme: boundaries (how agents and sessions compose)
 
-How primary agents, subagents, orchestrators, and autonomous chains compose; currently spread across
-`AGENTS.md`, the `multisession` skill, and the agent definitions. Open questions:
+Working hypothesis, derived from the current config and not yet exercised on non-code work. Agents,
+skills, dispatches, and sessions compose as boundaries along separate dimensions, each fixed by a
+different mechanism: an agent definition fixes tier, authority, and function; a skill carries
+methodology; a dispatch prompt carries scope; a session fixes lifetime. The `multisession` skill is
+not a second axis: it owns the lifetime, acceptance, and workspace rows. A new agent is warranted by
+a different tier, permission envelope, or conflicting posture; different knowledge is a skill.
 
-- Is "hierarchy" the right framing, or "ecology", "topology", "composition"?
-- How does it relate to the `multisession` skill (how sessions compose; probably an orthogonal axis)?
-- What promotes into `AGENTS.md` (operational rule) vs. the skill (durable reference) vs. stays here?
+| Dimension | Fixed by | Owner | State | Pressed on by |
+|---|---|---|---|---|
+| Lifetime | session or fork | `rationale.md`; `planning.md` (Sizing) | named | context-fill hook; session economics report |
+| Tier | agent `model:` pin | `AGENTS.md` (Model tiers) | named | none |
+| Authority | permission rules | `opencode.json`; agent frontmatter | named, scattered; PLAN section ownership is prose only | handoff contracts; open follow-ups on edit and shell policy |
+| Function (produce, observe, check, adjudicate, record, dispatch) | agent prompt body | agent definitions | in use, unnamed | review-unit pilot: investigator and reviewer stages |
+| Independence | fresh context; driver reruns gates; model family | `execution.md`; `agents/verify.md`; `AGENTS.md` | partly named | review-unit pilot: adequate independent review |
+| Acceptance kind | gates | `execution.md`; `planning.md` (Evidence follows the deliverable) | code only | review-unit pilot |
+| Workspace (single writer, clean tree) | preflight; worker hygiene | `execution.md` | implicit | review-unit pilot: cross-repository handoff |
+| Confidentiality (what may be stored where) | read rules | `opencode.json` | unnamed, no owner | review-unit pilot: evidence kept out of this repo |
+| Reversibility | push deny; `@git-editor`; stash rules | `opencode.json`; `AGENTS.md`; `execution.md` | unnamed, covered | none |
+
+**Use.** An idea names the row it presses on. A row under repeated pressure is the candidate for
+promotion or a new mechanism; a proposal that fits no row is a new dimension or out of scope. The
+review-unit pilot is `docs/PLAN.md`.
+
+Open:
+
+- Are the rows independent? Tier, authority, and function move together for `@committer`; a row
+  that never varies on its own is not a dimension.
+- What promotes into `AGENTS.md` (rule), what into the skill (reference), and what stays here?
+- Does a non-code arc add a row or only new values in existing rows? The pilot is the first test.
+- Confidentiality has no owner.
+
+Gate: the review-unit pilot has returned its friction record.
 
 ### Idea: formalize orchestrator–subagent handoff contracts
 

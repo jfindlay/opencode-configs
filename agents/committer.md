@@ -1,5 +1,5 @@
 ---
-description: "[jf] Forward-commit primitive: stages a named fileset (whole paths) and makes one new commit, using a supplied message verbatim or drafting one. STAGING MODE strict (default) refuses any other dirty path; exact commits only the named paths. Refuses on drift, empty candidate, secrets, bad message, or hook failure; never rewrites history."
+description: "[jf] For chain drivers only (a human's \"commit\" is done directly, not through this agent). Forward-commit primitive: stages a named fileset (whole paths) and makes one new commit, using a supplied message verbatim or drafting one. STAGING MODE strict (default) refuses any other dirty path; exact commits only the named paths. Refuses on drift, empty candidate, secrets, bad message, or hook failure; never rewrites history."
 mode: subagent
 model: anthropic/claude-haiku-5-5
 permissions:

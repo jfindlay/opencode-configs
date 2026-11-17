@@ -25,8 +25,8 @@ without compaction.
 irreducible floor and four downward pressures. Inputs 3 and 4 (cost of being wrong) are the same
 lens that routes tier, so commit-size tuning and tier routing are one decision at two levels: high
 cost-of-wrong pulls toward smaller commits and higher-tier review for the same reason. Input 5 (test
-quality) is load-bearing: tests are the inner control loop, so a weak suite cannot safely carry dense small commits however much the other inputs want
-them.
+quality) is load-bearing: tests are the inner control loop, so a weak suite cannot safely carry
+dense small commits however much the other inputs want them.
 
 **Comparability.** Measurement-shaped work has a second floor: the measured environment can drift
 between sessions in ways the plan cannot detect and the inner loop cannot catch. The drift is
@@ -40,6 +40,25 @@ token sum); integrity is the qualitative question of whether reasoning still tra
 facts, which no number replaces. Each stays distinct. There is no universal threshold: a warning
 prompts reassessment, not a verdict that the session was run wrong, and measuring is cheap and
 orthogonal to any response mechanism.
+
+## What the boundaries divide
+
+The workflow serves one principal with one intent. No boundary separates owners, teams, or domains
+of expertise: every implementation row goes to the same generalist worker, and roles differ only in
+tier (cost of being wrong), authority (who may commit or adjudicate), and independence (a gate or
+adjudicator that has not seen the reasoning it checks). Rows divide *time*: each is a lifetime for
+working memory, bounded so per-turn cost cannot compound without limit and reasoning does not
+outlive the facts it was verified against. Arguments about specialist sprawl do not bear on this
+graph; arguments about lossy handoffs bear on every edge of it.
+
+**Forgetting is the purpose, placed where it is cheapest.** A session boundary discards working
+context deliberately, so what a later reader needs must be carried by something that survives: the
+tree, the tests, the frozen contracts, the report, the digest. A green commit is where the tree
+carries the most and prose the least, which is why unit, commit, and context align there and why an
+in-flight handoff is the expensive case. Whether one intermediate observation will matter later
+cannot be known when it is made, so a lifetime fixed in advance replaces item-by-item retention. A
+handoff is adequate when the next authorized unit can proceed from it, not when it preserves
+everything the session learned.
 
 ## Two frames
 
@@ -188,8 +207,8 @@ legitimate in a crypto library, `\bS4\b` as a session id is not.
 
 **Claim verification is not annealing.** A coordinate denylist catches leaked planning vocabulary,
 not obsolete assertions in ordinary domain language: a claim that new tests refute can survive in
-unchanged prose that no grep pattern or changed line touches. The cost is semantic review, so it is limited to claims the sub-track affected and adds no verdict, phase, or
-loop.
+unchanged prose that no grep pattern or changed line touches. The cost is semantic review, so it is
+limited to claims the sub-track affected and adds no verdict, phase, or loop.
 
 **Line length** is deferred because re-engaging a spent session to rewrap a few lines re-reads and
 re-bills its whole history for a cosmetic change. A plan that stayed clean pays nothing for the
@@ -213,6 +232,29 @@ do not slot them into a free evening. A ~70–90 session project is often a 3–
 4–6 sub-tracks of 10–15 sessions, and 2–4 cross-track integration sessions, constrained more by the
 user's focus time than by throughput: session count is the scope metric, sessions per week the
 schedule metric, and their product the schedule estimate.
+
+## Where the defences give out
+
+Descriptions, not procedures: nothing here is a stop, a trigger, or a licence to deviate.
+
+- **Residual nothing carries.** A boundary loses what neither the tree nor the written record
+  holds: rejected approaches and why, an observation whose relevance appears only after a later
+  discovery, uncertainty flattened into a confident summary. A worker reports what it recognized as
+  significant, and neither the driver nor a juncture reading the digest can see an omission. Gates
+  check behaviour, so the loss is silent; it shows only downstream, as reconstruction, a dead end
+  walked twice, or a fix worker re-deriving what the implementer knew.
+- **Work whose product is not in the tree.** A finding, a measurement, a review conclusion, or a
+  negative result has no such point of maximal externalization. The commit boundary is then
+  packaging, and what is easy to commit can stand in for the obligation that was owed.
+- **Lifetimes fixed before the work is understood.** Sharding predicts where reasoning will come to
+  rest. Exploratory or intricately coupled work finds its units while doing them, and a boundary
+  placed in advance can cut reasoning that is still live.
+- **The framework's own weight.** Each exception adds states, interactions, and recovery paths that
+  no gate measures. The workflow covers a deliberately narrow class of work; outside it the honest
+  outcome is a stop, not another mechanism.
+- **Calibration against a moving model.** The calibration figures reflect the models they were
+  observed on. A stronger model both holds more in one context and reconstructs more from less, so
+  the direction the optimum moves is not known in advance.
 
 ## Open design
 

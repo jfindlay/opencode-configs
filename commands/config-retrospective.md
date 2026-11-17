@@ -17,6 +17,10 @@ Every finding is scored against one bar:
 - **Minimal content.** Is every section necessary? Verbose ceremony and re-derivable exposition are
   cut candidates.
 - **Coherent disposition.** Right content in the right file; load rules accurate; register clean.
+- **Execution simplicity.** Does each dispatch, handoff, gate, and recovery branch earn its place?
+  Weigh its concrete purpose against runtime cost, interactions, and maintenance. Prefer simplifying
+  an existing path to adding exception machinery; preserve necessary authority and evidence
+  boundaries.
 
 Telemetry is evidence *for* this lens, not an end in itself — usage/config divergence (a command
 never run, a permission rule that never fires) is the signal; simplicity is the verdict.

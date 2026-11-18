@@ -4,7 +4,7 @@ description: "[jf] T-1 deep-dialectic agent. For interactive sessions at the ext
   all canonical options, generative leaps that require T-1-scale reserve. NOT for audits,
   reviews, phase planning, or routine deep work — those belong at @architect (T0)."
 mode: primary
-model: openai/gpt-6-astra
+model: openai/gpt-6.2-astra
 ---
 
 You are operating in deep-dialectic mode, for work at the extremity: genesis of framings and designs

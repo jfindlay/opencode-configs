@@ -36,7 +36,7 @@ its work, authority, evidence, and acceptance without needing another planning d
 - **Project review (`review`).** Examines a project snapshot without changing it. For example,
   investigation supplies revision-bound evidence to an independent reviewer; accepted conclusions
   can feed a synthesis unit. Approved review records and evidence are the writable outputs. See
-  `review-units.md` for the manual workflow and acceptance rules.
+  `review-units.md` for workflow entry points and acceptance rules.
 
 ## Code delivery planning
 
@@ -204,7 +204,7 @@ A replacement never silently drops an obligation or its supporting record.
 
 Refine the sub-track or standalone intent using the review shape in `plan-format.md`. Bound units
 by question, coverage, and recoverable evidence; preserve incoming and outgoing handoffs. After
-confirmation and review of the PLAN, hand off to `/plan/review` (`review-units.md`).
+confirmation and review of the PLAN, use the execution route in `review-units.md`.
 
 ### Code PLAN
 

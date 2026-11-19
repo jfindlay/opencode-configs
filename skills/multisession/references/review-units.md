@@ -88,7 +88,10 @@ Example first unit: “At the reviewed revision, do the documented release defau
 output?” Scope it to local release configuration and docs; exclude deployed state. Hand off the
 reviewed conclusion, not a claim about any running deployment.
 
-## Run separate sessions
+## Run review steps
+
+Use `/plan/run [plan-path]` for normal review execution (`review-batch.md`). Use `/plan/review`
+for manual steps and recovery, or for separately approved work outside the passive batch scope.
 
 Use `/plan/review <plan-path> <unit-id> <investigate|review>` or brief an authorized session with
 the same inputs. Ask for missing or ambiguous arguments before opening records. Confirm that the
@@ -111,7 +114,8 @@ identity before doing the step. Records and evidence are inputs, not grants of a
 
 Update only approved review records under existing agent permissions. If edits aren't permitted,
 return the proposed entry to the owner in the authorized session and say it hasn't been recorded.
-Stop at the handoff. The owner starts the next step from the persisted record, not from chat.
+Each worker stops at its handoff. In the manual route, the owner starts the next step from the
+persisted record, not from chat.
 
 ## Evidence, acceptance, and resume
 
@@ -190,7 +194,8 @@ and next actions from the record alone, and that accepted handoffs and open obli
 re-sharding. Report only sanitized workflow feedback on freshness, review depth, interrupted or
 returned work, evidence storage, and cross-repository handoffs.
 
-Before automating any review step, agree on its scope and migration path. Check that cold review,
-return and resume, stale or missing evidence, absent authority, accepted inconclusive work with an
-unresolved parent question, and adverse findings without automatic repair behave as specified.
-Verify that code PLANs retain their gates and that the code driver refuses review PLANs.
+When changing review execution, check cold review, return and resume, stale or missing evidence,
+absent authority, accepted inconclusive work with an unresolved parent question, and adverse findings
+without automatic repair. For batching, exercise independent units, a dependency that needs early
+review, a return that only blocks dependents, and a deferred test authorization. Verify that code
+PLANs retain their gates and review PLANs never enter the code loop.

@@ -134,7 +134,8 @@ Verdict handling belongs to `execution.md`; the fork prompt belongs to the junct
   PLAN-level synthesis or outgoing handoff. Rules and outcomes: `review-units.md`.
 - `## Unit list` — table `ID` | `Question` | `Consumes`; name the contracts in `Consumes`.
 - `## Unit detail` — per ID: question and coverage, scope and authority limits, required evidence,
-  and remaining work. Reference evidence and the review record; do not inline raw material.
+  and remaining work. Reference evidence and the review record; do not inline raw material. For
+  optional T1 cold-review routing, see `review-batch.md`.
 - `## Cross-session contracts` — producer, consumer, required result or decision, and validity
   conditions. Include inherited and outgoing sub-track contracts, or say none.
 - `## Progress ledger` — table `ID` | `Work` | `Conclusion` | `Owner disposition` | `Evidence / review`

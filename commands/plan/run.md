@@ -1,18 +1,20 @@
 ---
-description: "[jf] Autonomously execute a sharded code PLAN through @plan-admin. Args: [plan-path] [may-reshard|halt-at-boundaries]; plan path defaults to docs/PLAN.md."
+description: "[jf] Execute a code or review PLAN through @plan-admin. Args: [plan-path] [may-reshard|halt-at-boundaries]; default: docs/PLAN.md."
 agent: plan-admin
 subagent: false
 ---
 
 # /plan/run
 
-Drive an already-sharded code PLAN to completion. This command executes; it does not shard (that is
+Drive an already-sharded PLAN to completion. This command executes; it does not shard (that is
 an interactive `@architect` task via `/plan/shard`). It runs the session as
 `@plan-admin`; the switch persists after the run, with no automatic switch-back.
 
 Arguments (`[plan-path] [may-reshard|halt-at-boundaries]`; plan path defaults to `docs/PLAN.md`):
 
 $ARGUMENTS
+
+Code-only flags:
 
 - `may-reshard`: an `additive-reshard` verdict may be honoured; a destructive one never is.
 - `halt-at-boundaries`: halt for human sign-off at every ◆ boundary and after every inflection
@@ -23,9 +25,5 @@ path needs edit authorization from the user before autonomous work begins; ask f
 
 ## Procedure
 
-Before any dispatch, load the `multisession` skill and read, from its base directory
-(`~/.config/opencode/skills/multisession/`), `references/execution.md`, `references/plan-format.md`,
-and `references/artifact-hygiene.md`. Follow `execution.md` with the arguments above. It names the
-triggers for `references/paired-units.md` (an `(F/C)` row or a recorded checkpoint) and
-`references/verification.md` (an explicit cadence declaration); read each only then. A dispatched
-worker never inherits these resources: every prompt carries what that worker needs.
+Load the `multisession` skill, `references/execution.md`, and `references/plan-format.md`.
+Follow the PLAN-kind routing in `execution.md` before any dispatch.

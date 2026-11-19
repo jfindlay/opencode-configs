@@ -1,10 +1,20 @@
 # Execution: running a sharded PLAN
 
-Procedure for `@plan-admin`. Input is the caller-supplied command arguments:
-`[plan-path] [may-reshard|halt-at-boundaries]`. Read `plan-format.md` (shapes, statuses, verdicts)
-and `artifact-hygiene.md` (REGISTER block, anneal and boundary procedures) before the first
-dispatch. Load `paired-units.md` and `verification.md` only on the triggers named below. Plans with
-no `(F/C)` row and no declared cadence never need either.
+## Bind and route the PLAN
+
+Use the first path-like argument as the PLAN; default to `docs/PLAN.md`. Ask which if several
+sharded plans exist and no path was named. The remaining arguments are code-only run flags. For a
+private or known review record, confirm the path and session are approved before reading. Determine
+the campaign kind from the PLAN header (`plan-format.md`) before reading evidence, discovering
+verification commands, writing, or dispatching.
+
+- **Review:** reject code-only flags. Load `review-units.md` and `review-batch.md` and follow the
+  batch procedure instead of the code loop below.
+- **Code:** follow the code loop below. Read `artifact-hygiene.md` before the first dispatch; load
+  `paired-units.md` and `verification.md` only on the triggers named below. An unmarked PLAN must
+  meet the code preconditions.
+- **Other:** refuse unknown or conflicting declarations. For `# Project assessment (manual)`, use
+  the migration guidance in `review-units.md` before running.
 
 ## Roles and invariants
 
@@ -31,12 +41,7 @@ no `(F/C)` row and no declared cadence never need either.
 
 ## Preflight (once, before the loop)
 
-1. **Bind PLAN.** The first path-like token (ending `.md` or any explicit path) of the arguments is
-   PLAN; default `docs/PLAN.md`. Remaining tokens are run flags. Ask which if several sharded plans
-   exist and none was named. Apply the campaign kind declaration in `plan-format.md` before VERIFY
-   discovery, writes, or dispatch. Refuse review and point to `/plan/review`; for older records
-   titled `# Project assessment (manual)`, refuse and point to migration in `review-units.md`.
-   Refuse unknown or conflicting declarations. Unmarked artifacts must meet the code preconditions.
+1. **Bind PLAN.** Complete kind routing above. Proceed below only on the code route.
 2. **Bind VERIFY.** Discover; do not assume `make`. Check in order: `Makefile` `test`/`typecheck`
    targets; `tox.ini` / `pyproject.toml [tool.tox]` (the project's analyze invocation, e.g.
    `~/.local/bin/tox -m analyze`, which subsumes tests, types, lint, coverage); `package.json`

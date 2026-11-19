@@ -53,8 +53,8 @@ fix, correction), including partial feature-stage returns. A `/plan/run` dispatc
   the blocker and the outstanding job; do not present the work as accepted.
 - **No `git stash` for experiments or handoff.** Do not pop, drop, or clear an existing stash. If
   stash state changes unexpectedly, report it; do not reconcile or delete it.
-- **State in your return** whether every job you started has finished, naming any outstanding job and
-  any ownership transfer your caller accepted.
+- **Report job status only by exception.** Name any incomplete, still-running, or handed-off job
+  and identify any ownership transfer your caller accepted. Omit routine all-clear sign-offs.
 
 ## Escalation and delegation
 

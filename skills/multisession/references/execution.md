@@ -315,8 +315,8 @@ WORKER HYGIENE
   not start. If safe cleanup cannot be completed, report the blocker and the outstanding job.
 - Do not use `git stash` for experiments or handoff. Do not pop, drop, or clear an existing stash.
   Report unexpected stash changes; do not reconcile or delete them.
-- Your return states whether every job you started has finished, naming any outstanding job and any
-  ownership transfer the caller accepted.
+- Report job status only by exception. Name any incomplete, still-running, or handed-off job and
+  identify any ownership transfer the caller accepted. Omit routine all-clear sign-offs.
 ```
 
 ### Dispatch template (code-change session)

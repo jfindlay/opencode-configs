@@ -13,10 +13,10 @@ identifiers, findings, and evidence out of the configuration repository. Git per
 separate approval, and does not establish acceptance. Do not include secrets in records or prompts.
 
 Use this workflow for defensive review of approved local source, configuration, documentation, and
-evidence. Keep the assessed project read-only and write only to approved record and evidence
-locations. Record authority from the project owner or delegate; a ROADMAP or PLAN can state an
-evidence requirement but cannot grant authority. Stop if authority, access, or another prerequisite
-is missing, expired, or disputed.
+evidence. Keep the assessed source snapshot unchanged; normal build and test outputs may be
+written to approved locations. Record authority from the project owner or delegate. A ROADMAP or
+PLAN can state an evidence requirement but cannot grant authority. Stop if authority, access, or
+another prerequisite is missing, expired, or disputed.
 
 When a PLAN's acceptance criteria require defensive testing, use the scope under
 [Authorized agents](#authorized-agents). Record the approver, scope, allowed methods, limits, and
@@ -179,7 +179,7 @@ private evidence. A ROADMAP may only receive material approved for its audience.
 ## Code and owner handoffs
 
 Send adverse results to the owner, not to a fix loop. If remediation is separately authorized, use
-normal code delivery and its existing gates. Manually return the delivered revision and validation
+a follow-up code PLAN and its existing gates. Manually return the delivered revision and validation
 references to the private record, including across repositories. Check the original claim on that
 revision in a separate authorized defensive review before saying it was resolved. Keep assessment
 records out of shipped artifacts; state the actual property in code, tests, and documentation, not

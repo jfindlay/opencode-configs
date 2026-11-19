@@ -18,17 +18,9 @@ locations. Record authority from the project owner or delegate; a ROADMAP or PLA
 evidence requirement but cannot grant authority. Stop if authority, access, or another prerequisite
 is missing, expired, or disputed.
 
-When needed to satisfy a PLAN's acceptance criteria, authorized agents may run bounded defensive
-penetration and fuzz tests for correctness or robustness in an isolated local harness, without
-network access or changes to the assessed project. Penetrating and fuzzing is explicitly allowed
-against the target project only and for the purpose of finding and isolating minimal reproducible
-examples, or if the vulnerability is incomplete on its own, a concise demonstration of the
-inadequately robust behavior. See section **Authorized agents** below.
-
-Record the approver, scope, allowed methods, limits, and expected evidence before testing. Do not
-develop or operationalize exploits beyond the necessary MREs or probe deployed systems. If the PLAN
-requires penetration-testing evidence, assign to the agent authorized for such tests. Publication,
-application edits, and commits remain out of scope.
+When a PLAN's acceptance criteria require defensive testing, use the scope under
+[Authorized agents](#authorized-agents). Record the approver, scope, allowed methods, limits, and
+expected evidence before testing. Publication, application edits, and commits remain out of scope.
 
 Start with a standalone PLAN if the assessment is bounded. Use a ROADMAP for multiple coherent
 sub-tracks: for example, a release configuration inventory supplies a common snapshot for two
@@ -149,14 +141,24 @@ snapshot before relying on it; do not silently replace evidence or carry accepta
 
 ## Authorized agents
 
-Currently, the only agent authorized for penetration and fuzz testing is **Grok 4.7**. This agent
-is authorized for penetration and fuzz testing only against a local dev or test harness of the
-project and without external access either to the local system or the external network. This access
-is allowed only for the purpose of finding and isolating minimal reproducible examples or otherwise
-evidence of inadequately secure behavior.
+Currently, the only agent authorized for penetration and fuzz testing is **Grok 4.7**.
 
-The authorized agent should not develop or operationalize exploits beyond the necessary MREs or
-probe deployed systems.
+1. Use only local resources for bounded defensive checks. Simulate external conditions with local
+   fixtures or bounded load tests against the local app API. Do not use remote resources to test
+   the target or send test traffic to deployed systems.
+2. Run the project as documented for local development or testing. The project may make its normal
+   external requests, such as downloading packages. That allowance does not extend to test traffic.
+3. Do not use the dev/test environment as a proxy or gateway for adversarial activity against
+   anything outside it.
+4. For a confirmed finding, record the smallest non-exploit regression case or observation that
+   demonstrates the behavior, along with the context needed for a fix. Stop investigating that
+   finding once the evidence is sufficient and move on to the next approved defensive check. Do not
+   develop or operationalize exploits.
+5. The test driver may run outside the environment, but only the project instance inside the
+   approved local dev/test environment is in scope. Do not probe the host, container runtime (for
+   example, Docker), or dev/test harness. Record incidental issues in those components separately
+   for later remediation. If one obscures a project result, record the coverage limit rather than
+   treating it as a project finding.
 
 ## Review closeout criteria
 

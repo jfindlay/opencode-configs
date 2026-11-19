@@ -36,7 +36,7 @@ its work, authority, evidence, and acceptance without needing another planning d
 - **Project review (`review`).** Examines a project snapshot without changing it. For example,
   investigation supplies revision-bound evidence to an independent reviewer; accepted conclusions
   can feed a synthesis unit. Approved review records and evidence are the writable outputs. See
-  `review-units.md` for workflow entry points and acceptance rules.
+  `review.md` for workflow entry points and acceptance rules.
 
 ## Code delivery planning
 
@@ -134,7 +134,7 @@ requirements are in `paired-units.md`; load it when a row is selected.
 ## ROADMAP construction (`/roadmap/construct`)
 
 Construction is a dialogue, not a procedure. Establish the campaign kind; stop on an unsupported
-kind. For review, load `review-units.md` and confirm approved input and record locations before
+kind. For review, load `review.md` and confirm approved input and record locations before
 reading assessment inputs or drafting records. If the default location is unsuitable, use the
 manual path described there.
 Read any named source. Hold the downstream loop in view: sharding refines a sub-track into a PLAN;
@@ -159,7 +159,7 @@ substrate), not silent decisions.
 Output: show the proposed ROADMAP (shape in `plan-format.md`) as a fenced block; confirm via the
 Question tool before writing; write it and pause for review; suggest the next sharding step.
 Command writes are limited to `docs/ROADMAP.md` (and, on approval, an `IDEAS.md`/NOTES capture).
-For private review drafts, follow `review-units.md` for output and persistence. Never shard,
+For private review drafts, follow `review.md` for output and persistence. Never shard,
 execute, or commit code.
 
 Three questions stay open; do not resolve them here. Surface evidence bearing on them as a
@@ -177,7 +177,7 @@ command selects `@architect` (T1). It never executes a PLAN or commits. Preserve
 for free-form intent establish it before choosing a format. A review finding is not authorization
 to shard linked code delivery. Stop on an unsupported kind.
 
-For review, load `review-units.md` before handling private records and verify approved input and
+For review, load `review.md` before handling private records and verify approved input and
 record locations. If the default location is unsuitable, hand off to the manual drafting path.
 
 **Entry mode.** State which applies before proceeding:
@@ -204,7 +204,7 @@ A replacement never silently drops an obligation or its supporting record.
 
 Refine the sub-track or standalone intent using the review shape in `plan-format.md`. Bound units
 by question, coverage, and recoverable evidence; preserve incoming and outgoing handoffs. After
-confirmation and review of the PLAN, use the execution route in `review-units.md`.
+confirmation and review of the PLAN, use the execution route in `review.md`.
 
 ### Code PLAN
 
@@ -242,7 +242,7 @@ one dialogue: elicit intent → propose sub-track decomposition → confirm → 
    ROADMAP or NOTES.
 
 Command writes are limited to `docs/PLAN.md`, boundary reconciliation of `docs/ROADMAP.md`, and
-approved captures and code seeds as above. For private review drafts, follow `review-units.md`
+approved captures and code seeds as above. For private review drafts, follow `review.md`
 for output and persistence. Do not assume project tooling (`make`, `origin`, layout); discover it.
 
 **Exit report:** kind, entry mode, ROADMAP reconciliation, sub-track and unit count, splits or
@@ -260,7 +260,7 @@ ROADMAP.
    if any. Check kind-specific completion against recorded evidence. For code, all rows must be
    `done` or authorized `skipped` (only `(skippable)`), with applicable boundary and final checks
    evidenced in the boundary notes, gate-evidence block, and pending-checks summary. For review,
-   use the criteria in `review-units.md`.
+   use the criteria in `review.md`.
 2. Identify each outgoing contract as satisfied or outstanding. Cite recoverable evidence and keep
    consumers blocked on stale or missing results. Mark the closeout `done` only when acceptance and
    required handoffs are satisfied; otherwise mark it partial and name each remaining obligation,
@@ -269,5 +269,5 @@ ROADMAP.
    that affect later tracks (contract changes, scope shifts, or starting facts). For a standalone
    PLAN, keep the closeout summary with the PLAN. Retain unresolved work and referenced evidence.
 4. Show the proposed changes and confirm before writing to approved paths. For a private review,
-   follow the storage and permission rules in `review-units.md`; if you cannot persist changes,
+   follow the storage and permission rules in `review.md`; if you cannot persist changes,
    return them to the owner. Report what actually persisted. Closeout does not authorize commits.

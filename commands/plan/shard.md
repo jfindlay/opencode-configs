@@ -17,7 +17,7 @@ $ARGUMENTS
 
 Load the `multisession` skill and its sharding references. Follow the "Sharding" procedure in
 `planning.md` with the source above. For private review paths, use the authoring route in
-`review-units.md` instead of writing to the default path.
+`review.md` instead of writing to the default path.
 
 Every write (ROADMAP reconciliation, PLAN, project `AGENTS.md` seed) sits behind the
 Question-tool confirmation described there. Sharding only: never execute a session or commit code.

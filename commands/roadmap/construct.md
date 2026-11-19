@@ -21,7 +21,7 @@ $ARGUMENTS
 
 Load the `multisession` skill and its construction references. Follow the "ROADMAP construction"
 procedure in `planning.md` with the intent seed above. For private review paths, use the authoring
-route in `review-units.md` instead of writing to the default path.
+route in `review.md` instead of writing to the default path.
 
 Construction only: never shard, execute, or commit code. Writes are limited to `docs/ROADMAP.md`
 (and, on approval, an `IDEAS.md`/NOTES capture), behind the Question-tool confirmation. Do not

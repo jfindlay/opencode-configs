@@ -1,7 +1,7 @@
 # Plan format
 
 Shapes and shared vocabulary for ROADMAP and PLAN. Graph and authoring: `planning.md`. Execution:
-`execution.md` for code, `review-units.md` for review.
+`execution.md` for code, `review.md` for review.
 
 ## Campaign kind
 
@@ -131,14 +131,18 @@ Verdict handling belongs to `execution.md`; the fork prompt belongs to the junct
 - `## Purpose (design intent)` — objective, sub-track or standalone, project snapshot, scope,
   authority reference, owner, and approved evidence/access/retention limits.
 - `## Acceptance gate` — required coverage and evidence, independent review, and any required
-  PLAN-level synthesis or outgoing handoff. Rules and outcomes: `review-units.md`.
+  PLAN-level synthesis or outgoing handoff. Rules and outcomes: `review.md`.
 - `## Unit list` — table `ID` | `Question` | `Consumes`; name the contracts in `Consumes`.
 - `## Unit detail` — per ID: question and coverage, scope and authority limits, required evidence,
   and remaining work. Reference evidence and the review record; do not inline raw material. For
-  optional T1 cold-review routing, see `review-batch.md`.
-- `## Cross-session contracts` — producer, consumer, required result or decision, and validity
-  conditions. Include inherited and outgoing sub-track contracts, or say none.
+  optional T1 cold-review routing, see `review.md`.
+- `## Cross-session contracts` — producer, consumer, required result or decision, validity
+  conditions, and status (`open`, `satisfied`, `stale`; `review.md`). Include inherited and
+  outgoing sub-track contracts, or say none.
 - `## Progress ledger` — table `ID` | `Work` | `Conclusion` | `Owner disposition` | `Evidence / review`
-  | `Next`. Start at `pending`; record work, conclusion, and disposition independently.
-- `## Action-frame digest` — start at `*(none yet)*`. Record material discoveries and changed
-  handoffs, with affected contracts and unresolved obligations for boundary reconciliation.
+  | `Next`. Start at `pending`; record work, conclusion, and disposition independently. `Next`
+  carries the cold-review start marker and any `reconcile pending` checkpoint; `Evidence / review`
+  carries the correction count (`review.md`).
+- `## Action-frame digest` — start at `*(none yet)*`. Record material discoveries, applied
+  refinements, and changed handoffs, with affected contracts and unresolved obligations for
+  boundary reconciliation.

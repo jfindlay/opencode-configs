@@ -8,13 +8,13 @@ private or known review record, confirm the path and session are approved before
 the campaign kind from the PLAN header (`plan-format.md`) before reading evidence, discovering
 verification commands, writing, or dispatching.
 
-- **Review:** reject code-only flags. Load `review-units.md` and `review-batch.md` and follow the
-  batch procedure instead of the code loop below.
+- **Review:** reject code-only flags. Load `review.md` and follow its transition loop instead of
+  the code loop below.
 - **Code:** follow the code loop below. Read `artifact-hygiene.md` before the first dispatch; load
   `paired-units.md` and `verification.md` only on the triggers named below. An unmarked PLAN must
   meet the code preconditions.
 - **Other:** refuse unknown or conflicting declarations. For `# Project assessment (manual)`, use
-  the migration guidance in `review-units.md` before running.
+  the migration guidance in `review.md` before running.
 
 ## Roles and invariants
 

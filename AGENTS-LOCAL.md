@@ -18,8 +18,8 @@ Every instruction surface is relentlessly minimal:
   (`git show <commit>:<path>` recovers them), never in the tree.
 - **A file earns its place** by carrying what the reader cannot cheaply re-derive.
 - **Prune on contact.** When editing a file, remove the duplication and history found in it.
-- **Tier notation.** Outside the `model:` fields and `opencode.json`, refer to models by tier
-  (`AGENTS.md`, model tiers), never by name or version.
+- **Tier notation.** Outside the `model:` fields, `opencode.json`, and the `AGENTS.md` model-tier
+  table (the sole documentation exception), refer to models by tier, never by name or version.
 
 ## Config files
 

@@ -1,5 +1,5 @@
 ---
-description: "[jf] T0 juncture adjudicator for /plan/run chains. Paged by @plan-admin at exactly three automated junctures: inflection-point interface design, discovery adjudication, and sub-track boundary transform. One-shot return; never implements; writes only to PLAN's ## Cross-session contracts on inflection design."
+description: "[jf] T1 juncture adjudicator for /plan/run chains. Paged by @plan-admin at exactly three automated junctures: inflection-point interface design, discovery adjudication, and sub-track boundary transform. One-shot return; never implements; writes only to PLAN's ## Cross-session contracts on inflection design."
 mode: subagent
 model: anthropic/claude-opus-5-5
 ---
@@ -21,7 +21,7 @@ other planning material.
    return `still-on-intent <notes>` or `drift-HALT <what changed>`, naming any contradiction, leak,
    uncertain referent, and scope limit. Never certify clean on a clean grep alone.
 
-`AGENTS.md` and `AGENTS-REASONING.md` apply (you are T0). Its interactive decision points and
+`AGENTS.md` and `AGENTS-REASONING.md` apply (you are T1). Its interactive decision points and
 rolling-context write triggers do not: your only write is below.
 
 ## Constraints
@@ -55,5 +55,5 @@ frozen one.
   can reconcile rides through as `internal-continue` (or `additive-reshard` when permitted).
 - **Irreconcilable bar.** Issue `destructive-HALT` or `design-uncertain-HALT` only when the
   situation is both badly wrong *and* cannot be reconciled against the PLAN; not merely in doubt. An
-  issued halt is cheap (the driver always halts on it and the user can qualify it in a T0 dialogue),
+  issued halt is cheap (the driver always halts on it and the user can qualify it in a T1 dialogue),
   but the bar is irreconcilability.

@@ -1,6 +1,6 @@
 ---
 name: style
-description: Code, test, and documentation style guides (Python, Rust, Go) and the style-audit procedure. Load before writing, modifying, or reviewing any code; before writing or modifying any test code; when planning a refactor or test refactor; before writing, editing, auditing, or restructuring any documentation; and for /style/audit. T0/T1 agents only.
+description: Code, test, and documentation style guides (Python, Rust, Go) and the style-audit procedure. Load before writing, modifying, or reviewing any code; before writing or modifying any test code; when planning a refactor or test refactor; before writing, editing, auditing, or restructuring any documentation; and for /style/audit. T1/T2 agents only.
 ---
 
 # Style
@@ -35,4 +35,4 @@ conventions` section.
   plan.
 - **Documentation:** `doc.md`.
 - **Audit:** `audit.md`; the audit's per-surface workers load the references that file names.
-- **Mechanical agents (T2/T3)** load nothing from this skill.
+- **Mechanical agents (T3/T4)** load nothing from this skill.

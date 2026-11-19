@@ -1,6 +1,6 @@
 # Test Style: Rust
 
-Loaded on demand by T0/T1 agents before writing, modifying, or reviewing Rust test code. All
+Loaded on demand by T1/T2 agents before writing, modifying, or reviewing Rust test code. All
 conventions in `code-rust.md` apply to test code as well — this file adds to them, never
 relaxes them. A canonical worked example is the `jfindlay/rust-template` repository (consult
 locally or via GitHub if available; no local path is assumed).

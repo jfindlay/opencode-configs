@@ -1,6 +1,6 @@
-# Advanced reasoning (activational, T-1 only)
+# Advanced reasoning (activational, T0 only)
 
-Rules in force for T-1 agents, in addition to `AGENTS-REASONING.md` (which owns tier gating). T0
+Rules in force for T0 agents, in addition to `AGENTS-REASONING.md` (which owns tier gating). T1
 agents and below do not load this file.
 
 ## Modes of inference (selection before spending)

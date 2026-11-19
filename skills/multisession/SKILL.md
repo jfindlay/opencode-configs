@@ -17,8 +17,8 @@ the skill loader.
 ```
 
 - `@architect` constructs the ROADMAP and shards one sub-track at a time into a PLAN.
-- `@plan-admin` (T1) runs the PLAN as a mechanical loop: `@build` implements, `@explore`
-  researches, `@committer` commits, and `@plan-juncture` (T0) is forked only at inflection,
+- `@plan-admin` (T2) runs the PLAN as a mechanical loop: `@build` implements, `@explore`
+  researches, `@committer` commits, and `@plan-juncture` (T1) is forked only at inflection,
   discovery, and sub-track boundary junctures.
 - `/plan/anneal` (`@build`) removes leaked plan coordinates from durable files on demand.
 

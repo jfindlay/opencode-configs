@@ -1,6 +1,6 @@
 # Code Style: Go
 
-Loaded on demand by T0/T1 agents before writing, modifying, or reviewing Go code. Sibling of
+Loaded on demand by T1/T2 agents before writing, modifying, or reviewing Go code. Sibling of
 `code-python.md` and `code-rust.md`. A canonical worked example is the
 `jfindlay/go-template` repository (consult locally or via GitHub if available; no local path is
 assumed).

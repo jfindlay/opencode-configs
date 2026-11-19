@@ -8,12 +8,12 @@ no `(F/C)` row and no declared cadence never need either.
 
 ## Roles and invariants
 
-- **Driver (`@plan-admin`, T1):** selects, dispatches, gates mechanically, commits via `@committer`,
+- **Driver (`@plan-admin`, T2):** selects, dispatches, gates mechanically, commits via `@committer`,
   keeps ledger and digest. Never implements, never adjudicates, never edits source.
 - **`@build` / `@explore`:** `@build` implements (setup and multi-file work included); `@explore`
   does research. Workers never commit.
 - **`@committer`:** stages exactly the authorized files and commits, or refuses; it repairs nothing.
-- **`@plan-juncture` (T0):** forked one-shot at the three junctures only; never resident.
+- **`@plan-juncture` (T1):** forked one-shot at the three junctures only; never resident.
 - `Tier` in the session list is required design judgment, not a worker-model selector. Dispatch and
   model pins are unchanged.
 - **State lives on disk.** Every iteration re-derives state from PLAN (session list, ledger,
@@ -53,8 +53,8 @@ no `(F/C)` row and no declared cadence never need either.
    3. PLAN has a `## Progress ledger` table; if absent, stop and tell the user to add it.
    4. PLAN has `## Action-frame digest` (may be empty); if absent, add it empty and commit via
       `@committer` as "Initialize PLAN digest".
-   5. **Tier markers.** Every row whose `Tier` is T0 carries the `@architect` inflection marker. A
-      T0 row without it is surfaced for reconciliation (re-shard or user decision) before the loop
+   5. **Tier markers.** Every row whose `Tier` is T1 carries the `@architect` inflection marker. A
+      T1 row without it is surfaced for reconciliation (re-shard or user decision) before the loop
       starts; never ignore the tier and never change the worker model.
    6. VERIFY commands are resolved.
 5. **Tree state.** Before refusing a dirty tree: if PLAN has a `## Completion handoffs` entry whose
@@ -273,7 +273,7 @@ Everything not listed continues. Halts are for the irreconcilable; mere deviatio
 
 | Stop | Trigger | Step |
 |---|---|---|
-| refusal at preflight | not `@plan-admin`; PLAN or required section missing; T0 row lacks marker; unexplained dirty tree; checkpoint mismatch | preflight |
+| refusal at preflight | not `@plan-admin`; PLAN or required section missing; T1 row lacks marker; unexplained dirty tree; checkpoint mismatch | preflight |
 | `design-uncertain-HALT` | inflection fork cannot reconcile | 2 |
 | inflection sign-off | every inflection under `halt-at-boundaries` | 2 |
 | `BLOCKED: dependency deadlock` | pending rows, none runnable | 1 |

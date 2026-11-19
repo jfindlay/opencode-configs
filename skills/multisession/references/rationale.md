@@ -86,7 +86,7 @@ diffing, writing ledger rows) are frame-free and belong at the cheapest competen
 with transform judgment makes the expensive tier run every iteration to access judgment needed only
 at junctures.
 
-**Adjudicator tier.** The juncture adjudicator is fixed at T0. Its work (interface design,
+**Adjudicator tier.** The juncture adjudicator is fixed at T1. Its work (interface design,
 contract-invalidation adjudication, frame transforms) is the highest-judgment in the chain and is
 done cold from a written digest, where a stronger model extracts the most from lossy context.
 Junctures are rare (*calibration:* 5–10 per ~70-session project) and short, so the cost is small

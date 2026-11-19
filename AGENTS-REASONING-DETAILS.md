@@ -1,4 +1,4 @@
-# Reasoning details (deep dialectic, T-1 only)
+# Reasoning details (deep dialectic, T0 only)
 
 Worked exposition for `AGENTS-REASONING-ADVANCED.md` (loading: `AGENTS.md`; tier gating:
 `AGENTS-REASONING.md`). If an entry conflicts with a REASONING rule, the rule wins.

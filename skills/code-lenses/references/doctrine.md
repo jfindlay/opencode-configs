@@ -13,7 +13,7 @@ in the sibling references (`python.md`).
 
 For meta-affordances like representation selection, prefer priming over routing when the
 underlying axis isn't clean. Priming surfaces options to the agent and lets in-context judgment
-do the selection; routing forces a path. Tier hierarchies (T0/T1/T2) work as decision trees
+do the selection; routing forces a path. Tier hierarchies (T1/T2/T3) work as decision trees
 because cost-of-wrong is a clean axis; lens selection lacks an equivalently clean axis (question
 shape × codebase size × frequency × cost × accuracy), so it should be a hint catalog rather than
 a flowchart.

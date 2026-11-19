@@ -1,6 +1,6 @@
 # Code Style: Python
 
-Loaded on demand by T0/T1 agents before writing, modifying, or reviewing Python code. Carries both
+Loaded on demand by T1/T2 agents before writing, modifying, or reviewing Python code. Carries both
 the mechanical rules (what a perfect linter would catch) and the structuring principles (what
 linters can't catch — the judgment layer).
 

@@ -1,6 +1,6 @@
 # Documentation Style
 
-Loaded on demand by T0/T1 agents before writing, editing, auditing, or restructuring documentation
+Loaded on demand by T1/T2 agents before writing, editing, auditing, or restructuring documentation
 of any kind — inline docstrings, human docs, agent docs.
 
 Project/repo docs live in three tiers. Each has a distinct register and a strict referential

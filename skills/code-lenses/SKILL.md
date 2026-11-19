@@ -26,4 +26,4 @@ sibling skill.
 
 - **Any lens work:** `doctrine.md`.
 - **Python code:** `python.md` in addition.
-- **Mechanical agents (T2/T3)** load nothing from this skill.
+- **Mechanical agents (T3/T4)** load nothing from this skill.

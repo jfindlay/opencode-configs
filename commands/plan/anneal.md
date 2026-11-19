@@ -10,7 +10,7 @@ names, PLAN/ROADMAP references) from a project's durable artifacts and resolve e
 standalone statement of the property it stands for, then absorb deferred line-length overruns. This
 is the whole-project, on-demand form of the anneal gate `/plan/run` runs at each ◆ boundary.
 
-This command runs the session as `@build` (T1); the switch persists after the command. No fork: the
+This command runs the session as `@build` (T2); the switch persists after the command. No fork: the
 translate-verify cycle needs turn-by-turn steering.
 
 Scope (optional path or glob):

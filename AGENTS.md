@@ -12,16 +12,31 @@ before implementing — understanding the why is part of the work.
 ## Model tiers
 
 Tiers route work by cost-of-wrong, not task size (large mechanical tasks stay low; small
-architectural decisions stay high):
+architectural decisions stay high). This table is the single authority for tier roles and model
+names. Anchors are adopted. Trial placements are provisional candidates, not approved routing pins:
+only a `model:` pin routes.
 
-- **T-1** — interactive dialectic at the generative extremity (genesis, abduction, pivotal
-  anomalies). Rare.
-- **T0** — deep planning, architectural tradeoffs, cross-cutting audits. Use when being wrong is
-  expensive and the work is analytical. A different model family can cross-check T0 conclusions at
-  phase boundaries.
-- **T1** — the default: implementation, refactors, tests, docs, reviews, exploration, verification.
-- **T2** — mechanical subagents with low judgment load (classify, scan, group, commit).
-- **T3** — pure mechanical extraction or counting; created on demand, none pre-built.
+| Tier | Role                                     | Adopted anchors   | Trial placements       |
+|------|------------------------------------------|-------------------|------------------------|
+| T0   | Interactive dialectic at the generative  | Astra 6.2,        | none                   |
+|      | extremity (genesis, abduction, pivotal   | Fable 5.2         |                        |
+|      | anomalies); rare                         |                   |                        |
+| T1   | Deep planning, architectural tradeoffs,  | Opus 5.5          | Gemini 4 Neon,         |
+|      | cross-cutting audits; a different model  |                   | Sol 6.2 [T1-T2]        |
+|      | family can cross-check T1 conclusions at |                   |                        |
+|      | phase boundaries                         |                   |                        |
+| T2   | The default: implementation, refactors,  | Sonnet 5.5        | GLM 5.2                |
+|      | tests, docs, reviews, exploration,       |                   | (endpoint unresolved)  |
+|      | verification                             |                   |                        |
+| T3   | Mechanical, low judgment load: classify, | Haiku 5.5         | Grok 4.7, Kimi K3,     |
+|      | scan, group, commit                      |                   | GPT-6 Luna (base, not  |
+|      |                                          |                   | Pro)                   |
+| T4   | Pure mechanical extraction or counting;  | none prebuilt     | Nemotron 3.5 Super VL, |
+|      | created on demand                        |                   | only if that variant   |
+|      |                                          |                   | is intended            |
+
+Sol 6.2 is one trial whose tier is unresolved between T1 and T2. Nemotron 3.5 Super is unplaced
+until its variant is confirmed.
 
 A subagent without a `model:` pin inherits its caller's model, so each subagent's frontmatter pin is
 what fixes its tier; a tier is never chosen at fork time.
@@ -29,33 +44,33 @@ what fixes its tier; a tier is never chosen at fork time.
 ## Document loading rules
 
 `opencode.json` auto-loads only this file; everything else loads by the triggers below. **Load
-liberally:** when a trigger is ambiguous, load the file. T2/T3 agents skip files they lack the
+liberally:** when a trigger is ambiguous, load the file. T3/T4 agents skip files they lack the
 judgment register for; tier gating in the table binds.
 
 | Document                               | Load when…                                                | Tier  |
 |----------------------------------------|-----------------------------------------------------------|-------|
 | AGENTS.md                              | Always (auto-loaded)                                      | All   |
-| AGENTS-REASONING.md                    | Session start                                             |T-1/T0/T1|
-| AGENTS-REASONING-DETAILS.md            | Session start                                             | T-1   |
-| AGENTS-REASONING-ADVANCED.md           | Session start                                             | T-1   |
-| AGENTS-HINTS.md                        | The work touches a topic in the file's section headings   | T0/T1 |
+| AGENTS-REASONING.md                    | Session start                                             |T0/T1/T2|
+| AGENTS-REASONING-DETAILS.md            | Session start                                             | T0    |
+| AGENTS-REASONING-ADVANCED.md           | Session start                                             | T0    |
+| AGENTS-HINTS.md                        | The work touches a topic in the file's section headings   | T1/T2 |
 |                                        | (advisory, not rules in force)                            |       |
 | AGENTS-LOCAL.md                        | Investigating, reviewing, planning, editing, or           | All   |
 |                                        | committing in the `opencode-config` repo, including via   |       |
 |                                        | `~/.config/opencode/` from another project's session      |       |
-| AGENTS-CAPTURE.md                      | A breakthrough framing that cracked a stuck problem, an   | T0/T1 |
+| AGENTS-CAPTURE.md                      | A breakthrough framing that cracked a stuck problem, an   | T1/T2 |
 |                                        | unexpected discovery that turned out to matter, or an     |       |
 |                                        | expensive-to-learn result                                 |       |
-| `style` skill                          | Before writing, modifying, or reviewing code or tests;    | T0/T1 |
+| `style` skill                          | Before writing, modifying, or reviewing code or tests;    | T1/T2 |
 |                                        | planning a refactor or test refactor; before writing,     |       |
 |                                        | editing, auditing, or restructuring any documentation;    |       |
 |                                        | `/style/audit`                                            |       |
-| `code-lenses` skill                    | Code-analysis investigation; choosing among AST,          | T0/T1 |
+| `code-lenses` skill                    | Code-analysis investigation; choosing among AST,          | T1/T2 |
 |                                        | import-graph, call-graph, coverage, or test analysis; the |       |
 |                                        | user names a lens                                         |       |
-| `lean` skill                           | Auditing Lean statement/proof fidelity or translating     | T0/T1 |
+| `lean` skill                           | Auditing Lean statement/proof fidelity or translating     | T1/T2 |
 |                                        | Lean declarations to exposition; Lean projects only       |       |
-| `multisession` skill                   | Constructing a ROADMAP, sharding a PLAN, running or       | T0/T1 |
+| `multisession` skill                   | Constructing a ROADMAP, sharding a PLAN, running or       | T1/T2 |
 |                                        | annealing a `/plan/run` chain, or acting as @plan-admin;  |       |
 |                                        | a dispatched worker gets its scope in the prompt and does |       |
 |                                        | not load the skill                                        |       |

@@ -34,9 +34,9 @@ unconsumed handoff, deferred check, or unfolded discovery remains.
 - **`## Session list`** ★ — table columns `#` | `Session` | `Cat` | `Tier` | `Consumes` |
   `Expected files`. `Session` is a commit-title-shaped sentence. `Cat`: A substrate / B algorithm /
   C optimization / I integrative. `Tier` states the *design judgment* the row requires, not the
-  implementation model: T0 only where cost-of-wrong demands it. A T0 row carries the explicit
-  `@architect` inflection marker; its design is made by a T0 `@plan-juncture` and then implemented
-  at T1.
+  implementation model: T1 only where cost-of-wrong demands it. A T1 row carries the explicit
+  `@architect` inflection marker; its design is made by a T1 `@plan-juncture` and then implemented
+  at T2.
 - `## Session detail` — per row: deliverable, ≥1 KAT (a row whose deliverable cannot be a KAT has an
   undefined contract: flag it), subtleties, deferrals. Rows after the substrate may be
   lower-fidelity sketches. The integrative row's deliverable includes the register anneal

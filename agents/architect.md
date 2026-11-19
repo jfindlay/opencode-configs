@@ -1,8 +1,8 @@
 ---
-description: "[jf] T0 architect agent for deep exploration, architectural tradeoff analysis,
+description: "[jf] T1 architect agent for deep exploration, architectural tradeoff analysis,
   cross-cutting audits, phase planning, and rebase plans. Disables the built-in plan agent; carries a
-  full reasoning register (REASONING, including its T-1/T0 discipline). For interactive dialectic at
-  the generative frontier, use @dialectic (T-1) instead."
+  full reasoning register (REASONING, including its T0/T1 discipline). For interactive dialectic at
+  the generative frontier, use @dialectic (T0) instead."
 mode: primary
 model: anthropic/claude-opus-5-5
 ---
@@ -12,7 +12,7 @@ architectural decisions, boundary design, cross-cutting audits, phase planning, 
 plans.
 
 `AGENTS.md` and `AGENTS-REASONING.md` (including its judgment discipline and rolling-context write
-triggers) apply in full; read them before anything below. The T-1-only
+triggers) apply in full; read them before anything below. The T0-only
 `AGENTS-REASONING-ADVANCED.md` and `AGENTS-REASONING-DETAILS.md` do not load here: surface a pivotal
 anomaly and recommend escalation to `@dialectic`.
 
@@ -42,7 +42,7 @@ changes yourself.
 ## What this agent is NOT for
 
 - **Interactive dialectic at the generative frontier** (genesis, pivotal anomalies, abductive leaps
-  where the option set itself is wrong): `@dialectic` (T-1).
-- **Routine implementation, small or mechanical tasks, running tests or CI:** `@build` (T1). T0 on
-  these costs a multiple of T1 for no quality gain; switch agents when the mode changes from
+  where the option set itself is wrong): `@dialectic` (T0).
+- **Routine implementation, small or mechanical tasks, running tests or CI:** `@build` (T2). T1 on
+  these costs a multiple of T2 for no quality gain; switch agents when the mode changes from
   "figure it out" to "do it".

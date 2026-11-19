@@ -1,6 +1,6 @@
 # Code Style: Rust
 
-Loaded on demand by T0/T1 agents before writing, modifying, or reviewing Rust code. Sibling of
+Loaded on demand by T1/T2 agents before writing, modifying, or reviewing Rust code. Sibling of
 `code-python.md` (Python) and `code-go.md` (Go); the language-agnostic register rules
 live in `doc.md` and the AGENTS.md `## Code conventions` section. A canonical worked example
 of these conventions is the `jfindlay/rust-template` repository; consult it if available locally or

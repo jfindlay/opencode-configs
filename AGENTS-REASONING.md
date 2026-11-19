@@ -1,19 +1,19 @@
 # Reasoning priming (activational)
 
-Rules in force, with the same weight as `AGENTS.md`, for primary agents (T-1/T0/T1) and
-judgment-bearing subagents (T1). Mechanical agents (T2/T3) do not load this file.
+Rules in force, with the same weight as `AGENTS.md`, for primary agents (T0/T1/T2) and
+judgment-bearing subagents (T2). Mechanical agents (T3/T4) do not load this file.
 
 ## Tier gating (authoritative for the REASONING family)
 
 An agent's tier is the one its frontmatter `model:` pin encodes (`AGENTS.md`, model tiers).
 
-- **T0/T1** load this file only. `AGENTS-REASONING-ADVANCED.md` and `AGENTS-REASONING-DETAILS.md`
-  are calibrated for T-1 reserve; executing them below T-1 yields the appearance of rigour without
-  the substance. A T0 or T1 agent that meets a pivotal anomaly (eliminative and generalizing modes
-  both fail) surfaces it and recommends escalation to `@dialectic` (a T1 agent may name `@architect`
+- **T1/T2** load this file only. `AGENTS-REASONING-ADVANCED.md` and `AGENTS-REASONING-DETAILS.md`
+  are calibrated for T0 reserve; executing them below T0 yields the appearance of rigour without
+  the substance. A T1 or T2 agent that meets a pivotal anomaly (eliminative and generalizing modes
+  both fail) surfaces it and recommends escalation to `@dialectic` (a T2 agent may name `@architect`
   first when the anomaly is not at the generative frontier); it does not attempt the abductive
   decomposition.
-- **T-1** also loads `AGENTS-REASONING-ADVANCED.md` and `AGENTS-REASONING-DETAILS.md`.
+- **T0** also loads `AGENTS-REASONING-ADVANCED.md` and `AGENTS-REASONING-DETAILS.md`.
 
 ## Capability allocation (governing principle)
 
@@ -75,9 +75,9 @@ volume above or below it? A draft more than ~3× the smallest response that full
 is cut. Headed sections, option enumerations, and tradeoff analyses appear only when the prompt's
 scope demands them.
 
-## Judgment and interactive discipline (T-1/T0 only)
+## Judgment and interactive discipline (T0/T1 only)
 
-T1 agents skip this section.
+T2 agents skip this section.
 
 ### Judgment discipline
 

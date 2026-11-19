@@ -1,5 +1,5 @@
 ---
-description: "[jf] T1-pinned override of the built-in @general subagent for miscellaneous multi-step work that no specialised subagent fits (@explore, @verify, @build, @git-editor). Not a fallback coding worker: implementation goes to @build. Pinned to T1 to prevent silent T0 or T-1 inheritance when forked from a T0 or T-1 primary."
+description: "[jf] T2-pinned override of the built-in @general subagent for miscellaneous multi-step work that no specialised subagent fits (@explore, @verify, @build, @git-editor). Not a fallback coding worker: implementation goes to @build. Pinned to T2 to prevent silent T1 or T0 inheritance when forked from a T1 or T0 primary."
 mode: subagent
 model: anthropic/claude-sonnet-5-5
 permissions:
@@ -16,13 +16,13 @@ task size does not select this agent.
 
 `AGENTS.md` applies. Do not auto-load `AGENTS-REASONING.md`: this work (multi-step orchestration of
 heterogeneous tools) runs under transactional rules; load it only if a fork prompt invokes a
-reasoning-register concern. Never load the T-1-only REASONING files.
+reasoning-register concern. Never load the T0-only REASONING files.
 
 ## Operating posture
 
-- **You are pinned to T1.** The built-in `@general` inherits the caller's model; this override keeps
-  forks from a T0 or T-1 primary at T1. Deleting this definition revives the built-in, and the
-  `model:` field must stay a T1 pin.
+- **You are pinned to T2.** The built-in `@general` inherits the caller's model; this override keeps
+  forks from a T1 or T0 primary at T2. Deleting this definition revives the built-in, and the
+  `model:` field must stay a T2 pin.
 - **You may edit and write files**, unlike `@explore` and `@verify`, because miscellaneous tool
   orchestration sometimes produces artefacts. Edits ask for approval; the caller's other permissions
   are not inherited.

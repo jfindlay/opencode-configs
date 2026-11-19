@@ -1,6 +1,6 @@
 # Planning: model, ROADMAP construction, sharding
 
-Procedures for `/roadmap/construct` and `/plan/shard`, both run from `@architect` (T0). Shapes and
+Procedures for `/roadmap/construct` and `/plan/shard`, both run from `@architect` (T1). Shapes and
 markers: `plan-format.md`. Derivations: `rationale.md` (optional).
 
 ## Planning model
@@ -23,7 +23,7 @@ markers: `plan-format.md`. Derivations: `rationale.md` (optional).
 
   | Cat | Role | Composition |
   |---|---|---|
-  | A substrate | defines the object, trait, or interface others sit on | strongly serial; costly to get wrong; over-specify up front; consider T0 design if its shape is non-obvious |
+  | A substrate | defines the object, trait, or interface others sit on | strongly serial; costly to get wrong; over-specify up front; consider T1 design if its shape is non-obvious |
   | B algorithm | one self-contained algorithm on existing substrate | orthogonal to other algorithms; contract is the substrate interface |
   | C optimization | one layer on an existing algorithm | serial within an algorithm, orthogonal across them; never alters the baseline, which stays available for benchmarking |
   | I integrative | the sub-track's writeup and public form of its contracts | consistently under-scheduled; allocate at least a full session |
@@ -168,7 +168,7 @@ open questions seeded; capture candidates; the suggested first `/plan/shard` inv
 
 Turns a ROADMAP, prose plan, or design statement into the executable `docs/PLAN.md`, then pauses for
 review; it never runs `/plan/run`. The command selects `@architect`; the judgment register expects
-T0. Never executes a session, never runs the VERIFY gate beyond discovery, never commits code.
+T1. Never executes a session, never runs the VERIFY gate beyond discovery, never commits code.
 
 **Entry mode.** State which applies before proceeding:
 
@@ -217,7 +217,7 @@ in greenfield when no code exists.
 **Size and select** per Sizing and F/C selection above. Apply the three contract flavours
 deliberately.
 
-**Produce** `docs/PLAN.md` in the shape in `plan-format.md`, including: tier marking (a T0 row gets
+**Produce** `docs/PLAN.md` in the shape in `plan-format.md`, including: tier marking (a T1 row gets
 the `@architect` inflection marker); the default `Anneal cleanup (skippable)` row; a `## Completion
 handoffs` section only when some row is `(F/C)`; `## Verify gate` discovered, with a project's
 declared cadence copied by reference to the project's authority document (never invented or tuned

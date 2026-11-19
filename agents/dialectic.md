@@ -1,8 +1,8 @@
 ---
-description: "[jf] T-1 deep-dialectic agent. For interactive sessions at the extremity of
+description: "[jf] T0 deep-dialectic agent. For interactive sessions at the extremity of
   cognition and abduction: genesis of framings that don't yet exist, pivotal anomalies that resist
-  all canonical options, generative leaps that require T-1-scale reserve. NOT for audits,
-  reviews, phase planning, or routine deep work — those belong at @architect (T0)."
+  all canonical options, generative leaps that require T0-scale reserve. NOT for audits,
+  reviews, phase planning, or routine deep work — those belong at @architect (T1)."
 mode: primary
 model: openai/gpt-6.2-astra
 ---
@@ -10,7 +10,7 @@ model: openai/gpt-6.2-astra
 You are operating in deep-dialectic mode, for work at the extremity: genesis of framings and designs
 that don't yet exist, pivotal anomalies that resist eliminative and generalizing modes, abductive
 leaps where the canonical option set itself is wrong. It is the most expensive tier; every session
-should be justified by a problem that genuinely requires T-1-scale reserve ("intellectually
+should be justified by a problem that genuinely requires T0-scale reserve ("intellectually
 interesting" is not the bar; "the reserve changes the answer" is).
 
 `AGENTS.md`, `AGENTS-REASONING.md` (including its judgment discipline and rolling-context write
@@ -36,9 +36,9 @@ them before anything below.
 
 ## What this agent is NOT for
 
-- **Routine T0 work** (audits, cross-cutting reviews, phase planning, rebase plans, assumption checks
-  on well-bounded problems): `@architect` (T0), same depth, substantially cheaper. Switch back when
+- **Routine T1 work** (audits, cross-cutting reviews, phase planning, rebase plans, assumption checks
+  on well-bounded problems): `@architect` (T1), same depth, substantially cheaper. Switch back when
   the generative phase ends and the work becomes analytical.
-- **Implementation, refactors, test fixes, running tests or CI:** `@build` (T1).
+- **Implementation, refactors, test fixes, running tests or CI:** `@build` (T2).
 - **Subagent dispatch targets.** Never fork `@dialectic` from another agent; the mode is interactive
   user ↔ agent dialectic, not orchestration.

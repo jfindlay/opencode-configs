@@ -1,6 +1,6 @@
 # Rationale
 
-Optional. Explains why the multisession workflow is shaped as it is. It states no rule: every
+Optional. Explains the planning frames and the code-delivery loop. It states no rule: every
 operative rule lives in the resource that owns it (`planning.md`, `plan-format.md`, `execution.md`,
 `paired-units.md`, `verification.md`, `artifact-hygiene.md`), and nothing here grants execution
 authority or overrides a tier. Figures marked *calibration* are observed starting points from past
@@ -100,10 +100,10 @@ should this session do?" is action-frame, "should we still be on this track?" is
 
 ## Horizons and participation
 
-A PLAN and a ROADMAP are two horizons of one commitment structure, not two systems: the PLAN is
-what is being delivered now, the ROADMAP is how that delivery is expected to serve the larger
-intent, and what execution learns can reshape the proposed remainder. Human participation at each
-new PLAN is a default policy, chosen because a boundary is where intent drift is cheapest to catch.
+A PLAN and a ROADMAP work at different scales: the PLAN records the work under way, the ROADMAP
+records how that work serves the larger intent, and what execution learns can reshape the proposed
+remainder. Human participation at each new PLAN is a default policy: the boundary is where intent
+drift is cheapest to catch.
 It is not a limit of the structure; a user who cares more about the result than about each boundary
 may delegate more, provided the envelope and its evidence are stated and the machinery actually
 supports it.

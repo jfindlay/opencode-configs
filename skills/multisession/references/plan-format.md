@@ -1,26 +1,42 @@
 # Plan format
 
-Shapes and shared vocabulary for ROADMAP and PLAN. Authoring procedures: `planning.md`. Execution
-procedures: `execution.md`.
+Shapes and shared vocabulary for ROADMAP and PLAN. Graph and authoring: `planning.md`. Execution:
+`execution.md` for code, `review-units.md` for review.
 
-## ROADMAP (`docs/ROADMAP.md`)
+## Campaign kind
 
-The project-lifetime static-frame document: it persists for the life of the project and is
-reconciled at sub-track boundaries, but it is rolling context, not permanent shipped documentation.
-`/roadmap/construct` creates it; `/plan/shard` reconciles it before each next shard. Execution never
-writes it. A standalone PLAN does not require one. Retain it until its reconciliation and any
-unresolved handoff are satisfied. Suggested shape (adapt to the project):
+Declare `Campaign kind: code` or `Campaign kind: review` as a standalone line below the title of
+each ROADMAP and PLAN. A sharded PLAN inherits its ROADMAP's kind; a standalone PLAN declares its
+own. Existing unmarked code artifacts retain their format. A declared but unrecognized kind is
+not legacy code. This label selects the procedure, not authority or acceptance.
+
+## ROADMAP (`docs/ROADMAP.md` by default)
+
+The campaign-level graph: stable as a reference within a sub-track, revised at boundaries, and not
+shipped as permanent documentation.
+`/roadmap/construct` creates it. Reconcile it at PLAN closeout (`planning.md`), including when
+there is no next shard. Execution never writes it. A standalone PLAN does not require one. Retain
+it until its reconciliation and any unresolved handoff are satisfied. Suggested shape:
 
 - `## Design intent` — prose anchor, re-read at every boundary.
-- `## Sub-track DAG` — sub-tracks as nodes, dependencies as edges, one-line charge and category mix
-  each; the substrate sub-track marked; no session enumeration.
-- `## Cross-track contracts (coarse)` — tagged compiler- / test- / prose-enforced where evident.
+- `## Sub-track DAG` — sub-tracks as nodes with a coherent outcome each; name dependencies. No unit
+  or session enumeration. For code, include category mix and mark the substrate where applicable.
+- `## Cross-track contracts (coarse)` — producer, consumer, required result and validity conditions.
+  For code, tag compiler- / test- / prose-enforced where evident.
 - `## Sequencing & scope` — proposed order and the cost-of-wrong texture.
 - `## Discoveries & open questions` — inbox seeded at construction; reconciliation appends.
 - `## Status` — per sub-track: not-started / in-progress / done (a partial sub-track is marked
-  partial and names its stopping row).
+  partial and names the unmet obligations).
 
-## PLAN (`docs/PLAN.md` unless named otherwise)
+## PLAN (`docs/PLAN.md` by default)
+
+Both kinds record purpose, required outcomes and acceptance evidence, units ordered by dependency,
+contract obligations, progress, and discoveries. Name the source sub-track or mark the PLAN
+standalone. Keep the PLAN recoverable until reconciled, with pending work and handoffs resolved or
+carried forward. The formats below use different gates and ledger states; the shared readiness
+rule is in `planning.md`.
+
+### Code PLAN
 
 Starred sections are required by execution; their absence is a refusal or initialization path
 (`execution.md` preflight). Retain a PLAN until it is executed and reconciled and no pending row,
@@ -38,8 +54,8 @@ unconsumed handoff, deferred check, or unfolded discovery remains.
   `@architect` inflection marker; its design is made by a T1 `@plan-juncture` and then implemented
   at T2.
 - `## Session detail` — per row: deliverable, ≥1 KAT (a row whose deliverable cannot be a KAT has an
-  undefined contract: flag it), subtleties, deferrals. Rows after the substrate may be
-  lower-fidelity sketches. The integrative row's deliverable includes the register anneal
+  undefined contract: flag it), subtleties, deferrals. Future rows may be sketches within their
+  local knowledge horizons (`planning.md`). The integrative row includes the register anneal
   (`artifact-hygiene.md`). An `(F/C)` row also carries a Completion appendix (`paired-units.md`).
 - **`## Cross-session contracts`** ★ — one subsection per contract, tagged compiler- / test- /
   prose-enforced, with Defined-in and Consumed-by. Not-yet-frozen contracts say *"to be frozen at
@@ -57,7 +73,7 @@ unconsumed handoff, deferred check, or unfolded discovery remains.
   first `/plan/run` invocation (`halt-at-boundaries` for an unproven shard pattern), and the anneal
   denylist (seeded from `artifact-hygiene.md`, tunable here).
 
-### Row markers
+#### Row markers
 
 | Marker | Where | Meaning |
 |---|---|---|
@@ -72,7 +88,7 @@ Consumes none, expected files the durable files the arc touched (never rolling d
 pass that absorbs overruns earlier sessions deferred. It is omitted only when the user declines it
 at the shard confirm gate or the PLAN has a single session.
 
-### Ledger header and notes
+#### Ledger header and notes
 
 The header records: PLAN path; VERIFY_TEST / VERIFY_TYPES (and that a combined command satisfies
 both); the bound cadence or `none declared`; and, when a stash snapshot was lost, that drift before
@@ -87,7 +103,7 @@ input identity; environment; for `deferred`, the next mandatory checkpoint. A on
 checks" summary stays current. A historical row without a record is `unrecorded`. Semantics:
 `verification.md`.
 
-### Action-frame digest entry
+#### Action-frame digest entry
 
 ```
 ### <session-id> — <date>
@@ -100,7 +116,7 @@ Texture: <one sentence, or omit>
 Appended only for non-trivial iterations (a discovery was flagged, a contract flexed, or meaningful
 texture); clean iterations add nothing.
 
-## Juncture vocabulary
+#### Juncture vocabulary
 
 | Juncture type | Verdicts (one-shot return) |
 |---|---|
@@ -109,3 +125,19 @@ texture); clean iterations add nothing.
 | `boundary-transform` | `still-on-intent <notes>` · `drift-HALT <what changed and why>` |
 
 Verdict handling belongs to `execution.md`; the fork prompt belongs to the juncture template there.
+
+### Review PLAN
+
+- `## Purpose (design intent)` — objective, sub-track or standalone, project snapshot, scope,
+  authority reference, owner, and approved evidence/access/retention limits.
+- `## Acceptance gate` — required coverage and evidence, independent review, and any required
+  PLAN-level synthesis or outgoing handoff. Rules and outcomes: `review-units.md`.
+- `## Unit list` — table `ID` | `Question` | `Consumes`; name the contracts in `Consumes`.
+- `## Unit detail` — per ID: question and coverage, scope and authority limits, required evidence,
+  and remaining work. Reference evidence and the review record; do not inline raw material.
+- `## Cross-session contracts` — producer, consumer, required result or decision, and validity
+  conditions. Include inherited and outgoing sub-track contracts, or say none.
+- `## Progress ledger` — table `ID` | `Work` | `Conclusion` | `Owner disposition` | `Evidence / review`
+  | `Next`. Start at `pending`; record work, conclusion, and disposition independently.
+- `## Action-frame digest` — start at `*(none yet)*`. Record material discoveries and changed
+  handoffs, with affected contracts and unresolved obligations for boundary reconciliation.

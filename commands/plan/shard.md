@@ -1,15 +1,13 @@
 ---
-description: "[jf] Shard a roadmap, prose plan, or in-session design into an executable docs/PLAN.md for /plan/run, reconciling docs/ROADMAP.md first. Sharding only; does not execute. Args: [roadmap-or-plan-path] [sub-track]."
+description: "[jf] Draft a code or review PLAN from a roadmap, prose plan, or in-session design. Reconciles the prior ROADMAP boundary when applicable. Sharding only. Args: [roadmap-or-plan-path] [sub-track]."
 agent: architect
 subagent: false
 ---
 
 # /plan/shard
 
-Turn a long-arc design into the executable `docs/PLAN.md` that `/plan/run` consumes, reconciling
-`docs/ROADMAP.md` first. This command produces the shards and pauses for review; it never runs
-`/plan/run` (executing is a separate `@plan-admin` action). It runs the session as `@architect`; the
-switch persists after the command, with no automatic switch-back.
+Draft a bounded `docs/PLAN.md` for the campaign kind, then pause for review. It runs the session as
+`@architect`; the switch persists after the command, with no automatic switch-back.
 
 Source (optional `[roadmap-or-plan-path] [sub-track]`):
 
@@ -17,11 +15,9 @@ $ARGUMENTS
 
 ## Procedure
 
-Load the `multisession` skill. Then read, from the skill's base directory
-(`~/.config/opencode/skills/multisession/`), `references/planning.md`, `references/plan-format.md`,
-and `references/artifact-hygiene.md`. When a row is selected as `(F/C)`, also read
-`references/paired-units.md` before writing it. Follow the "Sharding" procedure in `planning.md`
-with the source above.
+Load the `multisession` skill and its sharding references. Follow the "Sharding" procedure in
+`planning.md` with the source above. For private review paths, use the authoring route in
+`review-units.md` instead of writing to the default path.
 
 Every write (ROADMAP reconciliation, PLAN, project `AGENTS.md` seed) sits behind the
 Question-tool confirmation described there. Sharding only: never execute a session or commit code.

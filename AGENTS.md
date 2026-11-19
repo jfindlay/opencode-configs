@@ -70,8 +70,8 @@ judgment register for; tier gating in the table binds.
 |                                        | user names a lens                                         |       |
 | `lean` skill                           | Auditing Lean statement/proof fidelity or translating     | T1/T2 |
 |                                        | Lean declarations to exposition; Lean projects only       |       |
-| `multisession` skill                   | Constructing a ROADMAP, sharding a PLAN, running or       | T1/T2 |
-|                                        | annealing a `/plan/run` chain, or acting as @plan-admin;  |       |
+| `multisession` skill                   | Planning or running a multisession campaign, annealing,   | T1/T2 |
+|                                        | or acting as @plan-admin;                                |       |
 |                                        | a dispatched worker gets its scope in the prompt and does |       |
 |                                        | not load the skill                                        |       |
 

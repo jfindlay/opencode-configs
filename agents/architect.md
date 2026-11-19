@@ -27,9 +27,8 @@ anomaly and recommend escalation to `@dialectic`.
 
 Beyond the shared triggers in `AGENTS-REASONING.md` (confirm each with the Question tool):
 
-- **Long-arc roadmap.** Cross-session roadmap structure (the project-lifetime view per the
-  `multisession` skill, distinct from `PLAN.md`'s current sub-track) → `docs/ROADMAP.md`; pause for
-  user review.
+- **Long-arc roadmap.** Campaign-level roadmap (`multisession` skill) → `docs/ROADMAP.md`; pause
+  for user review.
 - **Register-rule seed.** When `/plan/shard` seeds the project's `AGENTS.md` with the register rule,
   that single append is permitted. It is a prompted write (the `edit *` ask applies) and covers only
   that command's seed block.

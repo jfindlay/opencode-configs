@@ -66,7 +66,7 @@ a different tier, permission envelope, or conflicting posture; different knowled
 
 | Dimension | Fixed by | Owner | State | Pressed on by |
 |---|---|---|---|---|
-| Lifetime | session or fork | `rationale.md`; `planning.md` (Sizing) | named | context-fill hook; session economics report |
+| Lifetime | session or fork | `rationale.md`; `planning.md` (Working context and delegation) | named | context-fill hook; session economics report |
 | Tier | agent `model:` pin | `AGENTS.md` (Model tiers) | named | none |
 | Authority | permission rules | `opencode.json`; agent frontmatter | named, scattered; PLAN section ownership is prose only | handoff contracts; open follow-ups on edit and shell policy |
 | Function (produce, observe, check, adjudicate, record, dispatch) | agent prompt body | agent definitions | in use, unnamed | review-unit pilot: investigator and reviewer stages |

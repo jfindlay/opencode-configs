@@ -1,13 +1,13 @@
 ---
-description: "[jf] Autonomously execute a session-sharded plan file as a 1:1 session:commit chain through @plan-admin. Args: [plan-path] [may-reshard|halt-at-boundaries]; plan path defaults to docs/PLAN.md."
+description: "[jf] Autonomously execute a sharded code PLAN through @plan-admin. Args: [plan-path] [may-reshard|halt-at-boundaries]; plan path defaults to docs/PLAN.md."
 agent: plan-admin
 subagent: false
 ---
 
 # /plan/run
 
-Drive an already-sharded PLAN to completion as an autonomous chain. This command executes; it does
-not shard (that is an interactive `@architect` task via `/plan/shard`). It runs the session as
+Drive an already-sharded code PLAN to completion. This command executes; it does not shard (that is
+an interactive `@architect` task via `/plan/shard`). It runs the session as
 `@plan-admin`; the switch persists after the run, with no automatic switch-back.
 
 Arguments (`[plan-path] [may-reshard|halt-at-boundaries]`; plan path defaults to `docs/PLAN.md`):

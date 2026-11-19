@@ -49,10 +49,9 @@ Relentlessly transactional. Agents read them to get oriented to the project or c
 - **User-level agent infrastructure** lives at `~/.config/opencode/`. Loading rules for each file
   are documented in AGENTS.md `## Document loading rules`.
 - **All other agent-facing markdown is rolling context** (`PLAN.md`, `NOTES.md`, and in long-arc
-  projects a project-lifetime `ROADMAP.md`). Rolling-context content has exactly two intended exits:
-  (i) effect a change in the code, or (ii) land in `AGENTS.md` / `README.md`. Content that does
-  neither is dead weight and should be removed at merge time. A `ROADMAP.md` lives for the project,
-  not for one phase, and is still not permanent shipped documentation.
+  campaigns a campaign-level `ROADMAP.md`). Rolling context is not permanent shipped documentation.
+  Move durable guidance into `AGENTS.md` or `README.md`; keep required review records in their
+  approved evidence location.
   - `PLAN.md` holds the current phase (or sub-track): what is decided, open, and next. Keep it
     concise, sized to the work and the context that will hold it.
   - `NOTES.md` is append-mostly: decisions, framings, mental models, and learnings captured

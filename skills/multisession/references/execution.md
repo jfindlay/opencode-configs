@@ -21,11 +21,10 @@ no `(F/C)` row and no declared cadence never need either.
   iterations. Each iteration ends with a session commit and a ledger commit (6b), so the tree is
   clean and the committed ledger exactly matches the last committed session. The one exception is
   the F/C in-flight checkpoint (`paired-units.md`).
-- **Scope.** The driver runs an already-sharded PLAN: it constructs no successive PLAN, writes no
-  ROADMAP, and acquires no sharding authority from prose. `may-reshard` covers only the additive
-  path in step 4e. Its gates are code-oriented (KAT, tests, types, commit), so a row whose
-  deliverable cannot meet them is surfaced, never waived or reported as passed (`planning.md`,
-  "Horizons, participation, and delegation").
+- **Scope.** The driver runs an already-sharded code PLAN. It constructs no successive PLAN, writes
+  no ROADMAP, and acquires no sharding authority from prose. `may-reshard` covers only the additive
+  path in step 4e. If a deliverable cannot meet its gates (KAT, tests, types, commit), surface the
+  mismatch; do not waive a gate or report it as passed.
 - **Fiduciary latitude.** Invoking `/plan/run` accepts the implementation path-space the agents
   judge best, not a literal line-item contract. Medium deviation that a fork reconciles against the
   PLAN rides through, reported in the digest; halts are reserved for the irreconcilable (see Stops).
@@ -34,7 +33,10 @@ no `(F/C)` row and no declared cadence never need either.
 
 1. **Bind PLAN.** The first path-like token (ending `.md` or any explicit path) of the arguments is
    PLAN; default `docs/PLAN.md`. Remaining tokens are run flags. Ask which if several sharded plans
-   exist and none was named.
+   exist and none was named. Apply the campaign kind declaration in `plan-format.md` before VERIFY
+   discovery, writes, or dispatch. Refuse review and point to `/plan/review`; for older records
+   titled `# Project assessment (manual)`, refuse and point to migration in `review-units.md`.
+   Refuse unknown or conflicting declarations. Unmarked artifacts must meet the code preconditions.
 2. **Bind VERIFY.** Discover; do not assume `make`. Check in order: `Makefile` `test`/`typecheck`
    targets; `tox.ini` / `pyproject.toml [tool.tox]` (the project's analyze invocation, e.g.
    `~/.local/bin/tox -m analyze`, which subsumes tests, types, lint, coverage); `package.json`

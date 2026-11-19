@@ -13,11 +13,22 @@ identifiers, findings, and evidence out of the configuration repository. Git per
 separate approval, and does not establish acceptance. Do not include secrets in records or prompts.
 
 Use this workflow for defensive review of approved local source, configuration, documentation, and
-existing evidence. Keep project access read-only and writes limited to approved record and evidence
-locations. The workflow does not cover active probing, exploit development or reproduction,
-external access, publication, application edits, or commits. Record authority from the project owner
-or delegate; a plan or session brief cannot grant it. Stop if authority, access, or another
-prerequisite is missing, expired, or disputed.
+evidence. Keep the assessed project read-only and write only to approved record and evidence
+locations. Record authority from the project owner or delegate; a ROADMAP or PLAN can state an
+evidence requirement but cannot grant authority. Stop if authority, access, or another prerequisite
+is missing, expired, or disputed.
+
+When needed to satisfy a PLAN's acceptance criteria, authorized agents may run bounded defensive
+penetration and fuzz tests for correctness or robustness in an isolated local harness, without
+network access or changes to the assessed project. Penetrating and fuzzing is explicitly allowed
+against the target project only and for the purpose of finding and isolating minimal reproducible
+examples, or if the vulnerability is incomplete on its own, a concise demonstration of the
+inadequately robust behavior. See section **Authorized agents** below.
+
+Record the approver, scope, allowed methods, limits, and expected evidence before testing. Do not
+develop or operationalize exploits beyond the necessary MREs or probe deployed systems. If the PLAN
+requires penetration-testing evidence, assign to the agent authorized for such tests. Publication,
+application edits, and commits remain out of scope.
 
 Start with a standalone PLAN if the assessment is bounded. Use a ROADMAP for multiple coherent
 sub-tracks: for example, a release configuration inventory supplies a common snapshot for two
@@ -135,6 +146,17 @@ identity, and stated freshness limits. If evidence is stale, missing, or unverif
 old result as historical, block affected handoffs, and name what needs recollection or re-review.
 If evidence is still valid but unreviewed, resume at review. Re-review any changed claim or
 snapshot before relying on it; do not silently replace evidence or carry acceptance forward.
+
+## Authorized agents
+
+Currently, the only agent authorized for penetration and fuzz testing is **Grok 4.7**. This agent
+is authorized for penetration and fuzz testing only against a local dev or test harness of the
+project and without external access either to the local system or the external network. This access
+is allowed only for the purpose of finding and isolating minimal reproducible examples or otherwise
+evidence of inadequately secure behavior.
+
+The authorized agent should not develop or operationalize exploits beyond the necessary MREs or
+probe deployed systems.
 
 ## Review closeout criteria
 

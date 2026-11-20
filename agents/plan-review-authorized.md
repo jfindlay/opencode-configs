@@ -1,7 +1,7 @@
 ---
 description: "[jf] Authorized collector for penetration and fuzz in a review PLAN; returns evidence, not a verdict."
 mode: subagent
-model: opencode/grok-4.7
+model: xai/grok-4.7
 permissions:
   # Appended after the global rules, which stay in force and are not restated: shell and edit ask,
   # `git push` is denied, glob and grep are allowed. Question is denied so scope confirmation stays

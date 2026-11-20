@@ -3,13 +3,15 @@
 ## Bind and route the PLAN
 
 Use the first path-like argument as the PLAN; default to `docs/PLAN.md`. Ask which if several
-sharded plans exist and no path was named. The remaining arguments are code-only run flags. For a
-private or known review record, confirm the path and session are approved before reading. Determine
-the campaign kind from the PLAN header (`plan-format.md`) before reading evidence, discovering
-verification commands, writing, or dispatching.
+sharded plans exist and no path was named. The remaining arguments are code-only run flags, except
+for `/plan/review`, whose unit ID and stage hint `review.md` owns. For a private or known review
+record, confirm the path and session are approved before reading. Determine the campaign kind from
+the PLAN header (`plan-format.md`) before reading evidence, discovering verification commands,
+writing, or dispatching.
 
-- **Review:** reject code-only flags. Load `review.md` and follow its transition loop instead of
-  the code loop below.
+- **Review:** reject code-only flags. Load `review.md` and follow its transition loop (a focused
+  run under `/plan/review`) instead of the code loop below. `/plan/review` on a code PLAN is
+  refused.
 - **Code:** follow the code loop below. Read `artifact-hygiene.md` before the first dispatch; load
   `paired-units.md` and `verification.md` only on the triggers named below. An unmarked PLAN must
   meet the code preconditions.

@@ -35,8 +35,9 @@ its work, authority, evidence, and acceptance without needing another planning d
   plan wording that leaks into durable files (`artifact-hygiene.md`).
 - **Project review (`review`).** Examines a project snapshot without changing it. For example,
   investigation supplies revision-bound evidence to an independent reviewer; accepted conclusions
-  can feed a synthesis unit. Approved review records and evidence are the writable outputs. See
-  `review.md` for workflow entry points and acceptance rules.
+  can feed a synthesis unit. Approved review records and evidence are the writable outputs; worker
+  access beyond inspection is scoped per unit. See `review.md` for workflow entry points and
+  acceptance rules.
 
 ## Code delivery planning
 
@@ -203,8 +204,10 @@ A replacement never silently drops an obligation or its supporting record.
 ### Review PLAN
 
 Refine the sub-track or standalone intent using the review shape in `plan-format.md`. Bound units
-by question, coverage, and recoverable evidence; preserve incoming and outgoing handoffs. After
-confirmation and review of the PLAN, use the execution route in `review.md`.
+by question, coverage, and recoverable evidence; preserve incoming and outgoing handoffs. Plan each
+unit's worker access per role within its authority (`review.md`); leave it `inspect` unless a check
+is needed and approved. After confirmation and review of the PLAN, use the execution route in
+`review.md`.
 
 ### Code PLAN
 

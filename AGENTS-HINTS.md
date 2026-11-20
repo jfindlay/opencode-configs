@@ -37,6 +37,14 @@ A command's `agent:` means "run AS". If OpenCode treats that agent as `mode: sub
 an auto-dispatch directive ("call the task tool with subagent: <X>") to the rendered prompt; name a
 primary agent such as `architect` in the frontmatter to preempt it.
 
+## Agent permission rules append to the global ones
+
+An agent's `permissions` are appended after the global array (last match wins), so a leading
+`* deny` wipes the global shell and edit rules, `git push` deny, and the glob/grep allows; the agent
+then needs each re-granted and re-ordered by hand. Prefer inheriting the global rules and appending
+denies for the tools the role never needs. Unlisted actions (MCP tools, plugins) keep the global
+`*` ask. `opencode debug agents` prints each agent's merged effective list, in order.
+
 ## Structural fixes beat prompt reminders for high-cost failures
 
 `AGENTS.md` rules fire reliably for an agent with an explicit prompt body and unreliably for one
@@ -46,15 +54,11 @@ the native file tools). For failures that are costly (kill the session, dirty th
 context) and need the model to remember at every call site, use a structural layer instead: a plugin
 hook (`plugins/no-interactive-editor.js` for editor hangs), a denylist, or a permission rule.
 
-## Nested subagent dispatches can hang on permission prompts
+## Nested subagent prompts surface
 
-A permission prompt raised by a nested subagent for a tool outside its allowlist may not route back
-to the user: the inner agent waits for approval, the outer waits for the inner. Root cause is
-unconfirmed. In the inner prompt, include: *"IMPORTANT: if you encounter ANY permission prompt that
-would block execution, stop immediately and return what you have so far with a clear note describing
-the blocked tool call."* To verify an agent's behaviour, prefer a direct fork from a clean primary
-session over nested forking; if nesting is needed, make the allowlist cover every call and keep the
-clause.
+A permission prompt or Question from a subagent reaches the user. Do not widen an allowlist to avoid
+a prompt the user can answer. If a prompt is dismissed, or the client cannot present it, the inner
+agent stops and returns the blocked call; it does not work around the denial.
 
 ## Autosquash conflicts resolved wholesale cross-contaminate commits
 

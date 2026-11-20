@@ -21,7 +21,9 @@ ROADMAP (optional) ──shard──► PLAN ──/plan/run by kind──► PL
 - `@plan-admin` (T2) runs code PLANs as a mechanical loop: `@build` implements, `@explore`
   researches, `@committer` commits, and `@plan-juncture` (T1) is forked only at inflection,
   discovery, and sub-track boundary junctures. For review PLANs, it runs the graph-driven review
-  transition loop. `/plan/review` is the same transition, single-stepped.
+  transition loop, and asks the owner a localized Question where a check, an authorized-agent
+  dispatch, or supplied evidence needs approval. `/plan/review` is the same transition as a focused
+  run of one unit.
 - `/plan/anneal` (`@build`) removes leaked plan coordinates from durable files on demand.
 
 ## Resources

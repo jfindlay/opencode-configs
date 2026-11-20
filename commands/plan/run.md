@@ -8,7 +8,8 @@ subagent: false
 
 Drive an already-sharded PLAN to completion. This command executes; it does not shard (that is
 an interactive `@architect` task via `/plan/shard`). It runs the session as
-`@plan-admin`; the switch persists after the run, with no automatic switch-back.
+`@plan-admin`; the switch persists after the run, with no automatic switch-back. It runs the whole
+graph; `/plan/review` runs one review unit.
 
 Arguments (`[plan-path] [may-reshard|halt-at-boundaries]`; plan path defaults to `docs/PLAN.md`):
 

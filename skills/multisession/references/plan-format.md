@@ -133,9 +133,10 @@ Verdict handling belongs to `execution.md`; the fork prompt belongs to the junct
 - `## Acceptance gate` — required coverage and evidence, independent review, and any required
   PLAN-level synthesis or outgoing handoff. Rules and outcomes: `review.md`.
 - `## Unit list` — table `ID` | `Question` | `Consumes`; name the contracts in `Consumes`.
-- `## Unit detail` — per ID: question and coverage, scope and authority limits, required evidence,
-  and remaining work. Reference evidence and the review record; do not inline raw material. For
-  optional T1 cold-review routing, see `review.md`.
+- `## Unit detail` — per ID: question and coverage, scope and authority limits, worker access per
+  role (default `inspect`; `review.md`), required evidence, and remaining work. Reference evidence
+  and the review record; do not inline raw material. For optional T1 cold-review routing, see
+  `review.md`.
 - `## Cross-session contracts` — producer, consumer, required result or decision, validity
   conditions, and status (`open`, `satisfied`, `stale`; `review.md`). Include inherited and
   outgoing sub-track contracts, or say none.

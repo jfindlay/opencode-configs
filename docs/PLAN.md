@@ -268,7 +268,7 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 | 2 | Track dispatched work through interruption, late return, stale markers and closeout | done | fb2d22a | — Walkthrough KATs held (interrupted dispatch record; late return inventoried; dead marker cleared only by owner entry). One adjudicated correction applied (owner supplies child id for an interrupted foreground dispatch); consumed 1 of 2 fix-budget dispatches. |
 | 3 | Persist worker returns, correct by diff-checked hunks, pin full hashes, carry the correction count | done | 6c25d44 | — Walkthrough KATs held (no-transcription handoff; patch applied and `diff`-checked; `CORRECTIONS n of 2` line). Added `Work`-line named exception and a pin-note rule; one over-width line in `review.md` (~420) deferred; agent-body frontmatter `description` lines pre-existing over width. |
 | 4 | Cut near-mechanical review returns and route reviewer obligations to later dispatches | done | f45e4ee | W-RETURN (clarified before freeze: one mechanical correction per revision not itself produced by one). Walkthrough KATs held (width overrun never reaches reviewer; obligation appears in pending unit's dispatch; mechanical failure path; `<n> of <m>` consistent). One adjudicated correction dispatch applied (1 of 2 fix-budget). Pre-existing over-width table rows in `plan-format.md` (81, 123) left. |
-| 5 | Size review PLANs from agent pace and check reason lists and rule conflicts at shard time | pending | | |
+| 5 | Size review PLANs from agent pace and check reason lists and rule conflicts at shard time | done | 1f34f44 | — Walkthrough KATs held (shard states pace, margin, collector choice; owner stop recordable). Spend per child recorded in the review PLAN's `Evidence / review` cell beside each dispatch; sanitized workflow feedback in the digest. Wording-rule reconciliation (width, deliverable sections, register list) stated once in `planning.md`. Pre-existing over-width lines in `planning.md`, `verification.md`, `plan-format.md`, `execution.md` untouched. |
 | 6 ◆ | Check each dispatch against the approved plan and record spend per child | pending | | |
 
 ## Action-frame digest
@@ -301,6 +301,12 @@ Texture: none.
 Discovery/flex: worker noted W-RETURN's "one mechanical correction per revision" reads as unbounded if each corrected revision that fails again earns another; adjudicated `internal-continue`: intended meaning is one mechanical correction per revision not itself produced by one, then owner. PLAN text and review.md step 2 and Resume bullets clarified before the freeze.
 Affected: W-RETURN (wording clarified, meaning unchanged)
 Deferred: yes — row 6 boundary walkthrough includes a resume after a second mechanical failure (expected: unit `returned` for the owner, no further mechanical correction).
+Texture: none.
+
+### 5 — 2026-11-25
+Discovery/flex: none; row 5 placed spend per child in the review PLAN's `Evidence / review` cell (calls used of `CAP`, run-record start/end, tool-reported cost) and sanitized workflow feedback in the digest — row 6's ledger recording must write there, not a new file.
+Affected: none
+Deferred: yes — row 6 spend-per-child recording follows that location and accepts an owner-supplied child id for an interrupted foreground dispatch.
 Texture: none.
 
 ## Discoveries & risks

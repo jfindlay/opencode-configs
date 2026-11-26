@@ -23,4 +23,5 @@ autonomous work begins; ask for it first.
 
 Load the `multisession` skill, `references/plan-format.md`, and `references/review.md`. Follow the
 entry checks, run preflight, and the focused-run route in the Transition section, and ask the
-owner only the localized questions in Execution evidence. Make no commit.
+owner only the localized questions in Execution evidence. Compare each dispatch with the approved
+plan before sending and record spend per child, as `@plan-admin` defines. Make no commit.

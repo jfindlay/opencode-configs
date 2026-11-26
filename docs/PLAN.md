@@ -146,10 +146,58 @@ would match nearly every line; prune-on-contact under `AGENTS-LOCAL.md` covers c
 
 ### W-RECORD (prose-enforced)
 
-Defined in: row 1 (juncture design). Consumed by: rows 2–6. The recording form and record
-vocabulary for review evidence: where a worker writes command evidence and candidates, the
-digest-return shape, full-hash rule, scratch location. Named once in `review.md`; other files
-reference it. **To be frozen at row 1.**
+Defined in: row 1 (juncture design, resolved below). Consumed by: rows 2–6. Frozen at row 1's
+commit.
+
+**Vocabulary** (dispatch field names; defined once in `review.md` "Evidence, acceptance, and
+resume", replacing its "record command, working directory, exit status, and readable output"
+sentence; templates and agent bodies use the names without redefining them):
+
+- `EVIDENCE OUTPUT`: new, unused directory per dispatch in approved evidence storage. Holds run
+  records, every executed script, and any output a claim cites (filtered output included).
+- `SCRATCH`: per-dispatch location outside the assessed tree for transient work. Nothing a claim
+  cites lives there; it is inventoried at closeout (row 2 owns the inventory).
+- **Run record:** one directory per executed command or script under `EVIDENCE OUTPUT`, one file
+  per field, named by the field: `cmd` (exact command text; for a script, its saved path and full
+  hash), `cwd`, `start`, `end` (UTC, written by the shell), `stdout`, `stderr`, `exit`. The shell
+  or an approved recorder script writes these files, never the agent's write or edit calls. A
+  script, including prep and recorder scripts, is saved under `EVIDENCE OUTPUT` before it runs. The
+  evidence ID names the run directory.
+- `RECORD`: a new file path where a worker writes its full return; granted by naming it, even under
+  `inspect`. Rows 3–4 apply it to investigator, corrector, and reviewer dispatches.
+- **Digest return:** the chat return is the `RECORD` path and its full hash, then a digest: per run,
+  evidence ID, exit, one-line outcome; per dispatch, calls used of `CAP`, stop reason (`complete`,
+  `cap`, or `blocked`), and what was not run or not recorded. No pasted output; excerpts are
+  locators into run records.
+- **Full-hash rule:** every recorded or returned hash is full: the full commit hash for a revision,
+  full SHA-256 for a file. Never abbreviated.
+
+**Collection budget and sequencing** (authoritative in `review.md` Authorized agents; its dispatch
+template gains `CAP`, `RUN`, `SCRATCH`, `RECORD` lines and the digest RETURN; existing lines stay
+in place so no template is restructured):
+
+- `CAP`: tool calls per dispatch, set in the approved plan. A stop rule: when the next call would
+  exceed it, make no call and return the digest with stop reason `cap` and the unrun part.
+- One run per fresh dispatch. `RUN` names the plan-fixed method, `script` (one saved file, one
+  launch) or `inline` (one call per step), and the approved sequence. The collector cannot switch
+  method. Reading, discovery, and writing the script happen before the first timed command.
+- **Time bound (I5).** Each timed command or script carries its own time limit from the plan; the
+  run's bound is the sum of those limits, verified by the `start` and `end` records, never the
+  dispatch's wall clock. Permission prompts arise only at tool-call time, between executing
+  commands, so an owner's wait and the agent's reading fall outside the bound by construction; under
+  `script` the one prompt precedes the clock. SCOPE expiry stays wall-clock. No plugin.
+- **Tripwire unchanged.** SCOPE lists the paths the run reads and writes (inputs, `EVIDENCE
+  OUTPUT`, `SCRATCH`). A prompt is approved only for a call and paths inside SCOPE; anything else is
+  not issued and comes back as `blocked`. The prompt for a script launch covers the saved script,
+  which runs only the approved sequence.
+
+**Placement.** `review.md` holds every rule above. `agents/plan-review-authorized.md` carries the
+collector's behaviour (cap stop, one run, shell-written records, saved scripts, method from `RUN`,
+digest return) under the loads-nothing exception. `review.md` Execution evidence keeps the
+tripwire paragraph, adds the path clause, and points to Authorized agents for the bound.
+`AGENTS-HINTS.md` (advisory): the scanner rejects functions, variables, and command substitution,
+so such a sequence runs as a saved script; a nested prompt's wait is wall time the subagent cannot
+see. Row 1 needs no file beyond its Expected files.
 
 ## Progress ledger
 
@@ -158,7 +206,7 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 
 | # | Session | Status | Commit | Froze |
 |---|---|---|---|---|
-| 1 | Give authorized collection a budget, a shell-written recording form and a fixed sequencing method | pending | | |
+| 1 | Give authorized collection a budget, a shell-written recording form and a fixed sequencing method | done | 73ee785 | W-RECORD. Walkthrough KATs held (cap/digest/recording form; cap-stop early return; prompt tripwire + time bound). Note: collector template's `EVIDENCE OUTPUT: <new, unused paths inside the workspace>` line differs from the definition's "approved evidence storage" (left in place); one over-width line in `review.md` (~306, ~1 line) deferred, plus pre-existing over-width lines in `plan-review-authorized.md:2` and `AGENTS-HINTS.md:54`. |
 | 2 | Track dispatched work through interruption, late return, stale markers and closeout | pending | | |
 | 3 | Persist worker returns, correct by diff-checked hunks, pin full hashes, carry the correction count | pending | | |
 | 4 | Cut near-mechanical review returns and route reviewer obligations to later dispatches | pending | | |
@@ -167,7 +215,11 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 
 ## Action-frame digest
 
-*(none yet)*
+### 1 — 2026-11-25
+Discovery/flex: inflection designed and self-cleared (`design-confident`); I5 resolved without a plugin (permission prompts arise only at tool-call time, so per-command limits verified by `start`/`end` records exclude owner-wait by construction).
+Affected: W-RECORD (frozen at row 1's commit)
+Deferred: yes — fork flagged for owner attention: under the `script` method one prompt approves a whole saved sequence, so the owner should inspect the saved script, not only the launch command; row 6 boundary walkthrough should re-check this.
+Texture: template gains `CAP`/`RUN`/`SCRATCH`/`RECORD` lines without restructuring, to avoid collision with row 4.
 
 ## Discoveries & risks
 

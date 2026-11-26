@@ -269,7 +269,7 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 | 3 | Persist worker returns, correct by diff-checked hunks, pin full hashes, carry the correction count | done | 6c25d44 | — Walkthrough KATs held (no-transcription handoff; patch applied and `diff`-checked; `CORRECTIONS n of 2` line). Added `Work`-line named exception and a pin-note rule; one over-width line in `review.md` (~420) deferred; agent-body frontmatter `description` lines pre-existing over width. |
 | 4 | Cut near-mechanical review returns and route reviewer obligations to later dispatches | done | f45e4ee | W-RETURN (clarified before freeze: one mechanical correction per revision not itself produced by one). Walkthrough KATs held (width overrun never reaches reviewer; obligation appears in pending unit's dispatch; mechanical failure path; `<n> of <m>` consistent). One adjudicated correction dispatch applied (1 of 2 fix-budget). Pre-existing over-width table rows in `plan-format.md` (81, 123) left. |
 | 5 | Size review PLANs from agent pace and check reason lists and rule conflicts at shard time | done | 1f34f44 | — Walkthrough KATs held (shard states pace, margin, collector choice; owner stop recordable). Spend per child recorded in the review PLAN's `Evidence / review` cell beside each dispatch; sanitized workflow feedback in the digest. Wording-rule reconciliation (width, deliverable sections, register list) stated once in `planning.md`. Pre-existing over-width lines in `planning.md`, `verification.md`, `plan-format.md`, `execution.md` untouched. |
-| 6 ◆ | Check each dispatch against the approved plan and record spend per child | pending | | |
+| 6 ◆ | Check each dispatch against the approved plan and record spend per child | done | 3d6555d | — Walkthrough KATs held (forbidden contingency stopped before send; spend in `Evidence / review`). Rule lives in `agents/plan-admin.md` ("Each dispatch and each return"); commands carry one-line references. Boundary walkthrough: all scenarios hold except (b) script-method owner inspection of the saved script only implied. Worker-reported gaps carried to the boundary fork (below). |
 
 ## Action-frame digest
 
@@ -307,6 +307,12 @@ Texture: none.
 Discovery/flex: none; row 5 placed spend per child in the review PLAN's `Evidence / review` cell (calls used of `CAP`, run-record start/end, tool-reported cost) and sanitized workflow feedback in the digest — row 6's ledger recording must write there, not a new file.
 Affected: none
 Deferred: yes — row 6 spend-per-child recording follows that location and accepts an owner-supplied child id for an interrupted foreground dispatch.
+Texture: none.
+
+### 6 — 2026-11-25
+Discovery/flex: worker reported four gaps, none contradicting a frozen contract: (1) script-method: owner inspection of the saved script at the launch prompt is only implied (`review.md` Tripwire bullet; recommendation: launch command carries the script's full SHA-256 and the owner approves script with launch); (2) "contingency", "recipe" and "first-command form" have no named place in `planning.md` Review PLAN / `plan-format.md` (recommendation: name them in the Collection field with the real-output-shape run record); (3) collector id for a returned dispatch whose id was never yielded is uncovered; (4) collector template `EVIDENCE OUTPUT: <new, unused paths inside the workspace>` conflicts with the definition ("approved evidence storage"; recommendation: reword to `<new, unused directory in approved evidence storage>`).
+Affected: none
+Deferred: yes — all four go to the boundary fork; edits would fall in `review.md`, `planning.md`, `plan-format.md`, outside row 6's files.
 Texture: none.
 
 ## Discoveries & risks

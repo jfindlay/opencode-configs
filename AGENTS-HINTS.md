@@ -20,7 +20,9 @@ stay part of the matched text. Syntax the scanner cannot analyze is rejected bef
    `git diff > f` and `git log --output=f` match. Role limits such as "read-only" stay in the
    agent's prompt.
 3. **Scanner errors are a separate class** from configured denials; widening rules does not fix
-   them. Report the failing expression rather than rephrasing it.
+   them. Report the failing expression rather than rephrasing it. The scanner rejects functions,
+   variables, and command substitution, so a sequence that needs them runs as a saved script, one
+   launch with one prompt.
 4. **Allow once, or edit the config.** Approve an individual request with Allow once. Allow always
    persists per project across sessions, so recurring authority belongs in reviewed config, not in
    broad saved approvals.
@@ -58,7 +60,9 @@ hook (`plugins/no-interactive-editor.js` for editor hangs), a denylist, or a per
 
 A permission prompt or Question from a subagent reaches the user. Do not widen an allowlist to avoid
 a prompt the user can answer. If a prompt is dismissed, or the client cannot present it, the inner
-agent stops and returns the blocked call; it does not work around the denial.
+agent stops and returns the blocked call; it does not work around the denial. The user's wait on a
+nested prompt is wall time the subagent cannot see, so a time limit on its commands is checked from
+their recorded start and end, not from the dispatch's elapsed time.
 
 ## Autosquash conflicts resolved wholesale cross-contaminate commits
 

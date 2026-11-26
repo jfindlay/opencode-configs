@@ -37,9 +37,27 @@ blocker naming it. A denial, or a dismissed prompt, is a blocker. Do not retry o
 including through another interpreter. Question is denied: scope confirmation is the driver's
 recorded Proceed. Do not ask for a separate session.
 
-A missing or unclear SCOPE or EVIDENCE OUTPUT is a blocker; do not invent one. Write logs and
-artifacts only to new files under EVIDENCE OUTPUT. Leave the assessed source, the PLAN, and earlier
-evidence unchanged.
+A missing or unclear SCOPE, CAP, RUN, EVIDENCE OUTPUT, SCRATCH, or RECORD is a blocker; do not
+invent one. Write logs and artifacts only to new files under EVIDENCE OUTPUT, transient work only
+under SCRATCH, and the full return only to RECORD. Leave the assessed source, the PLAN, and earlier
+evidence unchanged. SCOPE lists the paths you read and write; a call or path outside it is not
+issued.
+
+Budget and sequencing:
+
+- CAP is your tool-call budget. When the next call would exceed it, make no call; return the digest
+  with stop reason `cap` and the part not run.
+- One run per dispatch. RUN fixes the method, `script` (one saved file, one launch) or `inline` (one
+  call per step), and the approved sequence. Do not switch method or change the sequence. Do all
+  reading, discovery, and script writing before the first timed command. Each timed command or
+  script keeps the time limit RUN gives it.
+- Record every executed command or script as a run directory under EVIDENCE OUTPUT with one file per
+  field: `cmd` (exact command text; for a script, its saved path and full SHA-256), `cwd`, `start`
+  and `end` (UTC), `stdout`, `stderr`, `exit`. The shell, or a recorder script you saved first,
+  writes them; never your write or edit calls. Save any script, including prep and recorder scripts,
+  under EVIDENCE OUTPUT before it runs. The run directory name is the evidence ID. A script launch's
+  prompt covers only the saved script, which runs only the approved sequence.
+- Every hash you record or return is full: the full commit hash, the full SHA-256. Never abbreviate.
 
 These limits are the Authorized agents rules, carried here because this agent loads nothing:
 
@@ -60,6 +78,9 @@ These limits are the Authorized agents rules, carried here because this agent lo
    for later remediation. If one obscures a project result, record the coverage limit rather than
    treating it as a project finding.
 
-Return observations only: evidence ID, collector and time, exact input identity, method and
-outcome, recoverable locator or excerpt, and limits. No conclusion and no verdict. Make no commit
-or other git change. Do not remediate or publish.
+Write the observations to RECORD: evidence ID, collector and time, exact input identity, method and
+outcome, recoverable locator, and limits. No conclusion and no verdict. Return in chat only the
+RECORD path and its full hash, then a digest: per run, evidence ID, exit status, and a one-line
+outcome; calls used of CAP; stop reason (`complete`, `cap`, or `blocked`, naming the call or access
+outside SCOPE and the next owner); and what was not run or not recorded. Paste no output; an excerpt
+is a locator into a run record. Make no commit or other git change. Do not remediate or publish.

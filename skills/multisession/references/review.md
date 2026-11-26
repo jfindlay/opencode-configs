@@ -289,8 +289,10 @@ Options: Proceed, Defer, Stop. Proceed approves only the named action.
 
   Shell and edit still ask on that dispatch. A prompt is the command tripwire: it is not a new
   session and not a change to the recorded scope. The driver does not treat an approved prompt as a
-  wider Proceed. A call outside the recorded scope comes back as a blocker; the driver asks a new
-  Question for that new scope rather than letting the dispatch continue into it.
+  wider Proceed. A prompt is approved only for a call and paths inside the recorded scope. A call
+  outside it comes back as a blocker; the driver asks a new Question for that new scope rather than
+  letting the dispatch continue into it. The run's time bound is in
+  [Authorized agents](#authorized-agents).
 
   If the unit's recorded authority or evidence obligations require this evidence and it is not yet
   recorded, collect it before step 1. A need discovered during investigation is a blocker and takes
@@ -299,9 +301,9 @@ Options: Proceed, Defer, Stop. Proceed approves only the named action.
   dispatch stays `in progress` and is not retried automatically; the owner makes the unit eligible
   before another dispatch.
 
-  The agent returns observations only. After the return, the driver checks that the assessed source
-  and the PLAN are unchanged, then records the evidence with that agent and its child-session ID as
-  collector. A change, a missing return, or evidence outside the recorded scope leaves the unit
+  The agent returns observations only, as a digest and its `RECORD`. After the return, the driver
+  checks that the assessed source and the PLAN are unchanged, then records the evidence with that
+  agent and its child-session ID as collector. A change, a missing return, or evidence outside the recorded scope leaves the unit
   `blocked`. A pass is followed by a fresh `inspect` investigator who records the candidate (step
   1); cold review (step 2) is the only review.
 
@@ -383,9 +385,30 @@ RETURN
 For each observation, record an ID, collector and time, exact input identity, method and outcome,
 recoverable artifact reference with an excerpt or locator, and material limits. Identify the source
 revision and relevant local changes; for other observations identify the snapshot, environment, and
-observation time. If relying on a completed check, record command, working directory, exit status,
-and readable output. An interrupted check is not passing evidence. For each claim, cite evidence IDs
-and explain the inference and its limits. Passing application checks alone do not validate it.
+observation time. If relying on a completed check, cite its run record. An interrupted check is not
+passing evidence. For each claim, cite evidence IDs and explain the inference and its limits.
+Passing application checks alone do not validate it.
+
+Dispatch fields and records, defined here and used by name elsewhere:
+
+- `EVIDENCE OUTPUT`: a new, unused directory per dispatch in approved evidence storage. It holds the
+  run records, every executed script, and any output a claim cites, filtered output included.
+- `SCRATCH`: a per-dispatch location outside the assessed tree for transient work. No claim cites
+  anything in it.
+- **Run record:** one directory per executed command or script under `EVIDENCE OUTPUT`, one file per
+  field, named by the field: `cmd` (exact command text; for a script, its saved path and full
+  hash), `cwd`, `start` and `end` (UTC, written by the shell), `stdout`, `stderr`, `exit`. The shell
+  or an approved recorder script writes these files, never the agent's write or edit calls. A
+  script, including a prep or recorder script, is saved under `EVIDENCE OUTPUT` before it runs. The
+  evidence ID names the run directory.
+- `RECORD`: a new file path where a worker writes its full return. Naming it grants that one write,
+  even under `inspect`.
+- **Digest return:** the chat return is the `RECORD` path and its full hash, then a digest: per run,
+  evidence ID, exit status, and a one-line outcome; per dispatch, calls used of `CAP`, stop reason
+  (`complete`, `cap`, or `blocked`), and what was not run or not recorded. No pasted output; an
+  excerpt is a locator into a run record.
+- **Full hashes:** every recorded or returned hash is full: the full commit hash for a revision, the
+  full SHA-256 for a file. Never abbreviated.
 
 Keep these fields independent:
 
@@ -442,22 +465,47 @@ them because it loads nothing else.
    for later remediation. If one obscures a project result, record the coverage limit rather than
    treating it as a project finding.
 
+**Budget and sequencing.** The approved plan fixes these before collection; the agent carries them
+too:
+
+- **`CAP`:** tool calls per dispatch. When the next call would exceed it, make no call and return
+  the digest with stop reason `cap` and the part not run.
+- **One run per fresh dispatch.** `RUN` names the method, `script` (one saved file, one launch) or
+  `inline` (one call per step), and the approved sequence. The collector cannot switch method.
+  Reading, discovery, and writing the script come before the first timed command.
+- **Recording.** Every command or script gets a run record
+  ([Evidence, acceptance, and resume](#evidence-acceptance-and-resume)), and only the digest
+  returns.
+- **Time bound.** Each timed command or script carries its own limit from the plan. The run's bound
+  is the sum of those limits, verified by the `start` and `end` records, never by the dispatch's
+  wall clock. A permission prompt arises only at tool-call time, between executing commands, so an
+  owner's wait and the agent's reading fall outside the bound; under `script` the one prompt
+  precedes the clock. `SCOPE` expiry stays wall-clock.
+- **Tripwire.** `SCOPE` lists the paths the run reads and writes (inputs, `EVIDENCE OUTPUT`,
+  `SCRATCH`). A prompt is approved only for a call and paths inside it; any other call is not issued
+  and returns `blocked`. The prompt for a script launch covers the saved script, which runs only the
+  approved sequence.
+
 Dispatch:
 
 ```
 Working directory: <project root>
 Dispatch: foreground. Pass no model.
-SCOPE: <recorded approver, methods, limits, snapshot, expiry>
+SCOPE: <recorded approver, methods, limits, snapshot, expiry, paths read and written>
+CAP: <tool calls>
+RUN: <script | inline>, <approved sequence with each command's time limit>
 EVIDENCE OUTPUT: <new, unused paths inside the workspace>
+SCRATCH: <new location outside the assessed tree>
+RECORD: <new file path for the full return>
 ROLE: collect authorized evidence for unit <ID> of <PLAN>
 INPUTS: <snapshot, approved file scope>
 UNIT: <question, coverage, scope, and authority limits, verbatim>
 
 RETURN
-- Observations (evidence ID, collector and time, exact input identity, method and outcome,
-  recoverable locator or excerpt, limits). No conclusion and no verdict.
-- Or `blocked`, with the reason, the call or access that was outside the recorded scope, and the
-  next owner.
+- The digest return (see review.md). `RECORD` holds the observations (evidence ID, collector and
+  time, exact input identity, method and outcome, recoverable locator, limits). No conclusion and
+  no verdict.
+- A `blocked` stop reason names the call or access outside the recorded scope, and the next owner.
 ```
 
 ## Review closeout criteria
@@ -512,6 +560,11 @@ When changing review execution, walk through these against the record alone:
   command tripwire and not a wider scope; an interrupted probe not retried automatically; a
   deferred unit blocked while an independent branch continues; an interruption after an ordinary
   Proceed resuming from the record without re-asking.
+- Authorized collection: a dispatch carrying `CAP`, `RUN`, `SCRATCH`, `RECORD`, and the digest
+  return; a run reaching its cap making no further call and returning early with its recorded runs,
+  stop reason `cap`, and the part not run; method fixed by `RUN` with reading and discovery before
+  the first timed command; a mid-run prompt inside `SCOPE` staying a tripwire whose wait is outside
+  the sum-of-limits bound, and a call outside `SCOPE` returned as `blocked`.
 - Worker access: `inspect` by default and for a silent record; a `checks` dispatch narrowed, never
   widened, from the record; a blocker for an unrecorded check leaving the unit `blocked` until
   Proceed, then a fresh `pending` dispatch carrying the recorded scope; a correction and a cold

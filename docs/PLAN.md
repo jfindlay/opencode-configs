@@ -208,7 +208,7 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 |---|---|---|---|---|
 | 1 | Give authorized collection a budget, a shell-written recording form and a fixed sequencing method | done | 73ee785 | W-RECORD. Walkthrough KATs held (cap/digest/recording form; cap-stop early return; prompt tripwire + time bound). Note: collector template's `EVIDENCE OUTPUT: <new, unused paths inside the workspace>` line differs from the definition's "approved evidence storage" (left in place); one over-width line in `review.md` (~306, ~1 line) deferred, plus pre-existing over-width lines in `plan-review-authorized.md:2` and `AGENTS-HINTS.md:54`. |
 | 2 | Track dispatched work through interruption, late return, stale markers and closeout | done | fb2d22a | — Walkthrough KATs held (interrupted dispatch record; late return inventoried; dead marker cleared only by owner entry). One adjudicated correction applied (owner supplies child id for an interrupted foreground dispatch); consumed 1 of 2 fix-budget dispatches. |
-| 3 | Persist worker returns, correct by diff-checked hunks, pin full hashes, carry the correction count | pending | | |
+| 3 | Persist worker returns, correct by diff-checked hunks, pin full hashes, carry the correction count | done | 6c25d44 | — Walkthrough KATs held (no-transcription handoff; patch applied and `diff`-checked; `CORRECTIONS n of 2` line). Added `Work`-line named exception and a pin-note rule; one over-width line in `review.md` (~420) deferred; agent-body frontmatter `description` lines pre-existing over width. |
 | 4 | Cut near-mechanical review returns and route reviewer obligations to later dispatches | pending | | |
 | 5 | Size review PLANs from agent pace and check reason lists and rule conflicts at shard time | pending | | |
 | 6 ◆ | Check each dispatch against the approved plan and record spend per child | pending | | |
@@ -226,6 +226,12 @@ Discovery/flex: worker noted "record child id at dispatch" cannot hold for a for
 Affected: none (W-RECORD unchanged)
 Deferred: yes — owner choice, not required: dispatch non-authorized review workers in the background so the id is recorded immediately. Row 6: spend-per-child accepts an owner-supplied id for an interrupted foreground dispatch; its boundary walkthrough re-checks the interrupted-authorized-dispatch scenario alongside the row-1 script-approval point.
 Texture: collector template's `EVIDENCE OUTPUT` line wording vs definition still unaligned (row 1 note).
+
+### 3 — 2026-11-25
+Discovery/flex: row 3 added `CORRECTIONS` (review only), `PERSISTED RETURN` and `HANDOFF` lines and a RETURN split by role to the Worker dispatch template; reviewer chat return gains its verdict word. Row 4 edits the same template's RETURN and Transition steps 2–3, so it must build on this shape, not restructure it.
+Affected: none
+Deferred: yes — row 4 should re-check that the reviewer `RECORD`/verdict-word return and the `Work`-line exception interact cleanly with its mechanical pre-review check (a `Work`-line edit changes the candidate hash; the pin note covers it).
+Texture: none.
 
 ## Discoveries & risks
 

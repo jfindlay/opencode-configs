@@ -271,6 +271,31 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 | 5 | Size review PLANs from agent pace and check reason lists and rule conflicts at shard time | done | 1f34f44 | — Walkthrough KATs held (shard states pace, margin, collector choice; owner stop recordable). Spend per child recorded in the review PLAN's `Evidence / review` cell beside each dispatch; sanitized workflow feedback in the digest. Wording-rule reconciliation (width, deliverable sections, register list) stated once in `planning.md`. Pre-existing over-width lines in `planning.md`, `verification.md`, `plan-format.md`, `execution.md` untouched. |
 | 6 ◆ | Check each dispatch against the approved plan and record spend per child | done | 3d6555d | — Walkthrough KATs held (forbidden contingency stopped before send; spend in `Evidence / review`). Rule lives in `agents/plan-admin.md` ("Each dispatch and each return"); commands carry one-line references. Boundary walkthrough: all scenarios hold except (b) script-method owner inspection of the saved script only implied. Worker-reported gaps carried to the boundary fork (below). |
 
+**Boundary note (row 6 ◆, 2026-11-25).** Boundary fork: `still-on-intent`; frozen contracts W-RECORD
+and W-RETURN reconcile with the PLAN (unaltered; W-RETURN's one clarification landed before its
+freeze). Anneal gate: targeted grep over the added lines found only legitimate domain uses ("the
+plan's text" in the pre-send comparison; "sub-track" in the shard-time reconciliation); no leaks; a
+full-denylist sweep skipped per this PLAN's note, since these files define the plan vocabulary.
+Planning-reference review: complete over `plan-admin.md`, the investigator/checker/authorized bodies,
+both commands and `review.md` 140–709; `plan-review-judgment.md`, `planning.md`, `plan-format.md`
+and `AGENTS-HINTS.md` read through diff hunks only (scope limit stated by the fork); no leaks, no
+sourced figures or identifiers. Stale-claim check: two contradictions (`plan-admin.md` and
+`review.md` "transcribe a verdict") fixed. One bounded boundary correction (C1–C8) committed as
+`e9d91a1` (1 of 2 fix-budget for row 6): scoped the dispatch check to review mode (it had also
+reached code campaigns, against the non-goal), aligned `EVIDENCE OUTPUT` wording in both templates
+to the definition, gave the starter PLAN's `Collection` line a place for the `RUN` method,
+recipes with real-output runs and contingencies, added the missing walkthrough bullet, and fixed two
+premature wraps. Carried for the owner (not corrected): (1) script method — the launch prompt
+asks on the write of the saved script and the `cmd` record holds its full SHA-256; an optional
+tightening (launch command checks the script's hash before running; one clause in the
+Authorized agents Tripwire bullet) changes the security posture and needs owner sign-off; (2) optional
+agent-body echo of "list every defect at once" and "sweep restatements"; (3) optional background
+dispatch of non-authorized review workers so the child id is recorded at once; (4) `plan-format.md`
+Unit detail could list the starter's `Collection` field. Deferred over-width lines: pre-existing
+frontmatter `description` lines (agent bodies, `AGENTS-HINTS.md:54`, `plan-admin.md:2`,
+`run.md:2`, `review.md:2`), `plan-format.md` table rows 81 and 123, and `planning.md`/
+`verification.md`/`execution.md` rows noted by the row-5 worker.
+
 ## Action-frame digest
 
 ### 1 — 2026-11-25
@@ -312,7 +337,13 @@ Texture: none.
 ### 6 — 2026-11-25
 Discovery/flex: worker reported four gaps, none contradicting a frozen contract: (1) script-method: owner inspection of the saved script at the launch prompt is only implied (`review.md` Tripwire bullet; recommendation: launch command carries the script's full SHA-256 and the owner approves script with launch); (2) "contingency", "recipe" and "first-command form" have no named place in `planning.md` Review PLAN / `plan-format.md` (recommendation: name them in the Collection field with the real-output-shape run record); (3) collector id for a returned dispatch whose id was never yielded is uncovered; (4) collector template `EVIDENCE OUTPUT: <new, unused paths inside the workspace>` conflicts with the definition ("approved evidence storage"; recommendation: reword to `<new, unused directory in approved evidence storage>`).
 Affected: none
-Deferred: yes — all four go to the boundary fork; edits would fall in `review.md`, `planning.md`, `plan-format.md`, outside row 6's files.
+Deferred: yes — all four went to the boundary fork; see the boundary note (gaps 2 and 4 corrected, gap 3 already covered, gap 1 carried for the owner).
+Texture: none.
+
+### 6 boundary — 2026-11-25
+Discovery/flex: boundary fork `still-on-intent`; the pre-send dispatch check had leaked into code-campaign execution (a non-goal) and was scoped to review mode by a bounded correction.
+Affected: none
+Deferred: yes — owner decisions listed in the boundary note (script-hash tightening needs sign-off).
 Texture: none.
 
 ## Discoveries & risks

@@ -152,14 +152,27 @@ hasn't been recorded.
 Separate observations from inferences and report what was not covered. The result is a candidate
 conclusion `ready for review`, or the unit `blocked` with the reason and next owner. Persist `in
 progress` before dispatch; an interruption stays `in progress` and is not a result. Make the
-[dispatch record](#evidence-acceptance-and-resume) as the dispatch starts. Assign the saved
-candidate a unique record revision within the unit; unrelated ledger writes do not revise it.
+[dispatch record](#evidence-acceptance-and-resume) as the dispatch starts. The investigator writes
+its candidate to the dispatch's `RECORD`; the driver cites that path and full SHA-256 in the ledger
+as the candidate, assigned a unique record revision within the unit (unrelated ledger writes do not
+revise it), and never copies or retypes it. The driver changes nothing in a candidate beyond a
+correction's patch. The one exception is the candidate's `Work` line, which it may set to the
+unit's ledger state after the verdict; the verdict stays bound to the hash taken before, and a
+[pin note](#evidence-acceptance-and-resume) records the edit.
 
 A correction is an investigation of a `returned` unit by a fresh session that receives the
-persisted return and the approved inputs, not the earlier investigator's chat. It produces a new
-revision; the earlier candidate, evidence, and return stay recorded. Before dispatch, persist the
-correction count (`corrections n of 2`) in `Evidence / review`, not in `Next`, which the cold-review
-marker overwrites. The investigator cannot self-clear a return.
+persisted return, the candidate (path and full SHA-256), and the approved inputs, not the earlier
+investigator's chat. It returns a patch, not a new candidate: its `RECORD` names the candidate's
+full SHA-256 and holds `diff -U0` hunks against it, and its digest adds a hunk table (per hunk, the
+header and the defect in the persisted return that it corrects). The driver checks the base hash,
+applies the patch with `patch` to a copy at a new path, and runs `diff -U0` of the candidate
+against the copy. The copy becomes the new revision only if that diff equals the patch's hunks and
+the table's headers. The driver edits no hunk and resolves no conflict. A patch that does not apply,
+or a diff that differs, is not applied: the earlier candidate stands, the failure is recorded, it
+counts as a correction run, and the unit stays `returned` for the owner. The earlier candidate,
+evidence, and return stay recorded. Before dispatch, persist the correction count (`corrections n
+of 2`, the corrections run including this one) in `Evidence / review`, not in `Next`, which the
+cold-review marker overwrites. The investigator cannot self-clear a return.
 
 ### 2. Review cold
 
@@ -171,7 +184,9 @@ judgment exceeds reviewer authority; without independent review, do not accept.
 
 Before dispatch, mark `Next` as `cold review started` for this candidate revision, leaving the
 correction count in `Evidence / review` intact, and make the
-[dispatch record](#evidence-acceptance-and-resume) as the dispatch starts. The reviewer returns
+[dispatch record](#evidence-acceptance-and-resume) as the dispatch starts. The dispatch states that
+count and what a `return` leads to (the `CORRECTIONS` line). The reviewer writes its return to its
+`RECORD`, and the driver cites that path and full SHA-256 in the ledger. The reviewer returns
 `accept`, `return`, or a blocker, with rationale, follow-up owner, and consequences:
 
 - **Contracts:** each affected edge and whether the result satisfies it, leaves it open, or
@@ -188,8 +203,8 @@ infer or amend one. An interrupted or invalid review keeps the start marker (see
 
 ### 3. Reconcile
 
-Persist the verdict as returned, then the edge states it determines. The reconciliation never
-changes a verdict.
+Persist the verdict as returned (cite the reviewer's `RECORD`; do not retype it), then the edge
+states it determines. The reconciliation never changes a verdict.
 
 **Consequences.** The driver's reach is the PLAN only: it applies reviewer-stated consequences
 under the rules below, never invents one, never writes the ROADMAP, and never grants a waiver,
@@ -247,7 +262,8 @@ and:
    cross-cutting judgment; otherwise use T2. T1 routing must be approved before dispatch like any
    other worker access.
 3. Scope work by the approved question, inputs, methods, and evidence, not by whether a step
-   produces files. The driver runs no check itself. A worker runs only the checks its dispatch names
+   produces files. The driver runs no check itself; applying and diffing a correction patch (step
+   1) is mechanical, not a check. A worker runs only the checks its dispatch names
    under [Worker dispatch](#worker-dispatch), with no setup beyond them. Outside the run, an
    owner-managed session may start the project normally, use ordinary shell commands and network
    access for setup (such as package downloads), run existing non-adversarial checks, and save logs
@@ -340,7 +356,7 @@ holds `checks`; it never widens it. A missing, role-silent, or unclear record me
 Access grants no authority: a missing, expired, or disputed authority stops the run (Entry checks).
 
 - **`inspect`:** Read, Glob, Grep, and read-only inspection commands. No edits and no execution of
-  project code.
+  project code, except the one write to the named `RECORD`.
 - **`checks`:** also runs only the named CHECKS (the exact commands, not variants), local and
   non-adversarial, and writes logs and artifacts only to new files under EVIDENCE OUTPUT, a distinct
   location per dispatch so earlier evidence is never overwritten or deleted, and transient work only
@@ -355,29 +371,40 @@ Access grants no authority: a missing, expired, or disputed authority stops the 
   evidence follows [Execution evidence](#execution-evidence).
 
 Every dispatch carries the PLAN path, unit ID, snapshot and authorized input scope, necessary record
-locators, and the rules below that bind the role. The return is a proposed record entry; the driver
-persists it.
+locators, and the rules below that bind the role. The return is a proposed record entry, written to
+`RECORD`; the driver cites it in the ledger.
 
 ```
 Working directory: <project root>
 ACCESS: <inspect | checks>. Default inspect: no edits, no execution of project code, no probes or
   exploits; a needed check comes back as a blocker. Never edit the assessed source, the PLAN, or
-  earlier evidence; no commit or other git change.
+  earlier evidence; no commit or other git change. The one write is the named `RECORD`.
 CHECKS (checks only): <exact commands, working directory, environment, limits>
 EVIDENCE OUTPUT (checks only): <new, unused paths for logs and artifacts>
 SCRATCH (checks only): <new location outside the assessed tree for transient work>
+RECORD: <new file path for the full return>
 
 ROLE: <investigate | correct | review cold> unit <ID> of <PLAN> (review: candidate revision <n>)
 INPUTS: <snapshot, approved file scope, record locators>
 UNIT: <question, coverage, scope, and authority limits, verbatim>
-PERSISTED RETURN (correct only): <reference to the return to address>
-HANDOFF (review only): <reference to the persisted candidate; nothing else>
+PERSISTED RETURN (correct only): <path and full SHA-256 of the return to address, and of the
+  candidate to patch>
+HANDOFF (review only): <path and full SHA-256 of the persisted candidate; nothing else>
+CORRECTIONS (review only): <n> of 2 corrections run before this candidate. A `return` after
+  correction n gets correction n+1 if n is below 2; a `return` after correction 2 leaves the unit
+  with the owner. The driver applies this; state the defects, not what follows.
 
 RETURN
-- Investigate/correct: observations (evidence ID, collector and time, exact input identity,
-  method and outcome, recoverable locator or excerpt, limits); claims citing evidence IDs with the
-  inference and its limits; conclusion; what was not covered; `ready for review`, or `blocked` with
-  the reason, the check or access it needed, and the next owner.
+- Every role: the full return in `RECORD`; the chat return is the digest return (see review.md),
+  and a reviewer's also names its verdict word.
+- Investigate: observations (evidence ID, collector and time, exact input identity, method and
+  outcome, recoverable locator or excerpt, limits); claims citing evidence IDs with the inference
+  and its limits; conclusion; what was not covered; `ready for review`, or `blocked` with the
+  reason, the check or access it needed, and the next owner.
+- Correct: in `RECORD`, the candidate's full SHA-256 and `diff -U0` hunks that turn it into the
+  corrected text, with the candidate's lines copied exactly; new evidence cited by the hunks. In
+  the digest, a hunk table (per hunk, the header and the defect it corrects) and what was not
+  corrected.
 - Review: `accept`, `return`, or blocker with rationale, follow-up owner, reviewed revision and
   evidence IDs, and CONSEQUENCES (contracts, future work, owner decisions; see review.md).
   `Accept` requires the evidence, scope, authority, freshness, inference, and coverage checks to
@@ -388,9 +415,9 @@ RETURN
 
 For each observation, record an ID, collector and time, exact input identity, method and outcome,
 recoverable artifact reference with an excerpt or locator, and material limits. Identify the source
-revision and relevant local changes; for other observations identify the snapshot, environment, and
-observation time. If relying on a completed check, cite its run record. An interrupted check is not
-passing evidence. For each claim, cite evidence IDs and explain the inference and its limits.
+revision (full commit hash) and relevant local changes; for other observations identify the
+snapshot, environment, and observation time. If relying on a completed check, cite its run record.
+An interrupted check is not passing evidence. For each claim, cite evidence IDs and explain the inference and its limits.
 Passing application checks alone do not validate it.
 
 Dispatch fields and records, defined here and used by name elsewhere:
@@ -413,6 +440,9 @@ Dispatch fields and records, defined here and used by name elsewhere:
   excerpt is a locator into a run record.
 - **Full hashes:** every recorded or returned hash is full: the full commit hash for a revision, the
   full SHA-256 for a file. Never abbreviated.
+- **Pin note:** a pin stays as recorded when the file it names is later edited. The driver records
+  a note beside the pin naming the full commit hash at which the old pin resolves (the file at that
+  commit hashes to it), or `unrecoverable` if no commit holds it.
 - **Dispatch record:** written to the ledger under the start marker as the dispatch starts, never
   after its return: the agent, start time, and the dispatch's `EVIDENCE OUTPUT`, `SCRATCH`, and
   `RECORD` locations. Add the child-session ID the moment the dispatch yields it, before awaiting
@@ -584,6 +614,11 @@ When changing review execution, walk through these against the record alone:
 - A return: bounded correction by a fresh investigator, a fresh re-review, the count surviving the
   `cold review started` marker and a rerun, and the unit left `returned` for the owner only when
   the second correction is returned.
+- Persisted returns: a candidate cited by `RECORD` path and full SHA-256 and handed to the reviewer
+  by that reference, never retyped; a correction patch applied by `patch` to a new copy, its
+  `diff -U0` equal to the hunks and the table, and a mismatch leaving the candidate and unit
+  unchanged; the reviewer's dispatch stating the count and the rule; a later-edited pinned file
+  carrying a note naming the commit where the old pin resolves.
 - `/plan/run` given no unit ID, and validation of ledger and references only after the header.
 - Execution evidence: a localized Proceed/Defer/Stop Question naming the unit, who, and what; an
   ordinary check recorded then dispatched fresh on Proceed with no owner reopen; supplied evidence

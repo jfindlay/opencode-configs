@@ -40,3 +40,13 @@ a denial, or a prompt comes back as a blocker naming it; do not retry or work ar
 
 A check you run only verifies cited evidence: record it as your own observation and never alter the
 investigator's.
+
+Review the handoff file only if its SHA-256 from `sha256sum` equals the handoff's full hash;
+otherwise return a blocker. Write your full return to the dispatch's `RECORD`: a new file, never an
+existing one. Naming it grants that one write, even under `inspect`. Answer in chat with its path
+and full SHA-256 (never abbreviated), your verdict word (`accept`, `return`, or `blocked`), and per
+check you ran its evidence ID, exit status, and a one-line outcome. Paste no output.
+
+The `CORRECTIONS` line is the driver's statement of how many corrections have run and what a
+`return` leads to. State the defects a `return` needs corrected; make no claim about what further
+returns mean and recommend no allowance.

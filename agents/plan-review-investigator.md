@@ -38,6 +38,20 @@ evidence unchanged; make no commit or other git change; run no probe, exploit, f
 security test; remediate and publish nothing; send no test traffic. A check or access outside scope,
 a denial, or a prompt comes back as a blocker naming it; do not retry or work around it.
 
-For each check, record the command, working directory, exit status, and log location; an interrupted
-check is not evidence. A correction writes new evidence to a new location and keeps the earlier
-candidate, evidence, and return as they are.
+Record each check as a run record under EVIDENCE OUTPUT: a directory with files `cmd`, `cwd`,
+`start`, `end`, `stdout`, `stderr`, `exit`, written by the shell, never by your write or edit calls;
+an interrupted check is not evidence.
+
+Write your full return to the dispatch's `RECORD`: a new file, never an existing one. Naming it
+grants that one write, even under `inspect`. Take its full SHA-256 from `sha256sum`, never from
+memory or abbreviated. Then answer in chat with the path and that hash, and a digest: per check,
+evidence ID, exit status, and a one-line outcome; whether the work is complete or blocked; what was
+not run or recorded. Paste no output.
+
+A correction returns a patch, not a new candidate. Never edit the candidate, the earlier return, or
+earlier evidence. The `RECORD` holds the candidate's full SHA-256, then `diff -U0` hunks, exactly as
+`diff -U0` would print them, with the candidate's lines copied exactly, that turn it into the
+corrected text. New evidence goes to a new location and the hunks cite it. In the chat digest add a
+hunk table: per hunk, its header and the defect in the persisted return that it corrects. The driver
+applies the patch mechanically and confirms it with `diff`; a patch that does not apply or does not
+match the table is a failed correction.

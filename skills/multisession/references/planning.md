@@ -209,6 +209,40 @@ unit's worker access per role within its authority (`review.md`); leave it `insp
 is needed and approved. After confirmation and review of the PLAN, use the execution route in
 `review.md`.
 
+A unit that runs commands (a local check or an authorized collection) records three decisions in its
+Unit detail, approved with the PLAN:
+
+- **Pace, margin, and size.** Size from measured agent pace: seconds per numbered command as the
+  agent works turn by turn (read, issue, record), and calls per command, taken from a pilot of the
+  same command shape under the dispatch's controls. Wall time per numbered command excludes owner
+  prompt waits. Pace measured by a script or by a person at a shell never sizes an `inline` run.
+  Without a pilot, treat the pace as unknown: plan a one-command pilot first and size the rest from
+  its run record. Estimate each dispatch as numbered commands times measured pace, state a margin (a
+  fraction of the estimate, recorded beside the pace), set `CAP` from the call count plus that
+  margin, and split the sequence across fresh dispatches when the estimate exceeds what the owner
+  will wait for in one foreground dispatch. Pace sizes the dispatch; the per-command time limits and
+  the run's bound stay as in `review.md` Authorized agents.
+- **Collector.** Owner-managed (the owner runs it outside the run and supplies the evidence for
+  validation) or authorized (`@plan-review-authorized`, foreground, after a recorded Proceed).
+  Record the choice with its cost reasons (the owner's time and waiting, prompts and calls per the
+  sized pace) and its evidence-quality reasons: authorized collection yields run records under
+  `EVIDENCE OUTPUT` with a fixed method and sequence; supplied evidence is validated for location,
+  identity, freshness, and scope but not re-collected, and is only as complete as the owner's
+  records. Active security evidence has only the authorized collector.
+- **Reasons for unrun work.** List the reasons the planned collection may leave work unrun: the
+  stop reasons `cap` and `blocked`, an owner stop (the owner's Stop or Defer), and an incomplete
+  specification (the approved sequence lacks a command, time limit, or output location the
+  collector needs). Each unrun part is recorded with exactly one listed reason, beside the dispatch
+  record in `Evidence / review`; an owner stop records the owner and date.
+
+**Reconcile wording rules before dispatch.** When more than one PLAN or sub-track governs the same
+records (a ROADMAP's sibling PLANs, a re-shard beside its predecessor), compare their wording rules:
+width, deliverable sections, register list, and any other term or form rule a mechanical check
+applies. Where two conflict (for example a term one PLAN forbids in a section another requires, or
+different widths for a shared record), resolve them in the PLAN being sharded: one rule per record,
+stated in its Acceptance gate and confirmed with the owner, so no check trips on a conflict the
+shard left open.
+
 ### Code PLAN
 
 **Survey** the codebase before sharding: expected-files must name real paths and contract freezes

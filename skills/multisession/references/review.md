@@ -53,7 +53,8 @@ Campaign kind: review
 
 - Required evidence, independent review, and any outgoing handoffs:
 - Deliverable prose sections, width (default the `AGENTS.md` line width), and register list
-  (default: see [Review cold](#2-review-cold)):
+  (default: see [Review cold](#2-review-cold)), reconciled with any sibling PLAN's rules
+  (`planning.md` Review PLAN):
 
 ## Unit list
 
@@ -70,6 +71,8 @@ Campaign kind: review
 - Authority: <approver/reference, permitted inputs and methods, limits and expiry>
 - Worker access per role (investigate, correct, review; default `inspect`): <`checks`: exact local
   checks, snapshot and environment, limits, new evidence-output paths; within Authority>
+- Collection (units that run commands): <collector choice with reasons; measured pace, margin,
+  `CAP`; reasons work may go unrun (`planning.md` Review PLAN)>
 - Evidence obligations and remaining work:
 
 ## Cross-session contracts
@@ -83,9 +86,13 @@ status (`open`, `satisfied`, or `stale`).
 |---|---|---|---|---|---|
 | R1 | pending | — | not decided | — | <owner and action> |
 
+Spend per child (calls used of `CAP`, run-record start and end, any token or cost the tool
+reports) and the reason for any unrun part: recorded in `Evidence / review` beside each dispatch.
+
 ## Action-frame digest
 
-*(none yet)*
+*(none yet; sanitized workflow feedback is recorded here, per
+[Validate workflow changes](#validate-workflow-changes))*
 ```
 
 A question can span multiple sessions, or a session can cover several ready units if their evidence
@@ -684,6 +691,10 @@ When changing review execution, walk through these against the record alone:
   stop reason `cap`, and the part not run; method fixed by `RUN` with reading and discovery before
   the first timed command; a mid-run prompt inside `SCOPE` staying a tripwire whose wait is outside
   the sum-of-limits bound, and a call outside `SCOPE` returned as `blocked`.
+- Shard-time checks: a collecting unit stating measured pace, margin, and collector choice with cost
+  and evidence-quality reasons; reasons for unrun work that include an owner stop and an incomplete
+  specification, each unrun part recorded with one listed reason; conflicting width, section, or
+  register rules between plans reconciled before dispatch.
 - Worker access: `inspect` by default and for a silent record; a `checks` dispatch narrowed, never
   widened, from the record; a blocker for an unrecorded check leaving the unit `blocked` until
   Proceed, then a fresh `pending` dispatch carrying the recorded scope; a correction and a cold

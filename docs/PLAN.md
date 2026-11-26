@@ -207,7 +207,7 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 | # | Session | Status | Commit | Froze |
 |---|---|---|---|---|
 | 1 | Give authorized collection a budget, a shell-written recording form and a fixed sequencing method | done | 73ee785 | W-RECORD. Walkthrough KATs held (cap/digest/recording form; cap-stop early return; prompt tripwire + time bound). Note: collector template's `EVIDENCE OUTPUT: <new, unused paths inside the workspace>` line differs from the definition's "approved evidence storage" (left in place); one over-width line in `review.md` (~306, ~1 line) deferred, plus pre-existing over-width lines in `plan-review-authorized.md:2` and `AGENTS-HINTS.md:54`. |
-| 2 | Track dispatched work through interruption, late return, stale markers and closeout | pending | | |
+| 2 | Track dispatched work through interruption, late return, stale markers and closeout | done | fb2d22a | — Walkthrough KATs held (interrupted dispatch record; late return inventoried; dead marker cleared only by owner entry). One adjudicated correction applied (owner supplies child id for an interrupted foreground dispatch); consumed 1 of 2 fix-budget dispatches. |
 | 3 | Persist worker returns, correct by diff-checked hunks, pin full hashes, carry the correction count | pending | | |
 | 4 | Cut near-mechanical review returns and route reviewer obligations to later dispatches | pending | | |
 | 5 | Size review PLANs from agent pace and check reason lists and rule conflicts at shard time | pending | | |
@@ -220,6 +220,12 @@ Discovery/flex: inflection designed and self-cleared (`design-confident`); I5 re
 Affected: W-RECORD (frozen at row 1's commit)
 Deferred: yes — fork flagged for owner attention: under the `script` method one prompt approves a whole saved sequence, so the owner should inspect the saved script, not only the launch command; row 6 boundary walkthrough should re-check this.
 Texture: template gains `CAP`/`RUN`/`SCRATCH`/`RECORD` lines without restructuring, to avoid collision with row 4.
+
+### 2 — 2026-11-25
+Discovery/flex: worker noted "record child id at dispatch" cannot hold for a foreground dispatch that is interrupted before it yields an id; adjudicated `internal-continue` (W-RECORD untouched; foreground rule for the authorized agent is part of the tripwire posture, and background/pre-naming are not available). Resolution: the dispatch record notes a missing id and names it to the owner; the owner's clearing entry supplies it, found by agent and start time. KAT's literal "at interruption" timing is relaxed to "before the marker can be cleared".
+Affected: none (W-RECORD unchanged)
+Deferred: yes — owner choice, not required: dispatch non-authorized review workers in the background so the id is recorded immediately. Row 6: spend-per-child accepts an owner-supplied id for an interrupted foreground dispatch; its boundary walkthrough re-checks the interrupted-authorized-dispatch scenario alongside the row-1 script-approval point.
+Texture: collector template's `EVIDENCE OUTPUT` line wording vs definition still unaligned (row 1 note).
 
 ## Discoveries & risks
 

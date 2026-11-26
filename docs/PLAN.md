@@ -199,6 +199,64 @@ tripwire paragraph, adds the path clause, and points to Authorized agents for th
 so such a sequence runs as a saved script; a nested prompt's wait is wall time the subagent cannot
 see. Row 1 needs no file beyond its Expected files.
 
+### W-RETURN (prose-enforced)
+
+Defined in: row 4 (juncture design, resolved below). Consumed by: rows 5–6. Frozen at row 4's
+commit. Builds on row 3's template shape: lines are added or reworded in place, none moved.
+
+- **Verdict stays binary** (`accept`, `return`, or blocker). The mechanical check below removes the
+  mechanical class before review; what it cannot catch (a dropped qualifier, a narrowed claim not
+  carried to a restatement) changes a claim and must block. A carried-notes outcome would accept
+  records with known defects that no one applies, and would need a new verdict word in three agent
+  bodies. Cost accepted: a residual non-claim slip costs a round, bounded by first-return
+  completeness.
+- **Allowance in the count format.** `Evidence / review` carries `corrections <n> of <m>`, where `m`
+  is 2 plus every owner grant, each recorded beside it as an owner entry (`+k`, owner, date). The
+  `CORRECTIONS` line reads `<n> of <m>` and "if n is below m … after correction m"; the step 3
+  Return rule says "fewer than m" and "the last allowed correction". Agent bodies need no change.
+- **Mechanical check** (authoritative: `review.md` step 2, its opening paragraph, before the
+  `cold review started` marker; it runs on every candidate revision, so resume of `ready for
+  review` reruns it). The driver reads review records only and judges nothing: (1) width: no line
+  over the PLAN's width (default the `AGENTS.md` line width), fenced blocks and single unbreakable
+  tokens excepted; (2) every hash the candidate cites is full length; (3) locators resolve: each
+  evidence ID names a run directory a dispatch record or supplied-evidence entry holds, each path
+  exists, each line range lies in the file, each quoted excerpt appears there, and each cited file
+  hash matches or a pin note covers it; (4) register: no term from the PLAN's register list appears
+  in the sections the PLAN names as deliverable prose (literal match; no sections named, no
+  register check). Run preflight item 3 names this check, with patch-and-diff, as mechanical work,
+  not a check. A pass leads to the marker unchanged.
+- **Failure** never reaches a reviewer and consumes neither a reviewer round nor a counted
+  correction. The driver saves the failures (rule, locator, offending text) to a new file in the
+  review records, sets the unit `returned`, and notes `mechanical return, revision <r>` with that
+  file's path and full SHA-256 in `Evidence / review`. One mechanical correction per revision not itself produced by
+  one: a fresh `correct` dispatch whose `PERSISTED RETURN` is that file, patched and diffed as in step 1,
+  and whose result re-enters the check. A failing or unappliable mechanical correction leaves the
+  unit `returned` for the owner, uncounted. The `Work`-line exception is unaffected: that edit
+  follows the verdict, so the checked hash is the verdict's hash and the pin note covers the rest.
+- **First-return completeness and sweep** (`review.md` Worker dispatch RETURN, carried by the
+  dispatch, so no agent-body edit): Review returns every defect it finds in one return, every
+  instance located, not the first per class. Correct: a hunk that changes a claim, qualifier, or
+  scope also changes each restatement of it in the candidate (summary, conclusion, tables, handoff
+  text), and the hunk table names each. Investigate and correct dispatches gain one line, `FORM
+  (investigate, correct)`: the PLAN's width, deliverable sections, and register list, and that the
+  driver checks these, full hashes, and locators before review.
+- **Obligations.** A reviewer-proposed obligation for a pending unit (a requirement on how it
+  answers its existing question) is applied under the step 3 refinement rule when it needs nothing
+  beyond that unit's recorded question, inputs, methods, and worker access: written into the unit's
+  Unit detail "Evidence obligations and remaining work" with its source (unit, revision, reviewer
+  `RECORD` path and full SHA-256). Anything else stays an owner obligation as today; an owner
+  decision granting it is written there the same way. The Worker dispatch `UNIT:` line carries
+  those obligations verbatim, and `accept` requires them met. The collector template is unchanged.
+- **Placement.** `review.md`: step 2 (check, failure), step 3 Return (allowance, mechanical return),
+  Run preflight item 3 (one clause), Worker dispatch (`FORM`, `UNIT`, `CORRECTIONS`, RETURN), the
+  starter PLAN Acceptance gate (deliverable sections, width, register list) with the default
+  register list (unit IDs, PLAN and ledger field and state names, role and dispatch-line names,
+  evidence and record paths) stated once in step 2, and Validate workflow changes (one walkthrough
+  bullet; "second correction" becomes "last allowed correction"). `plan-format.md` Review PLAN:
+  Acceptance gate names deliverable sections, width, and register list; Unit detail names carried
+  obligations; Progress ledger's `Evidence / review` carries the count with its allowance and any
+  mechanical-return notes. Row 4 needs no file beyond its Expected files.
+
 ## Progress ledger
 
 PLAN: `docs/PLAN.md`. VERIFY_TEST / VERIFY_TYPES: none for Markdown rows; `node --test tests/` if a
@@ -209,7 +267,7 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 | 1 | Give authorized collection a budget, a shell-written recording form and a fixed sequencing method | done | 73ee785 | W-RECORD. Walkthrough KATs held (cap/digest/recording form; cap-stop early return; prompt tripwire + time bound). Note: collector template's `EVIDENCE OUTPUT: <new, unused paths inside the workspace>` line differs from the definition's "approved evidence storage" (left in place); one over-width line in `review.md` (~306, ~1 line) deferred, plus pre-existing over-width lines in `plan-review-authorized.md:2` and `AGENTS-HINTS.md:54`. |
 | 2 | Track dispatched work through interruption, late return, stale markers and closeout | done | fb2d22a | — Walkthrough KATs held (interrupted dispatch record; late return inventoried; dead marker cleared only by owner entry). One adjudicated correction applied (owner supplies child id for an interrupted foreground dispatch); consumed 1 of 2 fix-budget dispatches. |
 | 3 | Persist worker returns, correct by diff-checked hunks, pin full hashes, carry the correction count | done | 6c25d44 | — Walkthrough KATs held (no-transcription handoff; patch applied and `diff`-checked; `CORRECTIONS n of 2` line). Added `Work`-line named exception and a pin-note rule; one over-width line in `review.md` (~420) deferred; agent-body frontmatter `description` lines pre-existing over width. |
-| 4 | Cut near-mechanical review returns and route reviewer obligations to later dispatches | pending | | |
+| 4 | Cut near-mechanical review returns and route reviewer obligations to later dispatches | done | f45e4ee | W-RETURN (clarified before freeze: one mechanical correction per revision not itself produced by one). Walkthrough KATs held (width overrun never reaches reviewer; obligation appears in pending unit's dispatch; mechanical failure path; `<n> of <m>` consistent). One adjudicated correction dispatch applied (1 of 2 fix-budget). Pre-existing over-width table rows in `plan-format.md` (81, 123) left. |
 | 5 | Size review PLANs from agent pace and check reason lists and rule conflicts at shard time | pending | | |
 | 6 ◆ | Check each dispatch against the approved plan and record spend per child | pending | | |
 
@@ -231,6 +289,18 @@ Texture: collector template's `EVIDENCE OUTPUT` line wording vs definition still
 Discovery/flex: row 3 added `CORRECTIONS` (review only), `PERSISTED RETURN` and `HANDOFF` lines and a RETURN split by role to the Worker dispatch template; reviewer chat return gains its verdict word. Row 4 edits the same template's RETURN and Transition steps 2–3, so it must build on this shape, not restructure it.
 Affected: none
 Deferred: yes — row 4 should re-check that the reviewer `RECORD`/verdict-word return and the `Work`-line exception interact cleanly with its mechanical pre-review check (a `Work`-line edit changes the candidate hash; the pin note covers it).
+Texture: none.
+
+### 4 — 2026-11-25
+Discovery/flex: inflection designed and self-cleared (`design-confident`); W-RETURN written. Verdict stays binary (no accept-with-notes); allowance is `corrections <n> of <m>` with `m` = 2 + owner grants; a mechanical pre-review check precedes the start marker, and a failing candidate never reaches a reviewer and consumes no round or counted correction (one mechanical correction per revision, then owner).
+Affected: W-RETURN (frozen at row 4's commit)
+Deferred: yes — fork recommendations: optional agent-body echo of "list every defect at once"/"sweep restatements" (outside row 4's files); row 5 treats the PLAN's width, deliverable sections and register list as a wording rule to reconcile at shard time; row 6's dispatch-against-plan check confirms the `FORM` line and `UNIT:` obligations match the PLAN, and its boundary walkthrough runs the two row-4 checks. Note the check gives the driver mechanical review-record reads; keep it consistent with "the driver runs no check itself".
+Texture: none.
+
+### 4 (implementation) — 2026-11-25
+Discovery/flex: worker noted W-RETURN's "one mechanical correction per revision" reads as unbounded if each corrected revision that fails again earns another; adjudicated `internal-continue`: intended meaning is one mechanical correction per revision not itself produced by one, then owner. PLAN text and review.md step 2 and Resume bullets clarified before the freeze.
+Affected: W-RETURN (wording clarified, meaning unchanged)
+Deferred: yes — row 6 boundary walkthrough includes a resume after a second mechanical failure (expected: unit `returned` for the owner, no further mechanical correction).
 Texture: none.
 
 ## Discoveries & risks

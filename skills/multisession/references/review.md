@@ -52,6 +52,8 @@ Campaign kind: review
 ## Acceptance gate
 
 - Required evidence, independent review, and any outgoing handoffs:
+- Deliverable prose sections, width (default the `AGENTS.md` line width), and register list
+  (default: see [Review cold](#2-review-cold)):
 
 ## Unit list
 
@@ -169,12 +171,36 @@ applies the patch with `patch` to a copy at a new path, and runs `diff -U0` of t
 against the copy. The copy becomes the new revision only if that diff equals the patch's hunks and
 the table's headers. The driver edits no hunk and resolves no conflict. A patch that does not apply,
 or a diff that differs, is not applied: the earlier candidate stands, the failure is recorded, it
-counts as a correction run, and the unit stays `returned` for the owner. The earlier candidate,
-evidence, and return stay recorded. Before dispatch, persist the correction count (`corrections n
-of 2`, the corrections run including this one) in `Evidence / review`, not in `Next`, which the
-cold-review marker overwrites. The investigator cannot self-clear a return.
+counts as a correction run (not so for a mechanical correction, step 2), and the unit stays
+`returned` for the owner. The earlier candidate, evidence, and return stay recorded. Before
+dispatch, persist the correction count (`corrections n of m`, the corrections run including this
+one; `m` as in step 3) in `Evidence / review`, not in `Next`, which the cold-review marker
+overwrites. The investigator cannot self-clear a return.
 
 ### 2. Review cold
+
+**Mechanical check.** On every candidate revision, before the `cold review started` marker (resume
+of `ready for review` reruns it), the driver reads review records only and judges nothing:
+
+1. Width: no line over the PLAN's width, default the `AGENTS.md` line width; fenced blocks and
+   single unbreakable tokens excepted.
+2. Every hash the candidate cites is full length.
+3. Locators resolve: each evidence ID names a run directory that a dispatch record or
+   supplied-evidence entry holds, each path exists, each line range lies in the file, each quoted
+   excerpt appears there, and each cited file hash matches or a pin note covers it.
+4. Register: no term from the PLAN's register list appears in the sections the PLAN names as
+   deliverable prose (literal match; with no sections named, there is no register check). Default
+   register list: unit IDs, PLAN and ledger field and state names, role and dispatch-line names,
+   and evidence and record paths.
+
+A pass leads to the marker unchanged. A failure never reaches a reviewer and consumes neither a
+reviewer round nor a counted correction. The driver saves the failures (rule, locator, offending
+text) to a new file in the review records, sets the unit `returned`, and notes `mechanical return,
+revision <r>` with that file's path and full SHA-256 in `Evidence / review`. One mechanical
+correction per revision not itself produced by one: a fresh `correct` dispatch (step 1) whose
+`PERSISTED RETURN` is that file, patched and diffed as in step 1, and whose result re-enters this
+check. A failing or unappliable mechanical correction leaves the unit `returned` for the owner,
+uncounted.
 
 Use a fresh reviewer who did not investigate, given the persisted handoff reference and not the
 investigator's chat or a driver summary. Retrieve the cited evidence and check scope, authority,
@@ -192,7 +218,8 @@ count and what a `return` leads to (the `CORRECTIONS` line). The reviewer writes
 - **Contracts:** each affected edge and whether the result satisfies it, leaves it open, or
   changes or invalidates it, with validity limits.
 - **Future work:** proposed refinements to pending units or edges (split, merge, drop, reorder,
-  add, narrow, widen), each with its reason and supporting evidence IDs, or `none`.
+  add, narrow, widen) and obligations on how a pending unit answers its question, each with its
+  reason and supporting evidence IDs, or `none`.
 - **Owner decisions:** anything outside the approved question, authority, or acceptance gate.
 
 Bind the verdict to the saved candidate revision and evidence IDs, and record the date. Check that
@@ -222,14 +249,23 @@ including a failed validation, a reviewer-listed owner decision, or a change to 
 candidate or completed work, is recorded as an owner obligation in the digest and `Next`; it blocks
 only the affected branch.
 
+A reviewer-proposed obligation for a pending unit (a requirement on how it answers its existing
+question) is applied under the rule above when it needs nothing beyond that unit's recorded
+question, inputs, methods, and worker access. Write it into the unit's Unit detail "Evidence
+obligations and remaining work" with its source: unit, revision, and the reviewer's `RECORD` path
+and full SHA-256. Any other obligation stays an owner obligation; an owner decision granting it is
+written there the same way. The unit's dispatches carry these obligations (`UNIT`), and `accept`
+requires them met.
+
 **Return.** The unit is `returned` and its consumers stay blocked. Run a correction (step 1) then a
 fresh cold review (step 2) if all hold: the return names a defect correctable from the approved
 inputs; it does not need new authority or wider scope (a need for a check beyond the unit's
 recorded worker access goes through [Execution evidence](#execution-evidence) instead); and fewer
-than two corrections have been run for the unit. The first return, and the return of a first
-correction, each get a correction. The unit stays `returned` for the owner when the second
-correction is returned, or for any other return; only the owner may grant a new allowance,
-recorded in `Evidence / review`.
+than m corrections have been run for the unit, where m is 2 plus every owner grant. The first
+return, and the return of each correction before the last allowed one, each get a correction. The
+unit stays `returned` for the owner when the last allowed correction is returned, or for any other
+return. Only the owner may grant a further allowance, recorded in `Evidence / review` beside the
+count as an owner entry (`+k`, owner, date). A mechanical return (step 2) is outside this rule.
 
 ### 4. Advance
 
@@ -263,13 +299,13 @@ and:
    other worker access.
 3. Scope work by the approved question, inputs, methods, and evidence, not by whether a step
    produces files. The driver runs no check itself; applying and diffing a correction patch (step
-   1) is mechanical, not a check. A worker runs only the checks its dispatch names
-   under [Worker dispatch](#worker-dispatch), with no setup beyond them. Outside the run, an
-   owner-managed session may start the project normally, use ordinary shell commands and network
-   access for setup (such as package downloads), run existing non-adversarial checks, and save logs
-   and test artifacts in approved locations; its results enter the run only as supplied evidence
-   ([Execution evidence](#execution-evidence)). For access limits on security testing, see
-   [Authorized agents](#authorized-agents). Route source fixes through
+   1) and the mechanical check (step 2) are mechanical work, not checks. A worker runs only the
+   checks its dispatch names under [Worker dispatch](#worker-dispatch), with no setup beyond them.
+   Outside the run, an owner-managed session may start the project normally, use ordinary shell
+   commands and network access for setup (such as package downloads), run existing non-adversarial
+   checks, and save logs and test artifacts in approved locations; its results enter the run only as
+   supplied evidence ([Execution evidence](#execution-evidence)). For access limits on security
+   testing, see [Authorized agents](#authorized-agents). Route source fixes through
    [Code and owner handoffs](#code-and-owner-handoffs).
 
 ## Execution evidence
@@ -386,13 +422,17 @@ RECORD: <new file path for the full return>
 
 ROLE: <investigate | correct | review cold> unit <ID> of <PLAN> (review: candidate revision <n>)
 INPUTS: <snapshot, approved file scope, record locators>
-UNIT: <question, coverage, scope, and authority limits, verbatim>
+UNIT: <question, coverage, scope, and authority limits, and the unit's carried evidence
+  obligations, verbatim; `accept` requires the obligations met>
+FORM (investigate, correct): <the PLAN's width, deliverable sections, and register list. The driver
+  checks these, full hashes, and locators before review.>
 PERSISTED RETURN (correct only): <path and full SHA-256 of the return to address, and of the
   candidate to patch>
 HANDOFF (review only): <path and full SHA-256 of the persisted candidate; nothing else>
-CORRECTIONS (review only): <n> of 2 corrections run before this candidate. A `return` after
-  correction n gets correction n+1 if n is below 2; a `return` after correction 2 leaves the unit
-  with the owner. The driver applies this; state the defects, not what follows.
+CORRECTIONS (review only): <n> of <m> corrections run before this candidate (m is 2 plus owner
+  grants). A `return` after correction n gets correction n+1 if n is below m; a `return` after
+  correction m leaves the unit with the owner. The driver applies this; state the defects, not what
+  follows.
 
 RETURN
 - Every role: the full return in `RECORD`; the chat return is the digest return (see review.md),
@@ -402,13 +442,15 @@ RETURN
   and its limits; conclusion; what was not covered; `ready for review`, or `blocked` with the
   reason, the check or access it needed, and the next owner.
 - Correct: in `RECORD`, the candidate's full SHA-256 and `diff -U0` hunks that turn it into the
-  corrected text, with the candidate's lines copied exactly; new evidence cited by the hunks. In
-  the digest, a hunk table (per hunk, the header and the defect it corrects) and what was not
-  corrected.
+  corrected text, with the candidate's lines copied exactly; new evidence cited by the hunks. A hunk
+  that changes a claim, qualifier, or scope also changes each restatement of it in the candidate
+  (summary, conclusion, tables, handoff text). In the digest, a hunk table (per hunk, the header,
+  the defect it corrects, and each restatement it changes) and what was not corrected.
 - Review: `accept`, `return`, or blocker with rationale, follow-up owner, reviewed revision and
-  evidence IDs, and CONSEQUENCES (contracts, future work, owner decisions; see review.md).
-  `Accept` requires the evidence, scope, authority, freshness, inference, and coverage checks to
-  hold; absence within coverage is not security.
+  evidence IDs, and CONSEQUENCES (contracts, future work, owner decisions; see review.md). A
+  `return` lists every defect found, each instance located, not the first per class. `Accept`
+  requires the evidence, scope, authority, freshness, inference, and coverage checks to hold, and
+  the unit's carried obligations met; absence within coverage is not security.
 ```
 
 ## Evidence, acceptance, and resume
@@ -417,8 +459,8 @@ For each observation, record an ID, collector and time, exact input identity, me
 recoverable artifact reference with an excerpt or locator, and material limits. Identify the source
 revision (full commit hash) and relevant local changes; for other observations identify the
 snapshot, environment, and observation time. If relying on a completed check, cite its run record.
-An interrupted check is not passing evidence. For each claim, cite evidence IDs and explain the inference and its limits.
-Passing application checks alone do not validate it.
+An interrupted check is not passing evidence. For each claim, cite evidence IDs and explain the
+inference and its limits. Passing application checks alone do not validate it.
 
 Dispatch fields and records, defined here and used by name elsewhere:
 
@@ -466,9 +508,11 @@ identity, and stated freshness limits, then continue by unit state:
 - `reconcile pending`: finish it before selecting anything else (step 3, from the persisted
   verdict and consequences).
 - `pending` and ready: investigate.
-- `ready for review` with current evidence and no start marker: review now. With the marker (an
-  interrupted or invalid review): skip until the owner clears it.
-- `returned`: correct only under the Return rule in step 3, using the persisted correction count.
+- `ready for review` with current evidence and no start marker: run the mechanical check (step 2),
+  then review. With the marker (an interrupted or invalid review): skip until the owner clears it.
+- `returned`: correct only under the Return rule in step 3, using the persisted correction count; a
+  `mechanical return` note on a revision not produced by a mechanical correction, and without that
+  correction run, gets it.
 - `blocked` for a needed check or supplied evidence: follow the decision recorded under
   [Execution evidence](#execution-evidence), asking there if none is recorded; a deferral stays.
 - `in progress`, any other `blocked`, or stale: do not retry automatically; the owner makes it
@@ -613,7 +657,14 @@ When changing review execution, walk through these against the record alone:
   finished first, or left for the next run when it cannot be applied.
 - A return: bounded correction by a fresh investigator, a fresh re-review, the count surviving the
   `cold review started` marker and a rerun, and the unit left `returned` for the owner only when
-  the second correction is returned.
+  the last allowed correction is returned (`m` is 2 plus recorded owner grants).
+- Mechanical check: a candidate with an over-width line, an abbreviated hash, an unresolved locator,
+  or a register term in a named deliverable section never reaches a reviewer and spends no round or
+  counted correction; its failures saved with the file's full SHA-256 in `Evidence / review`, one
+  mechanical correction by a fresh `correct` dispatch, its result re-entering the check, a second
+  failure leaving the unit `returned` for the owner. A reviewer obligation for a pending unit
+  written into its Unit detail with its source, carried verbatim in that unit's `UNIT` line, and
+  required for `accept`; any other obligation left to the owner.
 - Persisted returns: a candidate cited by `RECORD` path and full SHA-256 and handed to the reviewer
   by that reference, never retyped; a correction patch applied by `patch` to a new copy, its
   `diff -U0` equal to the hunks and the table, and a mismatch leaving the candidate and unit

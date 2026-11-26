@@ -131,19 +131,23 @@ Verdict handling belongs to `execution.md`; the fork prompt belongs to the junct
 - `## Purpose (design intent)` — objective, sub-track or standalone, project snapshot, scope,
   authority reference, owner, and approved evidence/access/retention limits.
 - `## Acceptance gate` — required coverage and evidence, independent review, and any required
-  PLAN-level synthesis or outgoing handoff. Rules and outcomes: `review.md`.
+  PLAN-level synthesis or outgoing handoff; the deliverable prose sections, the width, and the
+  register list that the driver's mechanical check applies. Rules and outcomes: `review.md`.
 - `## Unit list` — table `ID` | `Question` | `Consumes`; name the contracts in `Consumes`.
 - `## Unit detail` — per ID: question and coverage, scope and authority limits, worker access per
-  role (default `inspect`; `review.md`), required evidence, and remaining work. Reference evidence
-  and the review record; do not inline raw material. For optional T1 cold-review routing, see
+  role (default `inspect`; `review.md`), required evidence, and remaining work, including carried
+  obligations with their source. Reference evidence and the review record; do not inline raw
+  material. For optional T1 cold-review routing, see
   `review.md`.
 - `## Cross-session contracts` — producer, consumer, required result or decision, validity
   conditions, and status (`open`, `satisfied`, `stale`; `review.md`). Include inherited and
   outgoing sub-track contracts, or say none.
-- `## Progress ledger` — table `ID` | `Work` | `Conclusion` | `Owner disposition` | `Evidence / review`
-  | `Next`. Start at `pending`; record work, conclusion, and disposition independently. `Next`
-  carries the cold-review start marker and any `reconcile pending` checkpoint; `Evidence / review`
-  carries the correction count (`review.md`).
+- `## Progress ledger` — table `ID` | `Work` | `Conclusion` | `Owner disposition` |
+  `Evidence / review` | `Next`. Start at `pending`; record work, conclusion, and disposition
+  independently. `Next` carries the cold-review start marker and any `reconcile pending`
+  checkpoint; `Evidence / review` carries the correction count with its allowance
+  (`corrections <n> of <m>`, each owner grant beside it) and any mechanical-return notes
+  (`review.md`).
 - `## Action-frame digest` — start at `*(none yet)*`. Record material discoveries, applied
   refinements, and changed handoffs, with affected contracts and unresolved obligations for
   boundary reconciliation.

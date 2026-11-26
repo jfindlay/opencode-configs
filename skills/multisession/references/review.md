@@ -151,9 +151,9 @@ hasn't been recorded.
 
 Separate observations from inferences and report what was not covered. The result is a candidate
 conclusion `ready for review`, or the unit `blocked` with the reason and next owner. Persist `in
-progress` before dispatch; an interruption stays `in progress` and is not a result. Assign the
-saved candidate a unique record revision within the unit; unrelated ledger writes do not revise it.
-Record the investigator's agent and child-session ID.
+progress` before dispatch; an interruption stays `in progress` and is not a result. Make the
+[dispatch record](#evidence-acceptance-and-resume) as the dispatch starts. Assign the saved
+candidate a unique record revision within the unit; unrelated ledger writes do not revise it.
 
 A correction is an investigation of a `returned` unit by a fresh session that receives the
 persisted return and the approved inputs, not the earlier investigator's chat. It produces a new
@@ -170,8 +170,9 @@ omissions. A restatement of the investigator's summary is not review. Return to 
 judgment exceeds reviewer authority; without independent review, do not accept.
 
 Before dispatch, mark `Next` as `cold review started` for this candidate revision, leaving the
-correction count in `Evidence / review` intact. The reviewer
-returns `accept`, `return`, or a blocker, with rationale, follow-up owner, and consequences:
+correction count in `Evidence / review` intact, and make the
+[dispatch record](#evidence-acceptance-and-resume) as the dispatch starts. The reviewer returns
+`accept`, `return`, or a blocker, with rationale, follow-up owner, and consequences:
 
 - **Contracts:** each affected edge and whether the result satisfies it, leaves it open, or
   changes or invalidates it, with validity limits.
@@ -179,9 +180,9 @@ returns `accept`, `return`, or a blocker, with rationale, follow-up owner, and c
   add, narrow, widen), each with its reason and supporting evidence IDs, or `none`.
 - **Owner decisions:** anything outside the approved question, authority, or acceptance gate.
 
-Bind the verdict to the saved candidate revision and evidence IDs, and record the reviewer's agent,
-child-session ID, and date. Check that the investigator and reviewer are distinct and that their
-inputs are current. `Accept` makes the work `complete` for that snapshot; `return` leaves it
+Bind the verdict to the saved candidate revision and evidence IDs, and record the date. Check that
+the investigator and reviewer (from their dispatch records) are distinct and that their inputs are
+current. `Accept` makes the work `complete` for that snapshot; `return` leaves it
 `returned` and names what to correct or recollect. The driver may transcribe a verdict but may not
 infer or amend one. An interrupted or invalid review keeps the start marker (see resume).
 
@@ -297,15 +298,16 @@ Options: Proceed, Defer, Stop. Proceed approves only the named action.
   If the unit's recorded authority or evidence obligations require this evidence and it is not yet
   recorded, collect it before step 1. A need discovered during investigation is a blocker and takes
   the same path; that investigator's session is not resumed. Persist `in progress` before the
-  dispatch. A recorded Proceed with no start is dispatched without re-asking. An interrupted
-  dispatch stays `in progress` and is not retried automatically; the owner makes the unit eligible
-  before another dispatch.
+  dispatch and make the [dispatch record](#evidence-acceptance-and-resume) as it starts. A recorded
+  Proceed with no start is dispatched without re-asking. An interrupted dispatch stays `in progress`
+  and is not retried automatically; the owner makes the unit eligible before another dispatch.
 
   The agent returns observations only, as a digest and its `RECORD`. After the return, the driver
   checks that the assessed source and the PLAN are unchanged, then records the evidence with that
-  agent and its child-session ID as collector. A change, a missing return, or evidence outside the recorded scope leaves the unit
-  `blocked`. A pass is followed by a fresh `inspect` investigator who records the candidate (step
-  1); cold review (step 2) is the only review.
+  agent and its dispatch-recorded child-session ID as collector. A change, a missing return, or
+  evidence outside the recorded scope leaves the unit `blocked`. A pass is followed by a fresh
+  `inspect` investigator who records the candidate (step 1); cold review (step 2) is the only
+  review.
 
 Record the decision, approver, scope, and action in the approved record before the next dispatch:
 granted `checks` access as the unit's worker access, an authorized Proceed and its scope in
@@ -341,7 +343,8 @@ Access grants no authority: a missing, expired, or disputed authority stops the 
   project code.
 - **`checks`:** also runs only the named CHECKS (the exact commands, not variants), local and
   non-adversarial, and writes logs and artifacts only to new files under EVIDENCE OUTPUT, a distinct
-  location per dispatch so earlier evidence is never overwritten or deleted. Each check is recorded
+  location per dispatch so earlier evidence is never overwritten or deleted, and transient work only
+  under SCRATCH. Each check is recorded
   as in [Evidence, acceptance, and resume](#evidence-acceptance-and-resume). A reviewer with
   `checks` only verifies cited evidence: its results are its own observations under its own IDs and
   location, never edits to the investigator's, and the handoff reference stays its only record
@@ -362,6 +365,7 @@ ACCESS: <inspect | checks>. Default inspect: no edits, no execution of project c
   earlier evidence; no commit or other git change.
 CHECKS (checks only): <exact commands, working directory, environment, limits>
 EVIDENCE OUTPUT (checks only): <new, unused paths for logs and artifacts>
+SCRATCH (checks only): <new location outside the assessed tree for transient work>
 
 ROLE: <investigate | correct | review cold> unit <ID> of <PLAN> (review: candidate revision <n>)
 INPUTS: <snapshot, approved file scope, record locators>
@@ -409,6 +413,11 @@ Dispatch fields and records, defined here and used by name elsewhere:
   excerpt is a locator into a run record.
 - **Full hashes:** every recorded or returned hash is full: the full commit hash for a revision, the
   full SHA-256 for a file. Never abbreviated.
+- **Dispatch record:** written to the ledger under the start marker as the dispatch starts, never
+  after its return: the agent, start time, and the dispatch's `EVIDENCE OUTPUT`, `SCRATCH`, and
+  `RECORD` locations. Add the child-session ID the moment the dispatch yields it, before awaiting
+  the return; an ID never yielded is recorded as missing and named to the owner. The record
+  survives interruption: it is how a dead dispatch's child, evidence, and scratch are found.
 
 Keep these fields independent:
 
@@ -428,12 +437,29 @@ identity, and stated freshness limits, then continue by unit state:
   verdict and consequences).
 - `pending` and ready: investigate.
 - `ready for review` with current evidence and no start marker: review now. With the marker (an
-  interrupted or invalid review): skip until the owner resolves it.
+  interrupted or invalid review): skip until the owner clears it.
 - `returned`: correct only under the Return rule in step 3, using the persisted correction count.
 - `blocked` for a needed check or supplied evidence: follow the decision recorded under
   [Execution evidence](#execution-evidence), asking there if none is recorded; a deferral stays.
 - `in progress`, any other `blocked`, or stale: do not retry automatically; the owner makes it
   eligible.
+
+A start marker (`in progress` or `cold review started`) whose child is dead stays until the owner
+clears it. The driver never clears one, and it cannot infer death. Clearing, or making a unit
+eligible, is an owner entry in the ledger: owner, date, the marker, the dispatch record's
+child-session ID (supplied by the owner, found by agent and start time, when the dispatch record has
+it as missing), and the resulting state (`pending`, `ready for review`, or kept). Without that entry
+the marker stands.
+
+An interrupted or partial return is not a result. What the child left under its `EVIDENCE OUTPUT`
+counts only when the owner supplies it as external evidence
+([Execution evidence](#execution-evidence)), which the driver validates; a fresh worker then
+continues from that evidence and the persisted record, not from the child's session.
+
+A return from a dispatch that is no longer the unit's current one, including any return after
+acceptance, is a late return. Record it in the digest on arrival (child-session ID, `RECORD` path
+and full hash, arrival time) and change nothing else: the accepted candidate, verdict, edges, and
+evidence IDs stand, and no revision is made. Closeout lists it.
 
 If evidence is stale, missing, or unverifiable, retain the old result as historical, set the edges
 it satisfied to `stale`, block affected handoffs, and name what needs recollection or re-review.
@@ -516,6 +542,13 @@ the boundary partial, name what remains, and keep consumers blocked. An accepted
 satisfies only contracts that permit that result. Owner disposition is required for completion only
 if the PLAN explicitly owes that decision.
 
+Closeout, complete or partial, includes an inventory of storage against the accepted records: every
+`EVIDENCE OUTPUT` and `SCRATCH` location from the dispatch records, and every late return. List each
+`EVIDENCE OUTPUT` as cited by an accepted record or as uncited, with its dispatch and child-session
+ID; list each `SCRATCH` as present or absent (nothing accepted cites it); list each late return as
+unaccepted. Flag any accepted record that cites a location no dispatch record names. The inventory
+reports; it deletes nothing and changes no accepted record. Retention and disposal are the owner's.
+
 For PLAN closeout (`planning.md`), summarize accepted conclusions with snapshots and coverage,
 unresolved questions, and owed owner decisions. Reference approved records rather than recopying
 private evidence. A ROADMAP may only receive material approved for its audience.
@@ -569,6 +602,10 @@ When changing review execution, walk through these against the record alone:
   widened, from the record; a blocker for an unrecorded check leaving the unit `blocked` until
   Proceed, then a fresh `pending` dispatch carrying the recorded scope; a correction and a cold
   reviewer under the same limit, with earlier evidence untouched.
+- Dispatch lifecycle: an interrupted dispatch leaving a recorded child-session ID, start time, and
+  evidence, scratch, and `RECORD` locations; a late return listed at closeout with the accepted unit
+  unchanged; a dead start marker cleared only by an owner ledger entry; a closeout inventory of
+  evidence and scratch locations against accepted records.
 - Resume after interruption, a start marker, and stale or missing evidence; absent authority;
   accepted inconclusive work with an unresolved parent question; adverse findings without
   automatic repair.

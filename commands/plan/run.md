@@ -27,5 +27,6 @@ path needs edit authorization from the user before autonomous work begins; ask f
 ## Procedure
 
 Load the `multisession` skill, `references/execution.md`, and `references/plan-format.md`.
-Follow the PLAN-kind routing in `execution.md` before any dispatch. Compare each dispatch with the
-approved plan before sending and record spend per child, as `@plan-admin` defines.
+Follow the PLAN-kind routing in `execution.md` before any dispatch. For a review PLAN, compare each
+dispatch with the approved plan before sending and record spend per child, as `@plan-admin`
+defines.

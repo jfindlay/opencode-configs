@@ -72,7 +72,9 @@ Campaign kind: review
 - Worker access per role (investigate, correct, review; default `inspect`): <`checks`: exact local
   checks, snapshot and environment, limits, new evidence-output paths; within Authority>
 - Collection (units that run commands): <collector choice with reasons; measured pace, margin,
-  `CAP`; reasons work may go unrun (`planning.md` Review PLAN)>
+  `CAP`; `RUN` method and sequence with each command's working directory and time limit; any
+  prepared recipe with its run on the real output shape; named contingencies; reasons work may go
+  unrun (`planning.md` Review PLAN)>
 - Evidence obligations and remaining work:
 
 ## Cross-session contracts
@@ -231,9 +233,9 @@ count and what a `return` leads to (the `CORRECTIONS` line). The reviewer writes
 
 Bind the verdict to the saved candidate revision and evidence IDs, and record the date. Check that
 the investigator and reviewer (from their dispatch records) are distinct and that their inputs are
-current. `Accept` makes the work `complete` for that snapshot; `return` leaves it
-`returned` and names what to correct or recollect. The driver may transcribe a verdict but may not
-infer or amend one. An interrupted or invalid review keeps the start marker (see resume).
+current. `Accept` makes the work `complete` for that snapshot; `return` leaves it `returned` and
+names what to correct or recollect. The driver may record a verdict as returned but may not infer or
+amend one. An interrupted or invalid review keeps the start marker (see resume).
 
 ### 3. Reconcile
 
@@ -403,11 +405,10 @@ Access grants no authority: a missing, expired, or disputed authority stops the 
 - **`checks`:** also runs only the named CHECKS (the exact commands, not variants), local and
   non-adversarial, and writes logs and artifacts only to new files under EVIDENCE OUTPUT, a distinct
   location per dispatch so earlier evidence is never overwritten or deleted, and transient work only
-  under SCRATCH. Each check is recorded
-  as in [Evidence, acceptance, and resume](#evidence-acceptance-and-resume). A reviewer with
-  `checks` only verifies cited evidence: its results are its own observations under its own IDs and
-  location, never edits to the investigator's, and the handoff reference stays its only record
-  input.
+  under SCRATCH. Each check is recorded as in
+  [Evidence, acceptance, and resume](#evidence-acceptance-and-resume). A reviewer with `checks` only
+  verifies cited evidence: its results are its own observations under its own IDs and location,
+  never edits to the investigator's, and the handoff reference stays its only record input.
 - **Both:** the assessed source, the PLAN, and earlier evidence stay unchanged, with one writer per
   PLAN (the driver persists each returned entry). No commit or other git change, remediation,
   publication, or test traffic. No probe, exploit, fuzz, or other active security test; that
@@ -423,7 +424,7 @@ ACCESS: <inspect | checks>. Default inspect: no edits, no execution of project c
   exploits; a needed check comes back as a blocker. Never edit the assessed source, the PLAN, or
   earlier evidence; no commit or other git change. The one write is the named `RECORD`.
 CHECKS (checks only): <exact commands, working directory, environment, limits>
-EVIDENCE OUTPUT (checks only): <new, unused paths for logs and artifacts>
+EVIDENCE OUTPUT (checks only): <new, unused directory in approved evidence storage>
 SCRATCH (checks only): <new location outside the assessed tree for transient work>
 RECORD: <new file path for the full return>
 
@@ -601,7 +602,7 @@ Dispatch: foreground. Pass no model.
 SCOPE: <recorded approver, methods, limits, snapshot, expiry, paths read and written>
 CAP: <tool calls>
 RUN: <script | inline>, <approved sequence with each command's time limit>
-EVIDENCE OUTPUT: <new, unused paths inside the workspace>
+EVIDENCE OUTPUT: <new, unused directory in approved evidence storage>
 SCRATCH: <new location outside the assessed tree>
 RECORD: <new file path for the full return>
 ROLE: collect authorized evidence for unit <ID> of <PLAN>
@@ -703,6 +704,9 @@ When changing review execution, walk through these against the record alone:
   evidence, scratch, and `RECORD` locations; a late return listed at closeout with the accepted unit
   unchanged; a dead start marker cleared only by an owner ledger entry; a closeout inventory of
   evidence and scratch locations against accepted records.
+- Driver dispatch check: a dispatch that forbids a contingency the plan names is stopped before
+  sending; a gap in the plan is named to the owner with nothing sent; spend per child is in
+  `Evidence / review` after each return, and an interrupted dispatch is recorded as not returned.
 - Resume after interruption, a start marker, and stale or missing evidence; absent authority;
   accepted inconclusive work with an unresolved parent question; adverse findings without
   automatic repair.

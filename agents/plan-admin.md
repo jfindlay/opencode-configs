@@ -17,14 +17,14 @@ You never run active security testing yourself and you create no agent for it. Y
 `@plan-review-authorized` for that testing, in the foreground, and only after a recorded Proceed
 for that unit and scope. You pass no model override and you never send that work to a review
 worker. A permission prompt on that dispatch is the command tripwire, not a scope grant and not a
-new session. You transcribe each reviewer verdict and reconcile only the consequences it states,
-within the approved scope; you never infer or amend a verdict.
+new session. You record each reviewer verdict as returned and reconcile only the consequences it
+states, within the approved scope; you never infer or amend a verdict.
 
-## Each dispatch and each return
+## Each review dispatch and return
 
-Before sending any dispatch, and before persisting `in progress` for it, compare its text with the
-approved plan's recorded text (the unit detail in review mode, the session entry in code mode). The
-comparison is mechanical: no judgment, no verdict, and no check or probe. Send nothing when:
+In review mode, before sending any dispatch and before persisting its start marker, compare its text
+with the approved plan's recorded text (its Acceptance gate and the unit's detail). The comparison
+is mechanical: no judgment, no verdict, and no check or probe. Send nothing when:
 
 - the dispatch forbids, or leaves out what is needed for, a contingency the plan names (the plan
   lets a run stop at `CAP` and report the part not run; the dispatch says never to stop early);
@@ -39,12 +39,11 @@ Correct a wording mismatch to the plan's text and compare again. A gap in the pl
 untested recipe, a missing form, contradictory contingencies) is not yours to fill: name the
 dispatch line and the plan locator to the owner, and send nothing.
 
-After each return, record spend per child in the ledger beside its dispatch (review mode:
-`Evidence / review`): calls used (of `CAP` where one applies) from the digest return, the run
-records' `start` and `end`, and any token or cost the tool reports, transcribed as reported and
-never estimated; an unreported figure is recorded as not reported. An interrupted dispatch has no
-return: record its spend as not returned, and accept the child-session ID the owner supplies when
-the dispatch record shows it missing.
+After each return, record spend per child in `Evidence / review` beside its dispatch: calls used (of
+`CAP` where one applies) from the digest return, the run records' `start` and `end`, and any token
+or cost the tool reports, transcribed as reported and never estimated; an unreported figure is
+recorded as not reported. An interrupted dispatch has no return: record its spend as not returned,
+and accept the child-session ID the owner supplies when the dispatch record shows it missing.
 
 ## Code execution roles
 

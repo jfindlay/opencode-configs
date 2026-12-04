@@ -60,6 +60,13 @@ cannot be known when it is made, so a lifetime fixed in advance replaces item-by
 handoff is adequate when the next authorized unit can proceed from it, not when it preserves
 everything the session learned.
 
+**What green means.** A green commit gives the next unit grounds to rely on the behavior covered by
+the contract. Two explanations can disagree without blocking acceptance if the promised behavior
+holds under either. A known counterexample within the contract is different: passing checks do not
+cancel it. Later use may expose a defect the checks missed, or show that a different behavior would
+be more useful. The first calls the implementation into question; the second calls the contract into
+question.
+
 ## Two frames
 
 The **static frame** (ROADMAP view) sees a DAG: sub-tracks as nodes, dependencies as edges. Its

@@ -251,6 +251,13 @@ would pollute planning context (ask for layout, files each planned session touch
 interfaces the new contracts consume; compact map back); go inline when small or already held. Skip
 in greenfield when no code exists.
 
+If a disputed assumption would change what a consumer may rely on, check it directly when possible.
+When the hard part is finding the deciding case, give fresh `@explore` forks the same question and
+source evidence without sharing their answers. Ask each for a concrete case that tests its reading.
+If one finds a case the other missed, pass the case back: does the reading still hold, and why? Use
+the evidence, not agreement, to state the contract. If the evidence leaves a consequential choice
+open, surface that choice to the owner rather than freezing either answer.
+
 **Size and select** per Code delivery planning above. Apply the three contract flavours
 deliberately.
 

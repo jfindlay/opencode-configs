@@ -387,7 +387,7 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 | 1 | Bind script launch to its saved hash and list the Collection field in the review PLAN format | done | 41f3cf8 | |
 | 2 | Restructure review guidance so the ordinary inspection path reads straight through | done | 89c9624 | W-PATH |
 | 3 | Simplify the ordinary inspection path's rules per the walkthrough findings | done | f9ebd43 | |
-| 4 | Narrow each review role's agent body and command to the decisions it makes | pending | | |
+| 4 | Narrow each review role's agent body and command to the decisions it makes | done | 37b70e5 | |
 | 5 ◆ | State the review evidence and access contract the assessment skill builds on | pending | | |
 | 6 | Anneal cleanup (skippable) | pending | | |
 

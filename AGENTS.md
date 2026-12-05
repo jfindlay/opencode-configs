@@ -88,6 +88,9 @@ judgment register for; tier gating in the table binds.
 |                                        | or acting as @plan-admin;                                |       |
 |                                        | a dispatched worker gets its scope in the prompt and does |       |
 |                                        | not load the skill                                        |       |
+| `security-assessment` skill            | Assessing the security of a system, design, change, or    | T1/T2 |
+|                                        | evidence; selecting assessment methods; drafting or       |       |
+|                                        | running a security review unit                            |       |
 
 **Skills.** Loading a skill switches no agent and grants no permission. A missing or denied required
 resource is a blocker: report it, never work from memory. Resource paths resolve from the skill's

@@ -16,17 +16,22 @@ Each report element lands in an existing slot of the review plan or the review r
 | scope and snapshot | Purpose snapshot; Unit detail in and out of scope |
 | selection and anchors | Unit detail question and coverage (the selection is the coverage) |
 | access: `inspect`, `checks` | Unit detail worker access per role |
-| access: `authorized` need | Collection; the review reference's execution-evidence path |
+| access: `authorized` need | Collection (`@plan-review-authorized`); its execution-evidence path |
 | oracle status | Unit detail evidence obligations; the claim in the record |
 | evidence locations | observations per the review reference's observation and run-record shape |
 | conclusion | ledger `Conclusion` |
 | material gaps | Unit detail remaining work; if `inconclusive`, the unresolved part and its owner |
 | regression-check criteria | code and owner handoffs; fix-review revision binding |
+| fix review of a delivered fix | original claim, delivered revision checked, regression result |
 
 ## Rules
 
 - Report content as the investigator's candidate; never author a second ledger or audit trail.
 - This skill never sets Work, Next, or Owner disposition; the review workflow does.
+- A fix review restates the original claim and names the delivered revision it checks; the binding
+  rule is `Fix-review revision binding` in the multisession review reference.
+- Active security tests are dispatched only to `@plan-review-authorized`, by the review workflow
+  after a recorded decision; an assessment names the need and never runs it.
 - Containment, run-record, dispatch, and ledger rules are cited by section name only
   (`Evidence and access contract` in the multisession review reference), never copied here.
 - Assignment, authorization gates, cold review, and resumption belong entirely to the review

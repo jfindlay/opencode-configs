@@ -23,6 +23,7 @@ evidence can and cannot establish. A method that cannot state these is not run.
 - Report material gaps (an unanswered question, an unexamined role or surface, the evidence that
   would answer it, and who owns it), never a list of unused methods.
 - No supported finding is a valid result, provided the coverage that produced it is stated.
+- A `Stacks with` hook is not a selection: it loads nothing until a card is chosen on its own.
 
 ## Freestyle
 
@@ -80,3 +81,10 @@ limits, or reports the gap and hands off through `references/multisession.md`.
 - **Multisession review unit, or an `authorized` method needed:** `multisession.md`, which routes to
   the `multisession` skill's review reference.
 - **Mechanical agents (T3/T4)** load nothing from this skill.
+
+## Validate skill changes
+
+- Omitted role: no findings still names the unknown, the deciding evidence, and its owner.
+- Non-interference: adding a method loads nothing and adds no step to an unrelated review.
+- Active step: oracle, gated hand-off, MRE, regression check, fix review bound to a revision.
+- Stacking: two weak links yield a composed finding or a ruled-out chain with stated limits.

@@ -475,6 +475,13 @@ Texture: Partition principle by property at risk resolved all boundary probes wi
 
 ## Discoveries & risks
 
+- **Partition principle by property at risk (captured):** Primary ownership assigned by property
+  at risk rather than code/config/secret location eliminates boundary overlap between surfaces,
+  allowing cross-cutting concerns (token verification vs. key custody, SSRF vs. egress filtering,
+  CI secrets vs. pipeline) to resolve to a single primary surface with stacking hooks.
+- **Standalone vs. multisession seam (captured):** Decoupling standalone one-sitting assessment
+  from multisession handoff via a 1-to-1 mapping into existing review PLAN slots preserves
+  single-ledger discipline with zero duplicate containment or run-record mechanics.
 - **Encyclopedia bloat or checklist theater** (ROADMAP cost-of-mistake 1). If a reference file
   drifts into textbook exposition or mandatory checklist steps, flag for trim (`internal-continue`
   within row scope; `destructive-HALT` if `A-BASIS` itself encourages bloat).

@@ -88,3 +88,18 @@ holds the access recipe.
 In a cleanup that covers both docs and code structure, do the doc pass first, application code next,
 and test code last. Refactoring first means rewriting docstrings twice; tests are downstream of both
 and are restructured once at the end.
+
+## Partition taxonomies by property at risk, not location
+
+When partitioning system surfaces or domain boundaries, assign primary ownership by the property at
+risk rather than where the code, configuration, or secret lives. Cross-cutting concerns that touch
+another surface become stacking hooks, not competing primaries. This avoids boundary overlap: for
+example, token verification belongs to backend APIs while key custody belongs to cryptography, and
+input-steered requests belong to backend APIs while egress filtering belongs to network transport.
+
+## Decouple standalone skills from workflow engines with adapter mappings
+
+Keep a domain skill fully usable standalone for one-sitting work, and place workflow-specific
+bindings in an adapter reference. The adapter maps domain outputs 1-to-1 into existing workflow
+slots without restating containment, execution, or ledger mechanics. This prevents secondary
+ledgers, redundant governance layers, and unnecessary baggage in standalone use.

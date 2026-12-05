@@ -339,19 +339,7 @@ wider than that record and may narrow it, for example `inspect` for a review whi
 holds `checks`; it never widens it. A missing, role-silent, or unclear record means `inspect`.
 Access grants no authority: a missing, expired, or disputed authority stops the run (Entry checks).
 
-- **`inspect`:** Read, Glob, Grep, and read-only inspection commands. No edits and no execution of
-  project code, except the one write to the named `RECORD`.
-- **`checks`:** also runs only the named CHECKS (the exact commands, not variants), local and
-  non-adversarial, and writes logs and artifacts only to new files under EVIDENCE OUTPUT, a distinct
-  location per dispatch so earlier evidence is never overwritten or deleted, and transient work only
-  under SCRATCH. Each check is recorded as in
-  [Evidence, acceptance, and resume](#evidence-acceptance-and-resume). A reviewer with `checks` only
-  verifies cited evidence: its results are its own observations under its own IDs and location,
-  never edits to the investigator's, and the handoff reference stays its only record input.
-- **Both:** the assessed source, the PLAN, and earlier evidence stay unchanged, with one writer per
-  PLAN (the driver persists each returned entry). No commit or other git change, remediation,
-  publication, or test traffic. No probe, exploit, fuzz, or other active security test; that
-  evidence follows [Execution evidence](#execution-evidence).
+The tiers and what each permits are in [Access tiers](#access-tiers).
 
 Every dispatch carries the PLAN path, unit ID, snapshot and authorized input scope, necessary record
 locators, and the rules below that bind the role. The return is a proposed record entry, written to
@@ -409,25 +397,11 @@ RETURN
 
 ## Evidence, acceptance, and resume
 
-For each observation, record an ID, collector and time, exact input identity, method and outcome,
-recoverable artifact reference with an excerpt or locator, and material limits. Identify the source
-revision (full commit hash) and relevant local changes; for other observations identify the
-snapshot, environment, and observation time. If relying on a completed check, cite its run record.
-An interrupted check is not passing evidence. For each claim, cite evidence IDs and explain the
-inference and its limits. Passing application checks alone do not validate it.
+Observation lines, claims, `EVIDENCE OUTPUT`, `SCRATCH`, and the run record are defined in
+[Evidence and access contract](#observations-and-run-records).
 
 Dispatch fields and records, defined here and used by name elsewhere:
 
-- `EVIDENCE OUTPUT`: a new, unused directory per dispatch in approved evidence storage. It holds the
-  run records, every executed script, and any output a claim cites, filtered output included.
-- `SCRATCH`: a per-dispatch location outside the assessed tree for transient work. No claim cites
-  anything in it.
-- **Run record:** one directory per executed command or script under `EVIDENCE OUTPUT`, one file per
-  field, named by the field: `cmd` (exact command text; for a script, its saved path and full
-  hash), `cwd`, `start` and `end` (UTC, written by the shell), `stdout`, `stderr`, `exit`. The shell
-  or an approved recorder script writes these files, never the agent's write or edit calls. A
-  script, including a prep or recorder script, is saved under `EVIDENCE OUTPUT` before it runs. The
-  evidence ID names the run directory.
 - `RECORD`: a new file path where a worker writes its full return. Naming it grants that one write,
   even under `inspect`.
 - **Digest return:** the chat return is the `RECORD` path and its full hash, then a digest: per run,
@@ -539,11 +513,94 @@ private evidence. A ROADMAP may only receive material approved for its audience.
 ## Code and owner handoffs
 
 Send adverse results to the owner, not to a fix loop. If remediation is separately authorized, use
-a follow-up code PLAN and its existing gates. Manually return the delivered revision and validation
-references to the private record, including across repositories. Check the original claim on that
-revision in a separate authorized defensive review before saying it was resolved. Keep assessment
-records out of shipped artifacts; state the actual property in code, tests, and documentation, not
-the review-unit ID or private evidence location.
+a follow-up code PLAN and its existing gates; its delivered fix is re-reviewed under
+[Fix-review revision binding](#fix-review-revision-binding) before it is called resolved. Keep
+assessment records out of shipped artifacts; state the actual property in code, tests, and
+documentation, not the review-unit ID or private evidence location.
+
+## Evidence and access contract
+
+This section is the single authority for what each worker access tier permits, the shape of an
+observation and a run record, the limits on active testing, and how a delivered fix is re-reviewed.
+Ordinary inspection needs only the first two parts; the authorized tier is reached only through
+[Execution evidence](#execution-evidence).
+
+### Access tiers
+
+A dispatch carries one tier in `ACCESS`, no wider than the unit's recorded worker access (see
+[Worker dispatch](#worker-dispatch)); a missing or role-silent record means `inspect`.
+
+- **`inspect`:** Read, Glob, Grep, and read-only inspection commands. No edits and no execution of
+  project code, except the one write to the named `RECORD`.
+- **`checks`:** also runs only the named CHECKS (the exact commands, not variants), local and
+  non-adversarial, and writes logs and artifacts only to new files under EVIDENCE OUTPUT, a distinct
+  location per dispatch so earlier evidence is never overwritten or deleted, and transient work only
+  under SCRATCH. Each check is recorded as a run record (see
+  [Observations and run records](#observations-and-run-records)). A reviewer with `checks` only
+  verifies cited evidence: its results are its own observations under its own IDs and location,
+  never edits to the investigator's, and the handoff reference stays its only record input.
+- **Both:** the assessed source, the PLAN, and earlier evidence stay unchanged, with one writer per
+  PLAN (the driver persists each returned entry). No commit or other git change, remediation,
+  publication, or test traffic. No probe, exploit, fuzz, or other active security test; that
+  evidence follows [Execution evidence](#execution-evidence).
+- **Authorized:** the only tier that runs active security tests (penetration, fuzz, exploit
+  reproduction, probes). Only `@plan-review-authorized` holds it, dispatched in the foreground with
+  no model override, only after a recorded Proceed and for exactly the named scope
+  ([Execution evidence](#execution-evidence)). It returns observations only, no conclusion and no
+  verdict. The source, the PLAN, and earlier evidence stay unchanged, with no commit or other git
+  change, remediation, or publication. It stays inside the [containment](#containment) rules and
+  the budget and tripwire in [Authorized agents](#authorized-agents).
+
+### Observations and run records
+
+For each observation, record an ID, collector and time, exact input identity, method and outcome,
+recoverable artifact reference with an excerpt or locator, and material limits. Identify the source
+revision (full commit hash) and relevant local changes; for other observations identify the
+snapshot, environment, and observation time. If relying on a completed check, cite its run record.
+An interrupted check is not passing evidence. For each claim, cite evidence IDs and explain the
+inference and its limits. Passing application checks alone do not validate it. A confirmed
+finding's smallest non-exploit reproduction is recorded as such an observation
+([containment](#containment) rule 4).
+
+- `EVIDENCE OUTPUT`: a new, unused directory per dispatch in approved evidence storage. It holds the
+  run records, every executed script, and any output a claim cites, filtered output included.
+- `SCRATCH`: a per-dispatch location outside the assessed tree for transient work. No claim cites
+  anything in it.
+- **Run record:** one directory per executed command or script under `EVIDENCE OUTPUT`, one file per
+  field, named by the field: `cmd` (exact command text; for a script, its saved path and full
+  hash), `cwd`, `start` and `end` (UTC, written by the shell), `stdout`, `stderr`, `exit`. The shell
+  or an approved recorder script writes these files, never the agent's write or edit calls. A
+  script, including a prep or recorder script, is saved under `EVIDENCE OUTPUT` before it runs. The
+  evidence ID names the run directory.
+
+### Containment
+
+These rules bind `@plan-review-authorized`, which carries them because it loads nothing else:
+
+1. Use only local resources for bounded defensive checks. Simulate external conditions with local
+   fixtures or bounded load tests against the local app API. Do not use remote resources to test
+   the target or send test traffic to deployed systems.
+2. Run the project as documented for local development or testing. The project may make its normal
+   external requests, such as downloading packages. That allowance does not extend to test traffic.
+3. Do not use the dev/test environment as a proxy or gateway for adversarial activity against
+   anything outside it.
+4. For a confirmed finding, record the smallest non-exploit regression case or observation that
+   demonstrates the behavior, along with the context needed for a fix. Stop investigating that
+   finding once the evidence is sufficient and move on to the next approved defensive check. Do not
+   develop or operationalize exploits.
+5. The test driver may run outside the environment, but only the project instance inside the
+   approved local dev/test environment is in scope. Do not probe the host, container runtime (for
+   example, Docker), or dev/test harness. Record incidental issues in those components separately
+   for later remediation. If one obscures a project result, record the coverage limit rather than
+   treating it as a project finding.
+
+### Fix-review revision binding
+
+Manually return the delivered revision (full commit hash) and validation references to the private
+record, including across repositories. Check the original claim on that revision in a separate
+authorized defensive review before saying it was resolved. The review is bound to that delivered
+revision: its observations identify it, and a check of any other revision does not resolve the
+claim.
 
 ## Execution evidence
 
@@ -613,24 +670,8 @@ changes the decision or the scope changes.
 
 The only dispatch target for penetration and fuzz testing is `@plan-review-authorized`. Its
 `model:` pin is the authorization, and [Execution evidence](#execution-evidence) governs its
-dispatch. These rules bind the agent; it carries them because it loads nothing else.
-
-1. Use only local resources for bounded defensive checks. Simulate external conditions with local
-   fixtures or bounded load tests against the local app API. Do not use remote resources to test
-   the target or send test traffic to deployed systems.
-2. Run the project as documented for local development or testing. The project may make its normal
-   external requests, such as downloading packages. That allowance does not extend to test traffic.
-3. Do not use the dev/test environment as a proxy or gateway for adversarial activity against
-   anything outside it.
-4. For a confirmed finding, record the smallest non-exploit regression case or observation that
-   demonstrates the behavior, along with the context needed for a fix. Stop investigating that
-   finding once the evidence is sufficient and move on to the next approved defensive check. Do not
-   develop or operationalize exploits.
-5. The test driver may run outside the environment, but only the project instance inside the
-   approved local dev/test environment is in scope. Do not probe the host, container runtime (for
-   example, Docker), or dev/test harness. Record incidental issues in those components separately
-   for later remediation. If one obscures a project result, record the coverage limit rather than
-   treating it as a project finding.
+dispatch. The [containment](#containment) rules bind the agent; it carries them because it loads
+nothing else.
 
 **Budget and sequencing.** The approved plan fixes these before collection; the agent carries them
 too:
@@ -641,8 +682,7 @@ too:
   `inline` (one call per step), and the approved sequence. The collector cannot switch method.
   Reading, discovery, and writing the script come before the first timed command.
 - **Recording.** Every command or script gets a run record
-  ([Evidence, acceptance, and resume](#evidence-acceptance-and-resume)), and only the digest
-  returns.
+  ([Observations and run records](#observations-and-run-records)), and only the digest returns.
 - **Time bound.** Each timed command or script carries its own limit from the plan. The run's bound
   is the sum of those limits, verified by the `start` and `end` records, never by the dispatch's
   wall clock. A permission prompt arises only at tool-call time, between executing commands, so an
@@ -750,6 +790,30 @@ When changing review execution, walk through these against the record alone:
 - Driver dispatch check: a dispatch that forbids a contingency the plan names is stopped before
   sending; a gap in the plan is named to the owner with nothing sent; spend per child is in
   `Evidence / review` after each return, and an interrupted dispatch is recorded as not returned.
+- Clean ordinary inspection: `/plan/run` on one unit that consumes nothing, with silent worker
+  access (so `inspect`) and a T2 cold review accepted first time. The driver reads entry checks, run
+  preflight, next-step selection, dispatch, the mechanical check, review, and closeout, and never
+  needs Execution evidence or Authorized agents. The dispatch record names only `RECORD`; an
+  `inspect` observation without a run directory resolves by its locator; the checker's dispatch
+  carries the consequence definitions; the closeout inventory lists `RECORD` files only.
+- Interrupted inspection: the same unit, the driver interrupted during each dispatch in turn. The
+  persisted `in progress` marker and dispatch record (child-session ID written first for a
+  background dispatch) stand, and a rerun does not retry that unit, records the spend as
+  `not returned`, names the owner action, and continues independent units. The owner clears the
+  marker with the child-session ID (found by agent and start time if missing) to `pending`; an
+  interrupted checker leaves `cold review started`, skipped until the owner clears it to
+  `ready for review`, after which the driver reruns the mechanical check and dispatches a fresh
+  checker with the correction count from `Evidence / review`.
+- Authorized active-collection handoff: a unit whose authority requires local fuzz evidence, with
+  `Collection` naming `@plan-review-authorized`, `CAP`, and `RUN: script`. The driver collects
+  before investigating (resume list and next-step hint agree), asks the Question, records Proceed
+  and scope, and dispatches foreground with no model; the collector stays within `CAP`, launches
+  the saved script through the hash check, and a launch prompt inside `SCOPE` stays a tripwire. The
+  driver checks that the source and PLAN are unchanged, records the evidence with the collector and
+  its child-session ID, and sets the unit `pending`, so an interruption before the investigator
+  dispatch needs no owner clear and a rerun does not re-collect. An `inspect` investigator then
+  records the candidate from that evidence, and the mechanical check resolves the collector's run
+  directories through its dispatch record.
 - Resume after interruption, a start marker, and stale or missing evidence; absent authority;
   accepted inconclusive work with an unresolved parent question; adverse findings without
   automatic repair.

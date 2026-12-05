@@ -452,7 +452,7 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 | 6 | Author the operational and live-evidence specialist guide | done | 9d07c69 | |
 | 7 | Author the multisession handoff adapter | done | f5a6718 | OUT-HANDOFF |
 | 8 ◆ | Validate the skill with four walkthroughs and wire discovery in AGENTS.md | done | 2bb1130 | |
-| 9 | Anneal cleanup (skippable) | pending | | |
+| 9 | Anneal cleanup (skippable) | done | 818fec6 | |
 
 Boundary note (row 8 ◆):
 - Juncture fork: still-on-intent (self-cleared; design intent preserved).

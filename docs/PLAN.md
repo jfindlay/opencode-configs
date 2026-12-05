@@ -449,7 +449,7 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 | 3 | Author the seven-mode technique basis, freestyle rules, and stacking | done | c3efeb6 | |
 | 4 | Author the external standards and taxonomy crosswalk | done | 09e751f | |
 | 5 | Author the active-testing and input-generation specialist guide | done | d9e4c0a | |
-| 6 | Author the operational and live-evidence specialist guide | pending | | |
+| 6 | Author the operational and live-evidence specialist guide | done | 9d07c69 | |
 | 7 | Author the multisession handoff adapter | pending | | |
 | 8 ◆ | Validate the skill with four walkthroughs and wire discovery in AGENTS.md | pending | | |
 | 9 | Anneal cleanup (skippable) | pending | | |

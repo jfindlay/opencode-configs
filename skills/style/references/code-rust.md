@@ -32,7 +32,8 @@ files into the build, and added or removed lines shift coverage line attribution
 edit — including boundary corrections and review fixes — re-run the unit gate and the coverage floor
 on the new inputs; do not reuse earlier evidence. Only an edit that provably touches no compiled or
 executed text (a Markdown file nothing includes, the ledger) takes the prose-only path. Uncertain
-means code path. This is the Rust instance of the plan-run rule "Classifying inputs".
+means code path. This is the Rust instance of the multisession skill's `verification.md` rule
+"Classifying inputs".
 
 ## Preferences
 

@@ -416,10 +416,9 @@ Dispatch fields and records, defined here and used by name elsewhere:
 - **Dispatch record:** written to the ledger under the start marker as the dispatch starts, never
   after its return: the agent, start time, and the locations the dispatch has among
   `EVIDENCE OUTPUT`, `SCRATCH`, and `RECORD` (an `inspect` dispatch has only `RECORD`). A background
-  dispatch yields its child-session ID at once: the driver writes it into the record before
-  anything else,
-  sends no other dispatch and makes no other ledger write for the run until that child's completion
-  notification arrives, and never polls. The notification's final response is the return.
+  dispatch yields its child-session ID at once: the driver writes it into the record before anything
+  else, sends no other dispatch and makes no other ledger write for the run until that child's
+  completion notification arrives, and never polls. The notification's final response is the return.
   `@plan-review-authorized` runs in the foreground and yields its ID only at its return. An ID that
   never arrives is recorded as missing and named to the owner. The record survives interruption: it
   is how a dead dispatch's child, evidence, and scratch are found.

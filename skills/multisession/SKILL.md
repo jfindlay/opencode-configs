@@ -6,8 +6,8 @@ description: ROADMAP and PLAN campaigns for code delivery and project review. Co
 # Multisession
 
 Index for the long-arc workflow (skill loading rules: `AGENTS.md`). Command routing, direct-agent
-prerequisites, and approval gates still apply. Dispatch templates are filled in by the driver, not by
-the skill loader.
+prerequisites, and approval gates still apply. Dispatch templates are filled in by the driver, not
+by the skill loader.
 
 ## Lifecycle and roles
 

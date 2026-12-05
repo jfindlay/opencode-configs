@@ -23,10 +23,10 @@ its work, authority, evidence, and acceptance without needing another planning d
   or unit does not by itself satisfy an edge. Independent nodes need not be artificially ordered.
   Across campaign kinds, hand off the required result without transferring execution authority.
 - **Refine and reconcile.** Shard a ready sub-track into a PLAN while preserving its incoming and
-  outgoing contracts. As results arrive, refine, split, merge, drop, or reorder future work at either
-  level as dependencies allow. Carry unresolved obligations forward or explicitly renegotiate them.
-  Record discoveries in the PLAN digest and reconcile campaign-wide effects into the ROADMAP at
-  sub-track boundaries. Elasticity does not grant revision authority.
+  outgoing contracts. As results arrive, refine, split, merge, drop, or reorder future work at
+  either level as dependencies allow. Carry unresolved obligations forward or explicitly renegotiate
+  them. Record discoveries in the PLAN digest and reconcile campaign-wide effects into the ROADMAP
+  at sub-track boundaries. Elasticity does not grant revision authority.
 
 ### Campaign kinds
 
@@ -123,11 +123,11 @@ requirements are in `paired-units.md`; load it when a row is selected.
   and workspace complexity. Keep scope bounded. Never drop a required contract or recovery record
   to meet a length target.
 - **Delegation envelope.** Authority and planning depth are independent. Record intent and
-  non-goals, deliverables and acceptance evidence, revision authority, resource and workspace limits,
-  and return conditions in the PLAN purpose or relevant unit details. User review at each new PLAN
-  is the default. A user may intend a wider bounded delegation, but recording it does not enable an
-  execution mode or override approval gates or tool permissions. If the workflow cannot support
-  the intended authority or acceptance path, surface the mismatch.
+  non-goals, deliverables and acceptance evidence, revision authority, resource and workspace
+  limits, and return conditions in the PLAN purpose or relevant unit details. User review at each
+  new PLAN is the default. A user may intend a wider bounded delegation, but recording it does not
+  enable an execution mode or override approval gates or tool permissions. If the workflow cannot
+  support the intended authority or acceptance path, surface the mismatch.
 - **Evidence follows the deliverable.** State the acceptance evidence for each unit. A properly
   evidenced negative result can fulfil an experiment. Report demonstrated results, residual
   uncertainty, and deferred work separately; delegation does not waive owed validation.
@@ -309,9 +309,10 @@ ROADMAP.
    consumers blocked on stale or missing results. Mark the closeout `done` only when acceptance and
    required handoffs are satisfied; otherwise mark it partial and name each remaining obligation,
    its owner, and next action.
-3. For a ROADMAP campaign, reread design intent, update the sub-track status, and fold in discoveries
-   that affect later tracks (contract changes, scope shifts, or starting facts). For a standalone
-   PLAN, keep the closeout summary with the PLAN. Retain unresolved work and referenced evidence.
+3. For a ROADMAP campaign, reread design intent, update the sub-track status, and fold in
+   discoveries that affect later tracks (contract changes, scope shifts, or starting facts). For a
+   standalone PLAN, keep the closeout summary with the PLAN. Retain unresolved work and referenced
+   evidence.
 4. Show the proposed changes and confirm before writing to approved paths. For a private review,
    follow the storage and permission rules in `review.md`; if you cannot persist changes,
    return them to the owner. Report what actually persisted. Closeout does not authorize commits.

@@ -51,10 +51,11 @@ denies for the tools the role never needs. Unlisted actions (MCP tools, plugins)
 
 `AGENTS.md` rules fire reliably for an agent with an explicit prompt body and unreliably for one
 without (a bare permission override). So: if an antipattern recurs despite being in `AGENTS.md`,
-first check whether the agent has a prompt body that restates it (`agents/build.md` does for `workdir` and
-the native file tools). For failures that are costly (kill the session, dirty the tree, lose
-context) and need the model to remember at every call site, use a structural layer instead: a plugin
-hook (`plugins/no-interactive-editor.js` for editor hangs), a denylist, or a permission rule.
+first check whether the agent has a prompt body that restates it (`agents/build.md` does for
+`workdir` and the native file tools). For failures that are costly (kill the session, dirty the
+tree, lose context) and need the model to remember at every call site, use a structural layer
+instead: a plugin hook (`plugins/no-interactive-editor.js` for editor hangs), a denylist, or a
+permission rule.
 
 ## Nested subagent prompts surface
 

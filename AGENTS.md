@@ -31,21 +31,24 @@ only a `model:` pin routes.
 | T2   | The default: implementation,   | Anthropic:          | OpenAI: GPT-6.2 Sol [T1-T2],       |
 |      | refactors, tests, docs,        | Claude Sonnet 5.5   | GPT-6.1 Terra;                     |
 |      | reviews, exploration,          |                     | Google: Gemini 3.8 Flash;          |
-|      | verification                   |                     | xAI: Grok 4.7;                     |
+|      | verification                   |                     | xAI: Grok 4.7, Grok Build 0.1;     |
 |      |                                |                     | Open-weight: GLM-5.3,              |
-|      |                                |                     | Mistral Large 4                    |
-| T3   | Mechanical, low judgment       | Anthropic:          | OpenAI: GPT-6 Luna (base,          |
-|      | load: classify, scan, group,   | Claude Haiku 5.5    | not Pro);                          |
-|      | commit                         |                     | Google: Gemini 3.5 Flash Lite;     |
+|      |                                |                     | Mistral Large 4, MiniMax M3        |
+| T3   | Mechanical, low judgment       | Anthropic:          | OpenAI: GPT-6 Luna (base only);    |
+|      | load: classify, scan, group,   | Claude Haiku 5.5    | Google: Gemini 3.5 Flash Lite;     |
+|      | commit                         |                     | Meta: Muse Ember 1.0;              |
+|      |                                |                     | Subquadratic: SubQ Savant 1.4;     |
 |      |                                |                     | Open-weight: DeepSeek V4.1         |
 |      |                                |                     | Flash, GLM-5.3-Flash,              |
-|      |                                |                     | Qwen3.8 Flash                      |
+|      |                                |                     | Qwen3.8 Flash, MiMo V2.6 Flash,    |
+|      |                                |                     | Flint 40B                          |
 | T4   | Pure mechanical extraction     | none prebuilt       | Open-weight: Nemotron 3.5          |
-|      | or counting; created on demand |                     | Super VL (variant                  |
-|      |                                |                     | unconfirmed)                       |
+|      | or counting; created on demand |                     | Super VL, Nemotron 3.5             |
+|      |                                |                     | Lightning                          |
 
-Gemini 4 Neon (`[T0-T1]`) and GPT-6.2 Sol (`[T1-T2]`) are cross-tier trials whose boundary is
-unresolved. Nemotron 3.5 Super is unplaced until its variant is confirmed.
+A bracketed range (`[T0-T1]`) marks a cross-tier trial whose boundary is unresolved. Placements
+apply only to the named versions and configurations; a suffix or reasoning-effort setting does not
+establish a tier.
 
 A subagent without a `model:` pin inherits its caller's model, so each subagent's frontmatter pin is
 what fixes its tier; a tier is never chosen at fork time. `mode: primary` interactive agents omit

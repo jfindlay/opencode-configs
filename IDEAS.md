@@ -54,6 +54,10 @@ records what is measured). Version labels name the runtime of the observation.
   pitfalls, Sphinx divergences); English conventions (en-UK spelling unless a project pins en-US,
   punctuation, em-dash usage, sentence-case headings); register by doc type (narrative prose for
   design docs, bullet density for reference docs).
+- **Wider default anneal row.** The code PLAN's `Anneal cleanup` row covers plan-coordinate leaks
+  and line length only. Open: whether it should also carry style annealing (concision, referential
+  discipline, code and test style review through the `style` audit) over the arc's durable files,
+  and what that costs per arc.
 
 ## Theme: boundaries (how agents and sessions compose)
 
@@ -70,7 +74,7 @@ a different tier, permission envelope, or conflicting posture; different knowled
 | Tier | agent `model:` pin | `AGENTS.md` (Model tiers) | named | none |
 | Authority | permission rules | `opencode.json`; agent frontmatter | named, scattered; PLAN section ownership is prose only | handoff contracts; open follow-ups on edit and shell policy |
 | Function (produce, observe, check, adjudicate, record, dispatch) | agent prompt body | agent definitions | in use, unnamed | review-unit pilot: investigator and reviewer stages |
-| Independence | fresh context; driver reruns gates; model family | `execution.md`; `agents/verify.md`; `AGENTS.md` | partly named | review-unit pilot: adequate independent review |
+| Independence | fresh context; driver reruns gates; model family | `execution.md`; `agents/verify.md`; `AGENTS.md` | partly named | review-unit pilot: adequate independent review; cross-family multisession routing |
 | Acceptance kind | gates | `execution.md`; `planning.md` (Evidence follows the deliverable) | code only | review-unit pilot |
 | Workspace (single writer, clean tree) | preflight; worker hygiene | `execution.md` | implicit | review-unit pilot: cross-repository handoff |
 | Confidentiality (what may be stored where) | read rules | `opencode.json` | unnamed, no owner | review-unit pilot: evidence kept out of this repo |
@@ -108,6 +112,18 @@ commit; for `@explore`/`@verify` a mis-parse only wastes a fork); per-subagent s
 general schema; schema versioning vs. monotonic growth. Scope is repo-level only, not an upstream
 feature. Gate: collect real `@committer` mis-parses, drift refusals, and ambiguities first; without
 that data formalization is speculative.
+
+### Idea: shard/run/juncture model-family routing and cross-observation
+
+Presses on the Independence row. Optional mechanism for `/plan/shard`, `/plan/run`, or
+`@plan-juncture` to select peer-tier model families for worker and juncture or review dispatches
+(for example via `model:` overrides on the V2 `subagent` tool), so different families cross-observe
+evidence, contrast strategy, and confirm results instead of one family serving everywhere.
+`@plan-review-authorized` keeps its fixed `model:` pin as an authorization boundary.
+
+Open: explicit shard-time family pairing (producer family differs from reviewer or juncture family)
+vs. a task-type rubric; how family choice interacts with `execution.md`'s no-model-override rule.
+Gate: deferred until cross-family trial runs give empirical data rather than a speculative rubric.
 
 ## Idea: context-fill plugin hook for @plan-admin
 

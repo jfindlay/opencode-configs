@@ -5,7 +5,8 @@ judgment-bearing subagents (T2). Mechanical agents (T3/T4) do not load this file
 
 ## Tier gating (authoritative for the REASONING family)
 
-An agent's tier is the one its frontmatter `model:` pin encodes (`AGENTS.md`, model tiers).
+A primary agent's tier is declared by its role (its active model comes from the session); a
+subagent's tier is the one its frontmatter `model:` pin encodes (`AGENTS.md`, model tiers).
 
 - **T1/T2** load this file only. `AGENTS-REASONING-ADVANCED.md` and `AGENTS-REASONING-DETAILS.md`
   are calibrated for T0 reserve; executing them below T0 yields the appearance of rigour without

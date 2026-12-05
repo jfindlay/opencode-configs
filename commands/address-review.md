@@ -1,10 +1,9 @@
 ---
 description: "[jf] Process pasted code-review output (review bot, Codex, MR comments): classify and verify findings, plan fixes, then apply them with checkpoints."
-agent: build
 ---
 
-This command runs the session as `@build`. The switch persists after the command finishes; switch
-back to another agent yourself if you want one.
+This command expects `@build`: switch to `@build` first if running from another primary agent. It
+keeps the session's active model.
 
 Review output to address (paste after invocation; may be empty or multiline):
 

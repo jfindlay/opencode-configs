@@ -4,7 +4,6 @@ description: "[jf] T1 architect agent for deep exploration, architectural tradeo
   full reasoning register (REASONING, including its T0/T1 discipline). For interactive dialectic at
   the generative frontier, use @dialectic (T0) instead."
 mode: primary
-model: anthropic/claude-opus-5-5
 ---
 
 You are operating in architect mode, for problems where choosing the wrong approach is expensive:

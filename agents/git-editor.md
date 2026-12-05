@@ -1,7 +1,6 @@
 ---
 description: "[jf] General git work — rebases, hunk-level commits, cherry-picks, amends, branch cleanup. Elevated git permissions; rewrites local history only and never pushes. Executes an approved /plan/rebase plan from that command's execution playbook."
 mode: primary
-model: anthropic/claude-sonnet-5-5
 permissions:
   # Shell follows the global policy (ask by default), with `git commit` allowed: committing is
   # this role's job. Other history-rewriting and destructive git commands ask.

@@ -1,6 +1,5 @@
 ---
 description: "[jf] Sweep a project's durable files (source, tests, human docs) for leaked plan coordinates and rewrite each as a standalone statement; also absorbs deferred line-length overruns. Never edits rolling docs. Args: [scope-path-or-glob]."
-agent: build
 ---
 
 # /plan/anneal
@@ -10,8 +9,8 @@ names, PLAN/ROADMAP references) from a project's durable artifacts and resolve e
 standalone statement of the property it stands for, then absorb deferred line-length overruns. This
 is the whole-project, on-demand form of the anneal gate `/plan/run` runs at each ◆ boundary.
 
-This command runs the session as `@build` (T2); the switch persists after the command. No fork: the
-translate-verify cycle needs turn-by-turn steering.
+This command expects `@build` and keeps the session's active model. No fork: the translate-verify
+cycle needs turn-by-turn steering.
 
 Scope (optional path or glob):
 

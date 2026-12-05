@@ -16,30 +16,41 @@ architectural decisions stay high). This table is the single authority for tier 
 names. Anchors are adopted. Trial placements are provisional candidates, not approved routing pins:
 only a `model:` pin routes.
 
-| Tier | Role                                     | Adopted anchors   | Trial placements       |
-|------|------------------------------------------|-------------------|------------------------|
-| T0   | Interactive dialectic at the generative  | Astra 6.2,        | none                   |
-|      | extremity (genesis, abduction, pivotal   | Fable 5.2         |                        |
-|      | anomalies); rare                         |                   |                        |
-| T1   | Deep planning, architectural tradeoffs,  | Opus 5.5          | Gemini 4 Neon,         |
-|      | cross-cutting audits; a different model  |                   | Sol 6.2 [T1-T2]        |
-|      | family can cross-check T1 conclusions at |                   |                        |
-|      | phase boundaries                         |                   |                        |
-| T2   | The default: implementation, refactors,  | Sonnet 5.5        | GLM 5.2                |
-|      | tests, docs, reviews, exploration,       |                   | (endpoint unresolved)  |
-|      | verification                             |                   |                        |
-| T3   | Mechanical, low judgment load: classify, | Haiku 5.5         | Grok 4.7, Kimi K3,     |
-|      | scan, group, commit                      |                   | GPT-6 Luna (base, not  |
-|      |                                          |                   | Pro)                   |
-| T4   | Pure mechanical extraction or counting;  | none prebuilt     | Nemotron 3.5 Super VL, |
-|      | created on demand                        |                   | only if that variant   |
-|      |                                          |                   | is intended            |
+| Tier | Role                           | Adopted anchors     | Trial placements                   |
+|------|--------------------------------|---------------------|------------------------------------|
+| T0   | Interactive dialectic at the   | Anthropic:          | Google: Gemini 4 Neon [T0-T1]      |
+|      | generative extremity           | Claude Fable 5.2;   |                                    |
+|      | (genesis, abduction, pivotal   | OpenAI:             |                                    |
+|      | anomalies); rare               | GPT-6.2 Astra       |                                    |
+| T1   | Deep planning, architectural   | Anthropic:          | Google: Gemini 4 Neon [T0-T1];     |
+|      | tradeoffs, cross-cutting       | Claude Opus 5.5     | OpenAI: GPT-6.2 Sol [T1-T2];       |
+|      | audits; a different model      |                     | Open-weight: Kimi K3.1 Pro,        |
+|      | family can cross-check T1      |                     | DeepSeek V4 Pro                    |
+|      | conclusions at phase           |                     |                                    |
+|      | boundaries                     |                     |                                    |
+| T2   | The default: implementation,   | Anthropic:          | OpenAI: GPT-6.2 Sol [T1-T2],       |
+|      | refactors, tests, docs,        | Claude Sonnet 5.5   | GPT-6.1 Terra;                     |
+|      | reviews, exploration,          |                     | Google: Gemini 3.8 Flash;          |
+|      | verification                   |                     | xAI: Grok 4.7;                     |
+|      |                                |                     | Open-weight: GLM-5.3,              |
+|      |                                |                     | Mistral Large 4                    |
+| T3   | Mechanical, low judgment       | Anthropic:          | OpenAI: GPT-6 Luna (base,          |
+|      | load: classify, scan, group,   | Claude Haiku 5.5    | not Pro);                          |
+|      | commit                         |                     | Google: Gemini 3.5 Flash Lite;     |
+|      |                                |                     | Open-weight: DeepSeek V4.1         |
+|      |                                |                     | Flash, GLM-5.3-Flash,              |
+|      |                                |                     | Qwen3.8 Flash                      |
+| T4   | Pure mechanical extraction     | none prebuilt       | Open-weight: Nemotron 3.5          |
+|      | or counting; created on demand |                     | Super VL (variant                  |
+|      |                                |                     | unconfirmed)                       |
 
-Sol 6.2 is one trial whose tier is unresolved between T1 and T2. Nemotron 3.5 Super is unplaced
-until its variant is confirmed.
+Gemini 4 Neon (`[T0-T1]`) and GPT-6.2 Sol (`[T1-T2]`) are cross-tier trials whose boundary is
+unresolved. Nemotron 3.5 Super is unplaced until its variant is confirmed.
 
 A subagent without a `model:` pin inherits its caller's model, so each subagent's frontmatter pin is
-what fixes its tier; a tier is never chosen at fork time.
+what fixes its tier; a tier is never chosen at fork time. `mode: primary` interactive agents omit
+`model:` so commands preserve the session's active model, while `mode: subagent` agents and `@build`
+(`mode: all`) stay frontmatter-pinned to their tier.
 
 ## Document loading rules
 

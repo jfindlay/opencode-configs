@@ -73,10 +73,11 @@ in the multisession review reference; apply them as written there.
     until the owner shows the two are equivalent for this control.
   - *Drift since the record:* compare against current configuration or revision when supplied; a
     change after the record date voids it for the changed part.
-- **Missing or stale evidence.** The conclusion is `inconclusive`, never `holds` and never
-  `fails`. Name the missing or stale record and what a fresh one would establish (for example, "a
-  dated production restore log under the stated objective"). A control with no operating evidence
-  is reported as unverified; an absent record is not a finding that the control is absent.
+- **Missing or stale evidence.** The conclusion is `inconclusive`, never `supported` and never
+  `not supported within coverage`. Name the missing or stale record and what a fresh one would
+  establish (for example, "a dated production restore log under the stated objective"). A control
+  with no operating evidence is reported as unverified; an absent record is not a finding that the
+  control is absent.
 - **Traps.**
   - Evidence gathered to satisfy an audit may show the control operating once, under preparation.
   - A clean log is only meaningful if its coverage window and logging completeness are shown.

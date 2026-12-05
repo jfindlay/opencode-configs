@@ -28,10 +28,6 @@ Each report element lands in an existing slot of the review plan or the review r
 
 - Report content as the investigator's candidate; never author a second ledger or audit trail.
 - This skill never sets Work, Next, or Owner disposition; the review workflow does.
-- A fix review restates the original claim and names the delivered revision it checks; the binding
-  rule is `Fix-review revision binding` in the multisession review reference.
-- Active security tests are dispatched only to `@plan-review-authorized`, by the review workflow
-  after a recorded decision; an assessment names the need and never runs it.
 - Containment, run-record, dispatch, and ledger rules are cited by section name only
   (`Evidence and access contract` in the multisession review reference), never copied here.
 - Assignment, authorization gates, cold review, and resumption belong entirely to the review

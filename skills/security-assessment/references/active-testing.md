@@ -3,7 +3,7 @@
 Loaded only when `active-probing`, `input-generation`, or an active `freestyle` card is selected;
 it adds depth beneath those cards in `modes.md` and never restates a card field. A card's
 conclusion stays correct without this file, which sharpens and never gates it. A non-active
-selection loads nothing here and gains no step from it. Access tiers, containment rules 1-5, run
+selection loads nothing here and gains no step from it. Access tiers, containment rules, run
 records, and fix-review revision binding live in the multisession review reference, section
 `Evidence and access contract`; apply them as written there and do not copy them into a report.
 

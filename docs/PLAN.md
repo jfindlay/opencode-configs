@@ -1,381 +1,238 @@
-# PLAN — Review workflow
+# PLAN — Assessment skill
 
 Campaign kind: code
 
 ## Purpose (design intent)
 
-Sub-track "Review workflow" of `docs/ROADMAP.md`. Re-read the ROADMAP design intent and this section
-at every ◆ boundary.
+Sub-track "Assessment skill" of `docs/ROADMAP.md`. Re-read the ROADMAP design intent and this
+section at every ◆ boundary.
 
-Let a reviewer spend attention on the behavior under review, not on workflow ceremony. Make the
-ordinary inspection path (question → investigation → independent cold review → closeout) read
-straight through, with each role seeing only the decisions it can make, while active collection
-stays separable and gated. Keep the evidence needed to check a conclusion and the state needed to
-resume or discharge an obligation; retire superseded working notes under the owner's retention
-rules. Fewer lines alone is not evidence of a better review.
+Give a reviewer a concise entry point (`skills/security-assessment/SKILL.md`) to a modular,
+non-overlapping three-axis library (10 system surfaces, 7 assessment modes plus freestyle/bespoke
+rules, and an external standards crosswalk) plus two selective v1 specialist deep-dives
+(`active-testing.md` and `operational-evidence.md`) and a clean multisession handoff adapter. The
+basis is a launching pad, not a closed checklist: select the smallest credible subset for the
+owner's decision, widen when consequential uncertainty remains, report material gaps rather than
+every unused method, and hold every method—including freestyled probes—to the same epistemic
+contract (question, oracle, evidence needed, and what that evidence can and cannot establish).
 
 - **Owner.** Justin. User review at this PLAN and at each inflection and ◆ (`halt-at-boundaries`).
 - **Rules in force.** `AGENTS-LOCAL.md` before any edit (minimalism: each rule once in its
   authoritative file, current state only, prune on contact, tier notation).
-- **Non-goals.** No Assessment-skill content (next sub-track). No change to code-campaign execution.
-  No new agent, command, or skill (a new reference file inside `multisession` is allowed if the row 2
-  design calls for it). No widening of anneal scope beyond its current definition. No project
-  identifiers or findings; any example is invented.
-- **Settled fixes stay settled.** W-SETTLED below; reopen one only with a walkthrough case recorded
-  in W-PATH.
-- **Acceptance evidence.** Per row: its walkthrough KATs performed against the edited text alone
-  (`review.md` "Validate workflow changes" method), recorded in the ledger row. At ◆: the three
-  ROADMAP walkthroughs plus the full validate list.
+- **Non-goals.** No new agent or command. No edits to `skills/multisession/references/review.md`
+  unless a walkthrough uncovers a concrete gap in `OUT-ASSESS` (report as discovery first). No
+  second ledger, no restated containment or run-record mechanics, no brittle hard-coded standard
+  clause numbers, no commercial firm/product endorsements or subscription steering, and no private
+  assessment records or real project identifiers (all walkthroughs are synthetic). Specialist
+  deep-dives beyond `active-testing.md` and `operational-evidence.md` are deferred to later waves.
+- **Acceptance evidence.** Per row: its KATs verified against the written skill files alone (and
+  against `skills/multisession/references/review.md` where handoff/access seams apply), recorded in
+  the ledger row. At ◆: all four synthetic ROADMAP walkthroughs traced cleanly against the written
+  skill and `OUT-ASSESS`.
 
 ## Verify gate
 
-- VERIFY_TEST / VERIFY_TYPES: none for Markdown-only rows; `node --test tests/` if a row touches
-  `plugins/` or `lib/`. Walkthrough KATs are each row's acceptance check.
+- VERIFY_TEST / VERIFY_TYPES: none for Markdown-only rows; `node --test tests/` if any row touches
+  `plugins/` or `lib/`. Per-row KATs and the four synthetic walkthroughs are the acceptance check.
 - Cadence: none declared.
 
 ## Session list
 
 | # | Session | Cat | Tier | Consumes | Expected files |
 |---|---|---|---|---|---|
-| 1 | Bind script launch to its saved hash and list the Collection field in the review PLAN format | B | T2 | W-SETTLED | `skills/multisession/references/review.md`, `agents/plan-review-authorized.md`, `skills/multisession/references/plan-format.md` |
-| 2 | Restructure review guidance so the ordinary inspection path reads straight through | A | T1 — `@architect` inflection point | W-SETTLED | `skills/multisession/references/review.md`; per W-PATH: a new `skills/multisession/references/*.md`, `skills/multisession/SKILL.md`, `agents/plan-admin.md`, `commands/plan/run.md`, `commands/plan/review.md` |
-| 3 | Simplify the ordinary inspection path's rules per the walkthrough findings | B | T2 | W-PATH, W-SETTLED | `skills/multisession/references/review.md`, `skills/multisession/references/plan-format.md`, `skills/multisession/references/planning.md`; `agents/plan-admin.md` if W-PATH adopts background dispatch |
-| 4 | Narrow each review role's agent body and command to the decisions it makes | B | T2 | W-PATH, W-SETTLED | `agents/plan-admin.md`, `agents/plan-review-investigator.md`, `agents/plan-review-checker.md`, `agents/plan-review-judgment.md`, `commands/plan/run.md`, `commands/plan/review.md` |
-| 5 ◆ | State the review evidence and access contract the assessment skill builds on | I | T2 | all | `skills/multisession/references/review.md` (or the file W-PATH names) |
-| 6 | Anneal cleanup (skippable) | I | — | none | durable files rows 1–5 touched, plus the carried over-width lines (Session detail) |
+| 1 | Design the skill basis schema and author the entry point | A | T1 — `@architect` inflection point | OUT-ASSESS | `skills/security-assessment/SKILL.md` |
+| 2 | Author the ten-surface orthonormal basis | B | T2 | A-BASIS | `skills/security-assessment/references/surfaces.md` |
+| 3 | Author the seven-mode technique basis, freestyle rules, and stacking | B | T2 | A-BASIS, surfaces | `skills/security-assessment/references/modes.md` |
+| 4 | Author the external standards and taxonomy crosswalk | B | T2 | A-BASIS, surfaces, modes | `skills/security-assessment/references/standards.md` |
+| 5 | Author the active-testing and input-generation specialist guide | B | T2 | A-BASIS, surfaces, modes, OUT-ASSESS | `skills/security-assessment/references/active-testing.md` |
+| 6 | Author the operational and live-evidence specialist guide | B | T2 | A-BASIS, surfaces, modes, OUT-ASSESS | `skills/security-assessment/references/operational-evidence.md` |
+| 7 | Author the multisession handoff adapter | B | T2 | A-BASIS, OUT-ASSESS | `skills/security-assessment/references/multisession.md` |
+| 8 ◆ | Validate the skill with four walkthroughs and wire discovery in AGENTS.md | I | T2 | all | `skills/security-assessment/SKILL.md`, `skills/security-assessment/references/*.md`, `AGENTS.md` |
+| 9 | Anneal cleanup (skippable) | I | — | none | `skills/security-assessment/SKILL.md`, `skills/security-assessment/references/*.md` |
 
-Split lever (rows 2/3): cost of a design error and weak inner-loop checks. A move-only diff is
-verifiable mechanically (sentence set unchanged); rule changes need reading, so they land
-separately. Rows 3–4 are sketches until W-PATH freezes; W-PATH may merge, split, or empty them.
+Sizing and split levers: Row 1 is T1 (`@architect` inflection point) for design-error cost—overlap
+or bloat in `A-BASIS` propagates into every downstream reference file. Rows 2–7 split along axis
+and orthogonal specialist boundaries (1 file per commit) to keep each reviewable against the
+minimalism/anti-bloat bar (ROADMAP cost-of-mistake 1). No row is `(F/C)`: Markdown instruction
+authoring carries no separate typing/coverage compliance tail.
 
 ## Session detail
 
-### 1 — Carried closeout decisions
+### 1 — Entry point and basis schema (`@architect` inflection)
 
-- **Deliverable.** (a) Script launch under `RUN: script`: the launch command checks the saved
-  script's full SHA-256 against the value in its `cmd` record before running it and does not run on
-  mismatch; one clause in `review.md` Authorized agents Tripwire bullet, carried in
-  `plan-review-authorized.md`; the walkthrough bullet for authorized collection gains it. The launch
-  form uses no shell functions, variables, or command substitution (`AGENTS-HINTS.md` scanner note).
-  (b) `plan-format.md` Review PLAN Unit detail lists the `Collection` field the starter PLAN has.
-- **Declined (record only, no edit).** An agent-body echo of "list every defect" and "sweep
-  restatements": the dispatch RETURN carries them.
-- **KATs.** A collector dispatch built from the edited text launches a saved script only through the
-  hash check; for a modified script the check's run record shows a nonzero exit and the script does
-  not run. The format's Unit detail and the starter name the same fields.
+- **Juncture brief (writes `A-BASIS`).** Inspect existing skill entry points
+  (`skills/style/SKILL.md`, `skills/code-lenses/SKILL.md`, `skills/multisession/SKILL.md`) and
+  `OUT-ASSESS` (`skills/multisession/references/review.md` `## Evidence and access contract`).
+  Freeze `A-BASIS` in `## Cross-session contracts` with:
+  1. Exact 8-field method card schema and concision budget (question answered, selection trigger,
+     standard anchor, required access/containment tier, oracle status, MRE & regression-check shape,
+     false-reassurance traps, stacking hooks).
+  2. Exact non-overlapping ownership partition for all 10 ROADMAP surfaces, naming tie-breakers for
+     boundary concerns (e.g. authn/JWT vs. key custody; SSRF vs. network egress/caching; CI secrets
+     vs. supply chain; IAM/tenant boundaries vs. team control ownership) and descriptive slugs (no
+     `S1`–`S10` shorthand that collides with plan session IDs).
+  3. Exact ownership partition for all 7 ROADMAP modes plus the freestyle/bespoke epistemic contract
+     and cross-surface stacking contract.
+  4. Selective specialist-extension rule: `active-testing.md` and `operational-evidence.md` extend
+     (never duplicate) their basis entries and load only when selected, guaranteeing
+     non-interference across unrelated owner decisions.
+  5. Standalone vs. multisession seam: what a standalone one-sitting report carries (`SKILL.md`),
+     and what `references/multisession.md` maps onto `review.md` `## Evidence and access contract`
+     and `plan-format.md` without restating containment, run-record, or ledger rules.
+  6. Exact file map and `## Resources` / `## Required loading by path` triggers for `SKILL.md`.
+- **Deliverable (T2, this row).** `skills/security-assessment/SKILL.md` implementing `A-BASIS`:
+  frontmatter (`name: security-assessment`, concise load-trigger `description`), epistemic contract,
+  selection/pruning discipline (widen on consequential uncertainty, report material gaps not every
+  unused method, no supported finding is a valid result), freestyle rule, vendor-neutrality rule,
+  standalone report shape, and selective resource-loading table.
+- **KATs.** Reading `SKILL.md` alone establishes the epistemic contract, pruning rule, freestyle
+  contract, standalone report shape, and selective load triggers without requiring `multisession`;
+  no containment or ledger rules from `review.md` are restated; frontmatter matches sibling skills.
 
-### 2 — Restructure (`@architect` inflection)
+### 2 — Ten-surface orthonormal basis
 
-- **Juncture brief (writes W-PATH).** Perform three walkthroughs against the current text alone:
-  (1) a clean ordinary inspection (one `inspect` unit, pending → accepted → closeout); (2) an
-  interrupted inspection (investigator interrupted; then a cold reviewer interrupted with a start
-  marker); (3) an authorized active-collection handoff (Proceed → foreground collector → `inspect`
-  investigator → cold review). Per step record the role, the decision it makes, the text it must
-  consult, and the text it reads that changes no decision. From that, freeze W-PATH (shape below).
-  Decide carried item 3 (background dispatch of non-authorized workers so the child ID is recorded
-  at once) from walkthrough 2.
-- **Deliverable (T2, this row).** Moves only: the target structure W-PATH names, with exact
-  duplicates W-PATH lists removed; any file split with its load triggers in `SKILL.md`, commands,
-  and `plan-admin.md`. No rule changes.
-- **KATs.** The sentence set of the moved text equals the original's minus W-PATH's listed
-  duplicates (mechanical comparison); the full validate list still holds; walkthrough 1 reads its
-  path without entering active-collection text.
+- **Deliverable.** `skills/security-assessment/references/surfaces.md` containing concise,
+  non-overlapping basis cards for all 10 ROADMAP surfaces following `A-BASIS`: (1) architecture and
+  business logic; (2) frontend and client runtime; (3) backend, API hermeticity, and protocols;
+  (4) memory, runtime, and process isolation; (5) network, transport, and caching discipline;
+  (6) cryptography and secrets; (7) data lifecycle and privacy; (8) dependencies, build, supply
+  chain, and deployment; (9) observability, detection, response, and recovery; (10) control
+  ownership across teams and external services. Each card uses descriptive slugs and points to
+  `active-testing.md` or `operational-evidence.md` only where deep-dive loading applies.
+- **KATs.** All 10 surfaces present with every `A-BASIS` field; boundary probes (authorization role
+  change, timed restore vs. backup policy, JWT verification vs. key custody, SSRF vs. egress
+  filtering, CI secret exposure) resolve cleanly to one primary surface with stacking hooks; zero
+  commercial endorsements, zero hard-coded clause numbers, concise non-encyclopedic register.
 
-### 3 — Simplify rules (sketch)
+### 3 — Seven-mode technique basis, freestyle rules, and stacking
 
-- **Deliverable.** W-PATH's rule-change items assigned to this row, each with its deciding case:
-  remove or merge text that changes no decision for any role; the retention rule for superseded
-  working notes; carried item 3 if adopted.
-- **KATs.** The three ROADMAP walkthroughs, each step reaching its decision from the edited text;
-  every validate-list bullet still holds or W-PATH names its change.
+- **Deliverable.** `skills/security-assessment/references/modes.md` containing concise basis cards
+  for all 7 ROADMAP modes following `A-BASIS`: threat modeling and design review; static,
+  structural, and invariant analysis; dependency and provenance analysis; active penetration
+  probing; automated input generation (coverage/grammar/differential fuzzing, property testing,
+  fault injection); finding stacking and chain composition; operational and live-evidence
+  verification—plus explicit rules for freestyled combinations and bespoke experiments. Access tiers
+  point to `OUT-ASSESS` (`review.md` `## Evidence and access contract`) rather than restating it.
+- **KATs.** All 7 modes plus freestyle rules present with every `A-BASIS` field; active modes state
+  oracle declaration and point to gated authorized collection; stacking distinguishes confirmed
+  composed findings from ruled-out compositions with stated limits; operational verification calls
+  out policy-document-only false reassurance; zero commercial endorsements.
 
-### 4 — Role surfaces (sketch)
+### 4 — External standards and taxonomy crosswalk
 
-- **Deliverable.** Each agent body and command states only its role's decisions and points to the
-  authority for the rest; no restatement of rules the dispatch carries. `plan-review-authorized.md`
-  keeps its loads-nothing carriage of the containment rules unchanged.
-- **KATs.** For each role in the three walkthroughs, every decision it makes is reachable from its
-  body plus its dispatch; no body restates a rule it does not act on.
+- **Deliverable.** `skills/security-assessment/references/standards.md` mapping the 10 surfaces and
+  7 modes to recognized external anchors (NIST SP 800-115/800-53/800-218, OWASP ASVS/WSTG/API/MASVS,
+  PTES, MITRE ATT&CK/CWE/CAPEC, STRIDE/LINDDUN, SLSA, CIS, and cryptographic RFCs/NIST SP 800-57).
+  States once: pin exact versions and clauses in each assessment record rather than hard-coding
+  brittle clause numbers here; citation is not certification; open interchange formats (SARIF,
+  CycloneDX/SPDX, OSV) and technical tool classes are permitted while commercial firm/product
+  endorsements and subscription steering are forbidden.
+- **KATs.** Every surface and mode in `surfaces.md` and `modes.md` maps to ≥1 recognized anchor;
+  zero brittle clause numbers; version-pinning and non-certification rules stated once; vendor
+  neutrality holds.
 
-### 5 ◆ — Outgoing contract
+### 5 — Active-testing and input-generation specialist guide
 
-- **Deliverable.** One named section the assessment skill references (OUT-ASSESS), placed per
-  W-PATH; the three ROADMAP walkthroughs added to "Validate workflow changes" as permanent bullets.
-- **KATs.** An assessment record written from that section alone states access tier, run-record and
-  minimal-reproduction shape, containment, and fix-review revision binding; the full validate list
-  holds.
-- **Boundary.** Full validate list plus the three walkthroughs against the edited text.
+- **Deliverable.** `skills/security-assessment/references/active-testing.md` (loaded only when
+  active penetration probing, automated input generation, fault injection, or an active bespoke
+  probe is selected). Extends `modes.md` without duplicating it: oracle formulation (owner-confirmed
+  vs. assumed), harness/corpus/target-scope framing, non-exploit MRE construction and
+  stop-once-sufficient discipline, regression-check shape, active false-reassurance traps (e.g.
+  fuzzing without sanitizers or invariant oracles, non-reproducible probes), and the exact pointer
+  to `OUT-ASSESS` for `@plan-review-authorized` containment, run-record shape, and fix-review
+  revision binding.
+- **KATs.** A reviewer designing an active or freestyled probe recovers oracle classification, MRE
+  and regression-check shape, false-reassurance traps, and the handoff pointer to
+  `@plan-review-authorized` without duplicating `review.md` rules; selecting a non-active review
+  never loads this file.
 
-### 6 — Anneal cleanup (skippable)
+### 6 — Operational and live-evidence specialist guide
 
-- **Deliverable.** Standalone annealing (most arc files hold plan coordinates by design and fall
-  outside sweep scope) and the line-length pass, including the over-width lines carried from the
-  prior PLAN: `plan-format.md` table rows; `planning.md`, `verification.md`, `execution.md` lines;
-  frontmatter `description` lines (agent bodies, `plan-admin.md`, `commands/plan/run.md`,
-  `commands/plan/review.md`) and `AGENTS-HINTS.md` (single-line YAML strings and table rows are
-  unwrappable and stay).
+- **Deliverable.** `skills/security-assessment/references/operational-evidence.md` (loaded only when
+  observability/detection/response/recovery, control ownership across teams/external services, or
+  operational/live-evidence verification is selected). Extends `surfaces.md` and `modes.md` without
+  duplicating them: live-evidence vs. policy/design-document distinction (e.g. timed restore record
+  vs. backup policy; alert-to-response trace vs. dashboard presence), omitted-role and cross-team
+  ownership gap reporting (what remains unknown and what evidence would answer it),
+  supplied-evidence freshness/environment limits, and non-interference with code/auth reviews.
+- **KATs.** Distinguishes timed restore evidence from backup policy alone; guides reporting an
+  omitted relevant role with explicit unknowns and needed evidence without recommending a vendor;
+  selecting an authorization role-change review never loads this file.
+
+### 7 — Multisession handoff adapter
+
+- **Deliverable.** `skills/security-assessment/references/multisession.md` freezing `OUT-HANDOFF`.
+  Maps assessment outputs (question, scoped surface/mode/freestyle selection, standard anchor,
+  declared access tier, oracle classification, evidence locations, conclusion, remaining material
+  gaps, regression-check criteria) onto existing `plan-format.md` Review PLAN fields and `review.md`
+  `## Evidence and access contract` (access tiers, run-record/MRE shape, containment, fix-review
+  revision binding). Explicitly preserves single-ledger discipline and leaves assignment,
+  authorization gates, resumption, and independent cold review to `multisession`.
+- **KATs.** Every item in the ROADMAP `Assessment skill → Multisession review PLAN` contract maps to
+  an existing `plan-format.md` / `review.md` slot; zero second ledger, zero restated containment or
+  dispatch rules; standalone one-sitting assessments never need this file.
+
+### 8 ◆ — Walkthrough validation and discovery wiring
+
+- **Deliverable.**
+  1. Walk through all four synthetic ROADMAP scenarios against the written skill files alone (plus
+     `skills/multisession/references/review.md` for scenario 3) and record traces in the ledger:
+     - *Pruning and omission:* report with no findings that omits a relevant role—explains what
+       remains unknown and what evidence would answer it, vendor-neutral.
+     - *Non-interference across surfaces:* one service, two owner decisions (authorization role
+       change vs. recovery-time commitment—timed restore record vs. backup policy only); adding the
+       recovery method adds zero steps or loads to the authorization review.
+     - *Active method, freestyle, and fix-review:* active technique (pen/fuzz) or bespoke
+       combination, declared oracle and `@plan-review-authorized` containment pointer, MRE and
+       regression-check shape, fix-review recorded against original finding and checked revision.
+     - *Cross-surface stacking:* combine two individually weak/inconclusive observations across two
+       surfaces, showing both establishing a composed finding and ruling it out with stated limits.
+  2. Resolve any cross-reference gaps, ambiguity, or duplication surfaced by the walkthroughs, and
+     add a concise `## Validate skill changes` check list in `SKILL.md` (if it earns its place)
+     anchoring those four invariants for future depth waves.
+  3. Add the `security-assessment` skill row (T1/T2 load trigger) to `AGENTS.md` Document loading
+     rules.
+  4. Register check: verify zero plan coordinates leaked into `skills/security-assessment/**` or
+     `AGENTS.md`.
+- **KATs.** All four synthetic walkthroughs succeed cleanly from the written text alone; `AGENTS.md`
+  load table matches `skills/security-assessment/SKILL.md` triggers; zero vendor endorsements, zero
+  brittle clause numbers, zero restated `review.md` rules.
+- **Boundary.** All four walkthroughs plus register/anneal check across all created and edited
+  files.
+
+### 9 — Anneal cleanup (skippable)
+
+- **Deliverable.** Standalone annealing over `skills/security-assessment/**` (excluding `AGENTS.md`,
+  `docs/PLAN.md`, `docs/ROADMAP.md`, and `skills/multisession/**`) and the 100-column line-length
+  pass across all durable files touched in rows 1–8.
 
 ## Cross-session contracts
 
-### W-SETTLED (test-enforced by walkthrough; frozen at shard)
+### OUT-ASSESS (prose-enforced; incoming, frozen at `2200b88`)
 
-Defined in: `review.md` as at this PLAN's shard commit. Consumed by: rows 1–5. Every
-"Validate workflow changes" bullet holds against the edited text. Behaviour preserved: access tiers
-(`inspect`, `checks`, `@plan-review-authorized` foreground after a recorded Proceed, no model
-override); Proceed/Defer/Stop localized Question; run records, digest return, `CAP`, `RUN`,
-sum-of-limits time bound, prompt as tripwire; full hashes and pin notes; persisted returns and
-patch-and-diff corrections; mechanical pre-review check; `corrections <n> of <m>`; dispatch records
-and owner-cleared start markers; closeout storage inventory; one ledger per PLAN. Text may move,
-merge, or be reworded; behaviour changes only where W-PATH names one with its walkthrough case.
+Defined in: `skills/multisession/references/review.md` `## Evidence and access contract` (landed at
+`2200b88`, annealed at `ac0b46c`). Consumed by: rows 1, 3, 5, 6, 7, 8. Provides: settled access
+tiers (`inspect`, `checks`, `@plan-review-authorized`), observation and run-record shape (including
+non-exploit MRE), containment rules 1–5, and fix-review revision binding. Validity: ordinary
+inspection stays low-ceremony, active collection stays gated, no second ledger.
 
-### W-PATH (prose-enforced)
+### A-BASIS (prose-enforced; to be frozen at row 1's commit)
 
-Defined in: row 2 inflection design (frozen at row 2's commit). Consumed by: rows 3–5. Line refs
-`Lnnn` are `review.md` at `41f3cf8` (unchanged at `b5bda1c`); agent and command refs at the same
-commit. Walkthroughs read the current text alone.
+Defined in: row 1 inflection design (written here before row 1 T2 implementation). Consumed by:
+rows 2–8. Will specify: the 8-field method card schema and concision rules; non-overlapping
+ownership boundaries and descriptive slugs for all 10 surfaces and 7 modes plus freestyle and
+stacking; the selective specialist-extension boundary for `active-testing.md` and
+`operational-evidence.md`; the standalone report shape vs. multisession handoff boundary; and the
+exact `SKILL.md` resource table and load triggers.
 
-Assumptions this rests on: (A1) the `subagent` tool's background mode returns the child session ID
-in its immediate result and delivers the child's final response to the driver as a notification
-(tool schema: confirmed), and a background child's permission prompt reaches the owner as a
-foreground one does (inferred, unverified). If A1's second half fails, row 3 declines carried item 3
-(below) and leaves the dispatch-record text unchanged; no row changes. (A2) An "exact duplicate"
-removable in a moves-only row is a sentence whose rule a surviving sentence states in full and
-whose removal leaves every remaining referent intact; any other duplicate is a row 3 merge.
+### OUT-HANDOFF (prose-enforced; outgoing `Assessment skill → Multisession review PLAN`)
 
-#### Walkthrough traces
-
-Format: step. role — decides; consults; read without effect (finding, if any).
-
-**W1 — clean ordinary inspection.** `/plan/run`, one unit `R1`, `Consumes` none, worker access
-silent (so `inspect`), T2 cold review, accepted first time.
-
-1. Driver — routes to review. Consults `plan-admin.md` L6–20, `execution.md` L3–19, L3–7. No
-   effect: `execution.md` L21–478 (code loop, loaded by `plan-admin.md` L6–7); `plan-admin.md`
-   L47–94.
-2. Driver — path and session approved, `Campaign kind: review`. Consults Entry checks L146–159. No
-   effect: Set up the campaign L9–36 (its authority stop L19–21 is what Entry checks verifies);
-   Starter PLAN and example L38–105.
-3. Driver — snapshot bound, structure valid, cold review T2, driver runs no check. Consults Run
-   preflight L295–318, reached only by jumping past steps 1–4. No effect: L297 (restates L148);
-   L313–318 owner-managed session (governs supplied evidence only).
-4. Driver — next step is investigate. Consults Ready L137–139, resume list L518. No effect: stage
-   hint and focused route L119–135; Edge states L141–144 (nothing consumed); `reconcile pending`
-   restated at L127–135, L281, L516–517.
-5. Driver — `in progress`, dispatch record, `ACCESS: inspect`, `RECORD`, `FORM`, dispatch
-   comparison. Consults L163–168, Worker access L394–403, template L417–462, Dispatch record
-   L496–500, `plan-admin.md` L22–39 (ACCESS, UNIT, FORM bullets). No effect: correction L174–187;
-   `checks` bullet L405–411; `plan-admin.md` L28–34 recipe/first-command/CAP/RUN bullets (no
-   `Collection`). Findings: a foreground call yields the child ID only at its return, so L498–499
-   ("the moment the dispatch yields it") is met only on completion (W2); the dispatch record names
-   `EVIDENCE OUTPUT` and `SCRATCH`, which an `inspect` dispatch does not have.
-6. Investigator — observations, claims, conclusion, `ready for review`. Consults dispatch, body
-   L29–39, L45–49. No effect: body L41–43 (run records; none under `inspect`), L51–57 (correction);
-   template "(see review.md)" L446 (the worker loads nothing; its body defines the digest).
-7. Driver — cites candidate revision 1 (path, full SHA-256), sets Work. Consults L166–169. No
-   effect: pin-note exception L169–172 (no Work-line edit).
-8. Driver — mechanical pass. Consults L191–204. No effect: failure branch L205–212. Finding: check 3
-   requires each evidence ID to name a run directory a dispatch record holds; an `inspect`
-   observation has an ID (L466) but no run directory, so a correct `inspect` candidate fails check
-   3 as written.
-9. Driver — marker, dispatch record, `CORRECTIONS: 0 of 2`. Consults L214–224, template.
-10. Checker — hash match, `accept`, consequences. Consults body L29–48, dispatch. No effect: body
-    L41–42 (no checks), L50–52 (restates the template's `CORRECTIONS` line). Finding: the dispatch
-    defers CONSEQUENCES to "see review.md" (L458); their definitions (L227–232) are not carried,
-    though the reviewer decides them.
-11. Driver — verdict persisted by citation, edges, investigator ≠ reviewer. Consults L234–247. No
-    effect: refinement and obligation rules L249–267 (future work `none`); Return L269–277.
-12. Driver — nothing ready, closeout complete, inventory (`RECORD` files only). Consults L281–293,
-    L622–639. No effect: Code and owner handoffs L641–648. Reading in file order, steps 5–12 pass
-    through Execution evidence L320–382 and Authorized agents L551–620 (row 2 KAT failure today).
-
-**W2 — interrupted inspection.** Same unit; driver interrupted during each dispatch in turn.
-
-1. Driver — as W1.5, foreground; interrupted before return. Persisted: `in progress`, dispatch
-   record with the child ID missing (L498–499).
-2. Driver (rerun) — no retry; spend `not returned`; owner action reported; independent units
-   continue. Consults resume L513–534, `plan-admin.md` L44–45, L138–139. No effect: L163–165,
-   L237–238, L362–364, L378–379 (four restatements of the interruption rule); L536–549 (no supplied
-   leftovers, no late return, nothing stale).
-3. Owner — clears the marker to `pending`. Consults L529–534; must find the child by agent and
-   start time because the ID is missing. The only step where the missing ID costs anything: the
-   deciding case for carried item 3.
-4. Driver (rerun) — W1.4–9 with a fresh investigator; checker interrupted.
-5. Driver (rerun) — skips (`cold review started`). Consults L519–520, L529. No effect: L237–238.
-6. Owner clears to `ready for review`; driver reruns the mechanical check (L192), dispatches a fresh
-   checker with the count from `Evidence / review` (L220–221); then W1.10–12.
-
-**W3 — authorized active-collection handoff.** Unit authority requires local fuzz evidence;
-`Collection` names `@plan-review-authorized`, `CAP`, `RUN: script`.
-
-1. Driver — entry and preflight as W1.2–3; collect before step 1. Consults L344–360. Finding: the
-   resume list (L518 "`pending` and ready: investigate") and stage hint (L128–129) misdirect; only
-   L359–360 names collection first.
-2. Driver — agent present with a `model:` pin; asks the Question. Consults L326–332, L344–350. No
-   effect: ordinary-check and supplied-evidence bullets L334–343.
-3. Owner — Proceed.
-4. Driver — records Proceed and scope (L373–375); builds dispatch; comparison; `in progress`;
-   dispatch record; foreground, no model. Consults L361–363, Authorized agents L576–620,
-   `plan-admin.md` L22–39. No effect: rules 1–5 L559–574 (carried by the agent); L352–356
-   (duplicates Tripwire L592–598); L554–556 (duplicates L347–349). The child ID still arrives only
-   at return (foreground is settled).
-5. Collector — calls within `CAP`, saved script, hash-checked launch, stop reason. Consults its body
-   (entire) and dispatch. No effect: template "(see review.md)" L616.
-6. Owner — approves the launch prompt inside `SCOPE` (tripwire).
-7. Driver — source and PLAN unchanged; evidence recorded with collector and child ID; spend.
-   Consults L366–371, `plan-admin.md` L41–45. Finding: the Work state after a passing collection is
-   unstated (L376–378 sets `pending` only for an ordinary check or supplied evidence); an
-   interruption before the investigator dispatch leaves `in progress` and needs an owner clear
-   although the evidence is recorded.
-8. Investigator (`inspect`) records the candidate from the evidence; then W1.7–12, check 3 resolving
-   the collector's run directories through its dispatch record. No effect at 7: L340–343 (duplicates
-   L369–371).
-
-#### Role decision map
-
-- **Owner:** authority; Proceed/Defer/Stop; prompts as tripwire; marker clears and eligibility;
-  correction grants; owner obligations and dispositions; retention and disposal.
-- **`@architect` (shard):** units, worker access per role, `Collection`, `Cold review: T1`, wording
-  rules (`planning.md` Review PLAN, `plan-format.md`, Starter PLAN).
-- **Driver:** route, entry, preflight, next step, `ACCESS` (narrow only), dispatch and comparison,
-  markers and records, mechanical check, patch apply and diff, verdict persistence, consequences
-  within Reconcile, the Question, advance, closeout inventory. Reads Execution evidence and
-  Authorized agents only when a check, supplied evidence, or collection arises.
-- **Investigator:** observations, claims, conclusion, `ready for review` or `blocked`; correction
-  hunks. Body plus dispatch only.
-- **Cold reviewer:** hash match, verdict, every defect, consequences. Body plus dispatch only.
-- **Collector:** calls within `CAP`, `RUN`, `SCOPE`; stop reason. Body plus dispatch only.
-
-#### Target structure (row 2; `review.md` only)
-
-No file split. The driver is the only skill reader and the one role that can make collection
-decisions, so a split saves only driver context in non-collecting runs and adds a load path whose
-failure lands on the authorization boundary; contiguity keeps a later split a pure move. Tradeoff:
-an `inspect`-only run still loads about 130 lines of collection text. `SKILL.md`, `plan-admin.md`,
-and the commands are untouched in row 2.
-
-Section order:
-
-1. `# Review campaigns` intro (L3–7).
-2. `## Set up the campaign` with `### Starter PLAN` and the two paragraphs after it (L9–105).
-3. `## Transition`: intro and Routes (L109–124); `### Entry checks` (L146–159); `### Run preflight`
-   (L295–318, re-levelled from `##`; anchor unchanged); new heading `### Select the next step` over
-   L126–144; steps `### 1.`–`### 4.` (L161–293).
-4. `## Worker dispatch` (L384–462).
-5. `## Evidence, acceptance, and resume` (L464–511).
-6. New heading `## Resume and interruption` over L513–549.
-7. `## Review closeout criteria` (L622–639).
-8. `## Code and owner handoffs` (L641–648).
-9. `## Execution evidence` (L320–382).
-10. `## Authorized agents` (L551–620).
-11. `## Validate workflow changes` (L650–718).
-
-Row 2 comparison rule: sentences of the edited file equal the original's minus X1 and X2, with E1's
-one link changed; fenced blocks compared whole; headings equal plus the two new ones and the one
-re-level. Walkthrough 1 then reads sections 1–8 only.
-
-#### Keep / move / remove list
-
-Row 2 (moves only; no rule change):
-
-- **M1** move Run preflight after Entry checks (W1.3).
-- **M2** move Execution evidence and Authorized agents after Code and owner handoffs (W1.12; W3
-  reads them contiguous).
-- **M3** new heading `## Resume and interruption` over L513–549 (W2: every decision in it).
-- **M4** new heading `### Select the next step` over L126–144 (W1.4).
-- **X1** remove L297 "Before either route reads beyond the header, complete the entry checks above."
-  (survivor L148, now directly above) (W1.3).
-- **X2** remove L322 "A worker runs only the checks its dispatch names (see [Worker
-  dispatch](#worker-dispatch))." (survivor L311–312) (W1.3).
-- **E1** retarget L127–128's link to `[Resume and interruption](#resume-and-interruption)` (W1.4).
-
-Row 3 (rule text in `review.md`; `plan-admin.md` for S4; `plan-format.md` and `planning.md` need
-no change unless an item's edit reaches them):
-
-- **S1 (behaviour change)** mechanical check 3: run-directory resolution applies to evidence IDs of
-  executed commands; other observation IDs resolve by path, line range, excerpt, and file hash as
-  already listed (W1.8). Validate bullet "an unresolved locator" still holds.
-- **S2** worker template RETURN carries the CONSEQUENCES definitions (L227–232 content) verbatim
-  (worker-carry exception) and drops the "(see review.md)" pointers at L446, L458, L616 (W1.6,
-  W1.10, W3.5).
-- **S3** dispatch record and closeout inventory name only the locations the dispatch has (W1.5).
-- **S4** carried item 3 (below) (W2.3).
-- **S5** one statement of the interruption rule, in Resume and interruption; L163–165, L237–238,
-  L362–364, L378–379 point to it (W2.2).
-- **S6** one statement of `reconcile pending` (the Select-the-next-step paragraph); L281 and
-  L516–517 point to it (W1.4).
-- **S7** the resume list's `pending` row and the stage-hint derivation name collection first when
-  required evidence is unrecorded (W3.1). Wording only.
-- **S8 (behaviour change)** a passing authorized collection returns the unit to `pending` with the
-  evidence recorded as its input, as for supplied evidence; a rerun dispatches the investigator
-  without re-collecting (W3.7).
-- **S9** merge the duplicated handoff-to-inspection sentences L340–343 and L369–371 into one after
-  the needs list; merge L352–356 into Authorized agents Tripwire keeping the driver's new-Question
-  and no-wider-Proceed clauses; drop L554–556 as covered by L347–349 (W3.4, W3.8).
-- **S10** move the owner-managed session sentence (L313–318) into the supplied-evidence bullet
-  (W1.3).
-- **S11** the retention rule (below), in Review closeout criteria (W1.12, W2.2).
-
-Row 4 (role surfaces):
-
-- **F1** `plan-admin.md` L6–20: keep only the driver's role statement and point to `review.md` for
-  the rules it restates (ACCESS, Question, authorized dispatch, tripwire, verdicts); keep "Each
-  review dispatch and return" as the authority it is (W1.1, W3.4).
-- **F2** investigator body: point to the dispatch for the correction contract the template carries
-  (L51–57), keep the scope and run-record rules it acts on (W1.6).
-- **F3** checker and judgment bodies: drop the `CORRECTIONS` restatement (L50–52 and equivalent);
-  keep the handoff hash check, which no dispatch carries (W1.10).
-- **F4** commands: drop the stage-hint restatement in `commands/plan/review.md` L18–19 (owned by
-  Transition); keep the pointers (W1.1).
-- Keep unchanged: `plan-review-authorized.md` (loads nothing); the dispatch templates' carriage;
-  Starter PLAN; the validate list (row 5 adds to it).
-
-Row 5: OUT-ASSESS (below). Rows 3 and 4 are neither merged nor emptied; no row is inserted.
-
-#### Carried item 3: adopted (row 3)
-
-Investigator, checker, and judgment dispatches run in background mode; the driver writes the
-returned child ID into the dispatch record before anything else, sends no other dispatch and makes
-no other ledger write for the run until that child's completion notification arrives, and never
-polls. The notification's final response is the return. A child whose sending run ended or was
-interrupted before its notification is an interrupted dispatch: anything it later produces is not
-a result, enters only as owner-supplied evidence, and is listed at closeout.
-`@plan-review-authorized` stays foreground (settled). The missing-ID fallback stays for a dispatch whose ID never arrives.
-Deciding case W2.3; the change is named here as a dispatch-record behaviour change.
-
-#### Retention rule for superseded working notes (row 3, S11)
-
-At closeout, complete or partial, the storage inventory also classifies each record of a `complete`
-unit as supporting (cited by the accepted candidate or its accepting verdict, or a dispatch record,
-Proceed, authority, pin note, or owner entry in its chain), open (needed by an open edge,
-obligation, owner decision, marker, or `reconcile pending`), or superseded (earlier candidate
-revisions, their persisted returns, correction patches and mechanical-return files, `SCRATCH`,
-uncited `EVIDENCE OUTPUT`, late returns, an interrupted child's leftovers). Records of incomplete
-units are never superseded. The driver deletes and rewrites nothing; the owner retires superseded
-records under the PLAN's recorded retention limits.
-
-#### OUT-ASSESS location (row 5)
-
-`review.md`, new `## Evidence and access contract` between Code and owner handoffs and Execution
-evidence (the hinge between the ordinary path and the gated part). It becomes the single authority
-for: the access tiers and what each permits (the `inspect`, `checks`, and Both bullets moved from
-Worker access, plus the authorized tier as gated by Execution evidence); observation and run-record
-shape (L466–471 and the `EVIDENCE OUTPUT`, `SCRATCH`, and run-record bullets moved from Evidence);
-containment (Authorized agents rules 1–5 moved, rule 4 being the minimal reproduction); fix-review
-revision binding (L644–647). Origins keep one pointer each; `plan-review-authorized.md` carriage is
-unchanged.
-
-#### Scope limits
-
-- `plan-admin.md` loads all of `execution.md` in review mode for its routing (W1.1); changing that
-  touches `execution.md`, outside this sub-track's files. Flagged for the owner, not an item.
-- A1's second half is unverified; row 3 confirms it or declines S4 as above.
-
-### OUT-ASSESS (prose-enforced; outgoing to the Assessment skill sub-track)
-
-Defined in: row 5 (to be frozen at row 5's commit). Consumed by: the Assessment skill's multisession
-handoff seam. Required result: settled access tiers and what each permits; run-record and
-minimal-reproduction evidence shape; containment boundaries; fix-review revision binding. Validity:
-ordinary inspection stays low-ceremony, active collection stays gated, no second ledger.
+Defined in: row 7 (to be frozen at row 7's commit; validated at row 8 ◆). Consumed by: multisession
+review PLANs using the assessment skill. Required result: mapping from question, scoped
+surface/mode/freestyle selection, standard anchor, declared access tier, oracle classification,
+evidence locations, conclusion, remaining material gaps, and regression-check criteria onto
+`plan-format.md` and `review.md` `## Evidence and access contract`. Validity: works standalone
+without multisession and hands off cleanly with it, creating no second ledger.
 
 ## Progress ledger
 
@@ -384,50 +241,73 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 
 | # | Session | Status | Commit | Froze |
 |---|---|---|---|---|
-| 1 | Bind script launch to its saved hash and list the Collection field in the review PLAN format | done | 41f3cf8 | |
-| 2 | Restructure review guidance so the ordinary inspection path reads straight through | done | 89c9624 | W-PATH |
-| 3 | Simplify the ordinary inspection path's rules per the walkthrough findings | done | f9ebd43 | |
-| 4 | Narrow each review role's agent body and command to the decisions it makes | done | 37b70e5 | |
-| 5 ◆ | State the review evidence and access contract the assessment skill builds on | done | 2200b88 | OUT-ASSESS |
-| 6 | Anneal cleanup (skippable) | done | ac0b46c | |
-
-Boundary note (row 5 ◆):
-- Juncture fork: still-on-intent (self-cleared; design intent preserved).
-- Anneal gate: clean; canonical seed matches in review.md triaged as legitimate domain uses; zero leaks in durable files.
-- Planning-reference review: clean across all 8 changed durable files. Scope limits: full validate list bullets outside rows 3-5 changes not independently re-verified; assumption A1 (background prompt reach) unconfirmed at runtime; plan-admin.md execution.md load outside sub-track scope.
-- Superseded claims: S1, S2, S4, S8 verified against corrected text.
+| 1 | Design the skill basis schema and author the entry point | pending | | |
+| 2 | Author the ten-surface orthonormal basis | pending | | |
+| 3 | Author the seven-mode technique basis, freestyle rules, and stacking | pending | | |
+| 4 | Author the external standards and taxonomy crosswalk | pending | | |
+| 5 | Author the active-testing and input-generation specialist guide | pending | | |
+| 6 | Author the operational and live-evidence specialist guide | pending | | |
+| 7 | Author the multisession handoff adapter | pending | | |
+| 8 ◆ | Validate the skill with four walkthroughs and wire discovery in AGENTS.md | pending | | |
+| 9 | Anneal cleanup (skippable) | pending | | |
 
 ## Action-frame digest
 
-### 2 (inflection) — 2026-12-05
-Discovery/flex: Inflection designed W-PATH: confirmed no file split in review.md, adopted background worker dispatch for row 3, placed OUT-ASSESS between ordinary and gated sections.
-Affected: W-PATH
-Deferred: no
-Texture: Walkthroughs revealed inspection path cross-cutting execution evidence, now restructured into contiguous flow.
+*(none yet)*
 
 ## Discoveries & risks
 
-- **W-PATH reshapes rows 3–4.** Expected. Inserting a row is `additive-reshard` (needs
-  `may-reshard`); merging or emptying a sketch row is surfaced at the inflection sign-off.
-- **Simplification regresses an authorized boundary** (ROADMAP cost-of-wrong 2). Any W-SETTLED
-  behaviour change without a recorded walkthrough case is `destructive-HALT`.
-- **Line count as proxy.** A removal whose only justification is length is not a W-PATH item.
-- **File split widens Expected files** (load lists in `SKILL.md`, commands, `plan-admin.md`);
-  already listed on row 2.
-- **ROADMAP open question carried:** which existing instructions change a decision in the three
-  walkthroughs (answered by W-PATH).
+- **Encyclopedia bloat or checklist theater** (ROADMAP cost-of-mistake 1). If a reference file
+  drifts into textbook exposition or mandatory checklist steps, flag for trim (`internal-continue`
+  within row scope; `destructive-HALT` if `A-BASIS` itself encourages bloat).
+- **Duplicating or contradicting `OUT-ASSESS`** (ROADMAP cost-of-mistake 2). Any restatement of
+  containment rules, run-record fields, or authorization gates in `skills/security-assessment/`
+  instead of pointing to `review.md` is a defect; any real gap discovered in `OUT-ASSESS` is an
+  `additive-reshard` or `destructive-HALT` (never silently edit `review.md`).
+- **Surface overlap or specialist duplication.** If a specialist guide restates its basis card or
+  two surfaces claim the same primary concern, tighten the boundary against `A-BASIS`
+  (`internal-continue` if local; escalate if `A-BASIS` needs revision).
+- **Brittle standard clause numbers or vendor drift.** Keep anchors at framework/taxonomy level
+  with record-time version pinning; reject commercial endorsements and subscription steering.
+- **Residual Review-workflow items** (retained in `docs/ROADMAP.md` Discoveries): background
+  prompt reach unconfirmed at runtime; `plan-admin.md` loads full `execution.md` in review mode.
+  Neither blocks this sub-track.
 
 ## Notes for executors
 
-- **Load first.** `AGENTS-LOCAL.md`; the `multisession` skill with `execution.md`, `plan-format.md`,
-  `artifact-hygiene.md`, and `review.md` for the walkthroughs.
-- **Tier routing.** Row 2 is a T1 juncture design written into W-PATH, then implemented at T2.
-  Others T2.
-- **Register.** Instruction files state the behaviour; never this PLAN, its row numbers, contract
-  labels, or the prior campaign. No project-`AGENTS.md` seed (owner, at shard).
-- **Anneal denylist.** The canonical seed in `artifact-hygiene.md`, untuned. Sweep scope excludes
-  `skills/multisession/**`, `commands/plan/**`, `agents/plan-*.md`, and `AGENTS-HINTS.md` (files
-  that define plan vocabulary); triage any hit elsewhere.
+- **Load first.** `AGENTS-LOCAL.md`; the `multisession` skill (`execution.md`, `plan-format.md`,
+  `artifact-hygiene.md`); `skills/multisession/references/review.md` `## Evidence and access
+  contract` when working on rows 1, 3, 5, 6, 7, 8; and the `style` skill (`doc.md`) when authoring
+  or reviewing documentation prose.
+- **Tier routing.** Row 1 runs a T1 `@architect` inflection fork that writes `A-BASIS` into
+  `## Cross-session contracts`, then implements `SKILL.md` at T2. Rows 2–8 run at T2.
+- **Register.** Skill files state domain methodology, invariants, and external standard anchors—
+  never this PLAN, its row numbers, contract labels (`A-BASIS`, `OUT-ASSESS`, `OUT-HANDOFF`), or
+  sub-track names. No project-`AGENTS.md` register seed (this repo's `AGENTS.md` is the global
+  working style; confirmed at shard).
+- **Anneal denylist.** Canonical seed from `artifact-hygiene.md`, untuned:
+
+```
+\bS[0-9]+\b                                    plan session ids
+sub-track
+frozen contract
+PLAN\.md
+ROADMAP\.md
+action-frame
+◆
+\bCat(egory)?[ -][A-Z]\b                       category labels: Cat B, Cat-C, Cat I
+plan-(run|shard|juncture)
+\b[A-Z]{1,2}-[A-Z]+[0-9][A-Za-z0-9]*\b         alphanumeric contract labels: C-F2m
+(?i)\bprinciples?[ -]?[0-9]+\b                 numbered: principle 4, Principle-4, Principle4
+(?i)\bthe plan['’]s\b                          plan possessives (straight and curly apostrophe)
+(?i)\b(phase|session|stage)[ -][α-ωΑ-Ω]\b     Greek phase/session labels: Phase β, session γ
+(?i)\b[α-ωΑ-Ω][ -](phase|session|stage)\b     the reversed order: α-phase
+```
+
+  Sweep scope: `skills/security-assessment/**` (all new durable files). Excluded: `docs/PLAN.md`,
+  `docs/ROADMAP.md`, `AGENTS.md`, `skills/multisession/**`. Expected legitimate matches to triage
+  (never blindly edit): hyphenated external standard identifiers if any match the alphanumeric
+  label pattern, and legitimate references to `PLAN.md` inside `references/multisession.md` where
+  naming a review PLAN file (triage against domain necessity).
 - **Remove at closeout.** Rolling doc; leaves the tree once reconciled.
-- **Suggested first run:** `/plan/run docs/PLAN.md halt-at-boundaries` (add `may-reshard` if
-  you want W-PATH to insert rows without a manual re-shard).
+- **Suggested first run:** `/plan/run docs/PLAN.md halt-at-boundaries`.

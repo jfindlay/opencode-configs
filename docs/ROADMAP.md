@@ -107,17 +107,27 @@ Keep private assessment records out of this repository.
 
 ## Discoveries & open questions
 
-- Which existing instructions or records change a decision in the three Review workflow
-  walkthroughs? Use the answer to decide what to keep, relocate, or remove. Fewer lines alone is
-  not evidence of a better review.
+- Review workflow answered the walkthrough question (`2200b88`, annealed `ac0b46c`): the ordinary
+  inspection path now reads straight through in `skills/multisession/references/review.md`, role
+  bodies and commands state only their own decisions, background dispatch is adopted for
+  non-authorized review workers, and `## Evidence and access contract` settles
+  `Review workflow → Assessment skill`.
+- Residual Review-workflow items (non-blocking for Assessment skill): background-dispatch
+  permission prompt reach remains unconfirmed at runtime; `plan-admin.md` still loads all of
+  `execution.md` in review mode; full `## Validate workflow changes` bullets outside rows 3–5 were
+  not independently re-verified.
 - The prior workflow-fix PLAN closed (all rows done; recoverable from git). Its four owner items
   were decided at shard: script-hash check at launch adopted; agent-body defect/sweep echoes
   declined (the dispatch carries them); background dispatch for non-authorized workers decided by
   the interrupted-inspection walkthrough; `Collection` field in `plan-format.md` adopted.
-- At Assessment skill shard time, decide which specialist surfaces or modes need dedicated reference
-  files in this campaign versus concise basis entries expanded in later waves (the full orthonormal
-  basis and standards crosswalk ship complete in this campaign).
+- Decided at Assessment skill shard: ship `skills/security-assessment/` (wired into `AGENTS.md` at
+  T1/T2) with the complete 3-axis basis (`surfaces.md`, `modes.md`, `standards.md`),
+  `multisession.md` handoff adapter, and two selective specialist deep-dives (`active-testing.md`,
+  `operational-evidence.md`); keep remaining specialist surfaces as concise basis entries for later
+  depth waves.
 
 ## Status
 
-Review workflow: in-progress. Assessment skill: not-started.
+Review workflow: done (`2200b88` / `ac0b46c`; outgoing contract satisfied at
+`skills/multisession/references/review.md` "Evidence and access contract"). Assessment skill:
+in-progress.

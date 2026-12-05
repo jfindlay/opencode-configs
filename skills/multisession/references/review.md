@@ -592,7 +592,10 @@ too:
 - **Tripwire.** `SCOPE` lists the paths the run reads and writes (inputs, `EVIDENCE OUTPUT`,
   `SCRATCH`). A prompt is approved only for a call and paths inside it; any other call is not issued
   and returns `blocked`. The prompt for a script launch covers the saved script, which runs only the
-  approved sequence.
+  approved sequence. The launch checks the saved script's full SHA-256 against the `cmd` record
+  before running it and does not run it on a mismatch:
+  `echo '<full SHA-256>  <saved path>' | sha256sum -c - && sh <saved path>` (no shell function,
+  variable, or command substitution); the run record's `exit` is then nonzero.
 
 Dispatch:
 
@@ -691,7 +694,9 @@ When changing review execution, walk through these against the record alone:
   return; a run reaching its cap making no further call and returning early with its recorded runs,
   stop reason `cap`, and the part not run; method fixed by `RUN` with reading and discovery before
   the first timed command; a mid-run prompt inside `SCOPE` staying a tripwire whose wait is outside
-  the sum-of-limits bound, and a call outside `SCOPE` returned as `blocked`.
+  the sum-of-limits bound, and a call outside `SCOPE` returned as `blocked`; a script launched only
+  through the hash check against its `cmd` record, a modified script leaving a nonzero `exit` in
+  the run record and not running.
 - Shard-time checks: a collecting unit stating measured pace, margin, and collector choice with cost
   and evidence-quality reasons; reasons for unrun work that include an owner stop and an incomplete
   specification, each unrun part recorded with one listed reason; conflicting width, section, or

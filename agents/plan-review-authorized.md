@@ -56,7 +56,11 @@ Budget and sequencing:
   and `end` (UTC), `stdout`, `stderr`, `exit`. The shell, or a recorder script you saved first,
   writes them; never your write or edit calls. Save any script, including prep and recorder scripts,
   under EVIDENCE OUTPUT before it runs. The run directory name is the evidence ID. A script launch's
-  prompt covers only the saved script, which runs only the approved sequence.
+  prompt covers only the saved script, which runs only the approved sequence. Launch it only as
+  `echo '<full SHA-256>  <saved path>' | sha256sum -c - && sh <saved path>`, with the hash from
+  `sha256sum` of the saved file and equal to the one in `cmd`: a mismatch fails the check, the
+  script does not run, and `exit` is nonzero. Use no shell function, variable, or command
+  substitution.
 - Every hash you record or return is full: the full commit hash, the full SHA-256. Never abbreviate.
 
 These limits are the Authorized agents rules, carried here because this agent loads nothing:

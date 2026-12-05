@@ -135,9 +135,10 @@ Verdict handling belongs to `execution.md`; the fork prompt belongs to the junct
   register list that the driver's mechanical check applies. Rules and outcomes: `review.md`.
 - `## Unit list` — table `ID` | `Question` | `Consumes`; name the contracts in `Consumes`.
 - `## Unit detail` — per ID: question and coverage, scope and authority limits, worker access per
-  role (default `inspect`; `review.md`), required evidence, and remaining work, including carried
-  obligations with their source. Reference evidence and the review record; do not inline raw
-  material. For optional T1 cold-review routing, see `review.md`.
+  role (default `inspect`; `review.md`), `Collection` for a unit that runs commands (collector
+  choice, pace, margin, `CAP`, `RUN`, contingencies, reasons work may go unrun), required evidence,
+  and remaining work, including carried obligations with their source. Reference evidence and the
+  review record; do not inline raw material. For optional T1 cold-review routing, see `review.md`.
 - `## Cross-session contracts` — producer, consumer, required result or decision, validity
   conditions, and status (`open`, `satisfied`, `stale`; `review.md`). Include inherited and
   outgoing sub-track contracts, or say none.

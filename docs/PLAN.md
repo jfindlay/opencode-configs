@@ -428,9 +428,9 @@ loading by path`:
 Row 8 may append `## Validate skill changes`; the `AGENTS.md` loading row mirrors the
 `description` triggers.
 
-### OUT-HANDOFF (prose-enforced; outgoing `Assessment skill → Multisession review PLAN`)
+### OUT-HANDOFF (prose-enforced; frozen at f5a6718)
 
-Defined in: row 7 (to be frozen at row 7's commit; validated at row 8 ◆). Consumed by: multisession
+Defined in: row 7 (implemented in `skills/security-assessment/references/multisession.md`). Consumed by: multisession
 review PLANs using the assessment skill. Required result: mapping from question, scoped
 surface/mode/freestyle selection, standard anchor, declared access tier, oracle classification,
 evidence locations, conclusion, remaining material gaps, and regression-check criteria onto
@@ -450,7 +450,7 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 | 4 | Author the external standards and taxonomy crosswalk | done | 09e751f | |
 | 5 | Author the active-testing and input-generation specialist guide | done | d9e4c0a | |
 | 6 | Author the operational and live-evidence specialist guide | done | 9d07c69 | |
-| 7 | Author the multisession handoff adapter | pending | | |
+| 7 | Author the multisession handoff adapter | done | f5a6718 | OUT-HANDOFF |
 | 8 ◆ | Validate the skill with four walkthroughs and wire discovery in AGENTS.md | pending | | |
 | 9 | Anneal cleanup (skippable) | pending | | |
 

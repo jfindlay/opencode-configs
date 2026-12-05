@@ -451,7 +451,7 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 | 5 | Author the active-testing and input-generation specialist guide | done | d9e4c0a | |
 | 6 | Author the operational and live-evidence specialist guide | done | 9d07c69 | |
 | 7 | Author the multisession handoff adapter | done | f5a6718 | OUT-HANDOFF |
-| 8 ◆ | Validate the skill with four walkthroughs and wire discovery in AGENTS.md | pending | | |
+| 8 ◆ | Validate the skill with four walkthroughs and wire discovery in AGENTS.md | done | 2bb1130 | |
 | 9 | Anneal cleanup (skippable) | pending | | |
 
 ## Action-frame digest

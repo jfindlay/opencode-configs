@@ -216,14 +216,217 @@ tiers (`inspect`, `checks`, `@plan-review-authorized`), observation and run-reco
 non-exploit MRE), containment rules 1–5, and fix-review revision binding. Validity: ordinary
 inspection stays low-ceremony, active collection stays gated, no second ledger.
 
-### A-BASIS (prose-enforced; to be frozen at row 1's commit)
+### A-BASIS (prose-enforced; frozen at 9b11bd9)
 
-Defined in: row 1 inflection design (written here before row 1 T2 implementation). Consumed by:
-rows 2–8. Will specify: the 8-field method card schema and concision rules; non-overlapping
-ownership boundaries and descriptive slugs for all 10 surfaces and 7 modes plus freestyle and
-stacking; the selective specialist-extension boundary for `active-testing.md` and
-`operational-evidence.md`; the standalone report shape vs. multisession handoff boundary; and the
-exact `SKILL.md` resource table and load triggers.
+Defined in: this subsection (row 1 inflection design); implemented in part by row 1's `SKILL.md`.
+Consumed by: rows 2–8. Skill files carry the content below in domain language, never this label,
+row numbers, or the PLAN (register note).
+
+**A. Partition principle.** Each concern has exactly one primary owner per axis, assigned by the
+*property at risk*, never by where the code, config, or secret lives. A concern that touches another
+owner is a `Stacks with` hook on the primary card, never a second primary. Injection-class defects
+belong to the surface whose sink interprets the input. Configuration delivered through IaC or
+deployment belongs to the surface of the configured property; `supply-chain-deploy` owns only the
+delivery path. Mode boundaries follow the same rule by *evidence-producing activity*. When unsure
+whether a step is active, it is `authorized` (cost-of-mistake 2 outranks convenience).
+
+**B. Card schema** (every card in `surfaces.md` and `modes.md`; same 8 fields, fixed order, exact
+labels; slug is lowercase kebab-case and is the only identifier other files use):
+
+```
+## <slug> — <ROADMAP title of the surface or mode>
+
+- **Question:** the one question this card answers.
+- **Select when:** owner-decision or system signals that make it credible; names the specialist
+  reference to load, if any (the only place a card names one).
+- **Anchor:** ≤3 primary framework or taxonomy names; no versions, clause numbers, or products.
+- **Access:** the lowest of `inspect` | `checks` | `authorized` that answers the question; split
+  per technique where tiers differ.
+- **Oracle:** what decides the outcome, and whether it is owner-confirmed or assumed.
+- **MRE and regression:** shape of the smallest non-exploit demonstration of a finding, and of the
+  check that would catch its return.
+- **Traps:** ≤2 false reassurances: what this evidence cannot establish.
+- **Stacks with:** ≤3 hooks, each `<slug>: <observation supplied or needed>`.
+```
+
+Concision budget: each field ≤2 lines at the 100-column width, at most one `e.g.` per field; no step
+lists, mandatory checklists, or tutorial prose inside cards; between cards only a file intro
+(≤8 lines) plus, in `surfaces.md`, the boundary table and, in `modes.md`, the freestyle and stacking
+sections. Soft file ceilings (an overrun needs a one-line ledger justification): `SKILL.md` ≤90
+lines, `surfaces.md` ≤190, `modes.md` ≤170, `standards.md` ≤100, each specialist ≤130,
+`multisession.md` ≤60. `standards.md` is the authoritative crosswalk keyed by the same slugs; its
+row for a slug is a superset of that card's `Anchor` (row 4 KAT checks agreement).
+
+**C. Surfaces (`surfaces.md`, in ROADMAP order).**
+
+| Slug | Primary ownership | Not here |
+|---|---|---|
+| `architecture-logic` | trust boundaries, data and control flow, the authorization and tenancy *model* (who should be able to do what), workflow and state invariants, business abuse cases | enforcement at each entry point |
+| `frontend-client` | code on user-controlled clients (browser, mobile, desktop): client-side sinks (all XSS), browser-enforced policy (CSP, framing, CORS), client storage, client trust assumptions, mobile platform controls | server-side sinks |
+| `backend-api` | every server entry point enforces authentication and the authorization model; server-side sinks (SQL, command, template, deserialization); token and session verification and lifecycle at the request boundary; outbound requests steered by input (SSRF); integration and webhook verification; API rate limits | key custody; network egress |
+| `runtime-isolation` | memory safety and undefined behavior, language-runtime hazards, sandbox, container, and process privilege, the identity and least privilege of the running workload, process resource limits | host or harness as a target |
+| `network-transport` | TLS configuration and peer validation, segmentation, ingress and egress filtering, DNS, proxies and intermediaries (header trust, request smuggling), CDN and cache keying, poisoning, and deception | TLS key custody |
+| `crypto-secrets` | primitive and parameter choice, randomness, lifecycle and custody of keys and secrets wherever held (generation, storage, scope, rotation, revocation, exposure in code, logs, CI, or artifacts), signing keys | token verification logic |
+| `data-lifecycle` | data inventory and classification, collection minimization, disclosure to third parties, retention and deletion (backup contents included), exposure of stored data, privacy threats, personal data in logs | the protecting mechanism |
+| `supply-chain-deploy` | third-party components and their provenance, build integrity, CI/CD triggers and pipeline permissions, artifact signature and attestation verification, the deploy path (who can change production, drift, review) | secrets held by the pipeline |
+| `observability-recovery` | logging sufficient for detection, alerting, alert-to-response, incident response, restorability and recovery-time evidence, disaster recovery | backup retention policy |
+| `control-ownership` | who owns, operates, and verifies each control across teams and external services: shared-responsibility splits, vendor and support access, privileged human access paths, unowned controls, omitted roles | technical correctness of a grant |
+
+Named tie-breakers (stated once, in `surfaces.md`'s boundary table):
+
+- JWT or token verification (signature check, algorithm pinning, claims, expiry, revocation) →
+  `backend-api`; signing-key generation, storage, rotation, custody → `crypto-secrets`.
+- SSRF (input steers a server-side fetch) → `backend-api`; egress filtering, metadata-endpoint
+  blocking, proxies, and cache behavior → `network-transport`.
+- CI secret exposure (readable by an untrusted trigger, printed to logs, over-scoped token) →
+  `crypto-secrets`; who can trigger or modify the pipeline and what it builds →
+  `supply-chain-deploy`.
+- Authorization role change (what a role should be allowed) → `architecture-logic`; whether every
+  entry point enforces it → `backend-api`.
+- Tenant boundary model → `architecture-logic`; its enforcement → `backend-api`; cloud or workload
+  IAM of the running service → `runtime-isolation`; pipeline and deploy principals →
+  `supply-chain-deploy`; which team owns and reviews a grant, and vendor or human privileged access
+  → `control-ownership`.
+- Timed restore or recovery-time evidence → `observability-recovery`; backup retention and deletion
+  → `data-lifecycle`; backup encryption keys → `crypto-secrets`.
+- Stored XSS → `frontend-client` (the sink), even when the backend stores the payload.
+- Secrets in logs → `crypto-secrets`; personal data in logs → `data-lifecycle`; log coverage for
+  detection → `observability-recovery`.
+
+**D. Modes (`modes.md`, in ROADMAP order).**
+
+| Slug | Primary ownership | Access |
+|---|---|---|
+| `threat-modeling` | assets, trust boundaries, abuse cases, and hypotheses derived from design, docs, and structure; yields a hypothesis and coverage map, never a finding alone | `inspect` |
+| `static-analysis` | static, structural, and invariant analysis of first-party code and config (reading, taint and pattern analysis, structural lenses, existing tests and analyzers run unchanged) | `inspect`; `checks` to run existing commands |
+| `dependency-provenance` | third-party component inventory, known-vulnerability matching, reachability from first-party code, pinning, provenance and attestation | `inspect`; `checks` for inventory tools |
+| `active-probing` | hypothesis-driven, hand-crafted interaction with a running local instance to confirm or refute one behavior | `authorized` |
+| `input-generation` | generator-driven inputs judged by a declared oracle: coverage, grammar, and differential fuzzing, property testing, fault injection | `checks` for existing property tests run unchanged; otherwise `authorized` |
+| `finding-stacking` | composing observations across surfaces or modes into a chain, establishing or ruling it out | `inspect`; a confirming run takes its own mode and tier |
+| `operational-verification` | whether a control operates in a real environment, judged from owner-supplied operational evidence (restore records, alert-to-response traces, access reviews, config snapshots) | `inspect` of supplied evidence |
+
+Mode tie-breakers: `static-analysis` judges designed or configured state at a revision;
+`operational-verification` judges observed operation in an environment at a time. `active-probing`
+is a few hand-crafted probes per hypothesis; `input-generation` is many generated inputs under an
+automated oracle. A vulnerable dependency reached through first-party code stays
+`dependency-provenance` with a `static-analysis` hook. Collection from deployed systems is never a
+mode: the owner supplies such evidence.
+
+**Freestyle and bespoke contract** (`modes.md` owns the detail; `SKILL.md` grants the permission).
+A novel combination or bespoke experiment is valid when the report declares it inline as a card with
+the same 8 fields (Anchor may read `none`), labelled freestyle, its primary surface named by the
+partition principle. Its Access is the strongest tier any step needs; freestyle never widens access
+or bypasses authorized collection. It meets the same conclusion and evidence rules as basis cards.
+A recurring freestyle is a candidate card for a later depth wave, not an ad hoc skill edit.
+
+**Stacking contract** (`modes.md`, the `finding-stacking` card plus one short section). A
+composition names its constituent observations (each keeps its own surface, mode, and conclusion;
+composition never upgrades one), the link inferences, and the composed claim. It is `supported`
+only when every link is evidenced or one demonstration exercises the whole chain (that is its MRE);
+`not supported within coverage` when a link is shown broken (name the link and coverage);
+`inconclusive` when a link lacks evidence (name the evidence that would decide it). A composed
+finding is reported under the surface of the chain's final impact. `Stacks with` hooks are the
+index for candidate chains; stacking is selected when two or more weak or inconclusive observations
+share a hook, or when the owner decision depends on a chain.
+
+**E. Selective specialist extension.**
+
+- `active-testing.md` loads iff the selection includes `active-probing`, `input-generation`, or a
+  freestyle step whose Access is `authorized`. It extends those cards with oracle formulation
+  (owner-confirmed vs. assumed), harness, corpus, and target-scope framing, non-exploit MRE
+  construction and stop-once-sufficient, regression-check shape, and active-specific traps, and
+  points by section name to the multisession review reference's evidence and access contract for
+  containment, run-record shape, and fix-review revision binding.
+- `operational-evidence.md` loads iff the selection includes `observability-recovery`,
+  `control-ownership`, or `operational-verification`. It extends them with live vs.
+  policy-or-design-document evidence, omitted-role and cross-team gap reporting (what remains
+  unknown and what evidence would answer it), and supplied-evidence freshness and environment
+  limits.
+- Rules for both: sections are headed by the slug they extend; never restate a card field, only add
+  depth beneath it; a card's content stays correct without its specialist, which sharpens and never
+  gates a basis conclusion; a selection without a trigger slug loads neither file and gains no step
+  from it; neither specialist restates the other (a cross-need is a stacking hook).
+
+**F. Standalone vs. multisession seam.**
+
+`SKILL.md` alone serves a one-sitting review and owns, as sole statement in the skill:
+
+- the epistemic contract: every method, freestyle included, states its question, oracle, evidence
+  needed, and what that evidence can and cannot establish;
+- selection and pruning: the smallest credible subset for the owner's decision, system, access,
+  evidence, time, and disruption tolerance; widen while consequential uncertainty remains; report
+  material gaps, not unused methods; no supported finding is a valid result with coverage stated;
+- the freestyle permission (detail in `modes.md`) and the vendor-neutrality rule (no commercial firm
+  or product endorsement or subscription steering; open interchange formats and technical tool
+  classes permitted). `standards.md` lists open formats as anchors but does not restate the rule;
+- access vocabulary: a one-clause gloss each (`inspect` reads; `checks` runs named local
+  non-adversarial commands; `authorized` is any active security test) and a pointer that their
+  permissions, containment, and records belong to the multisession review workflow. A one-sitting
+  review never runs an `authorized` method: it uses already-supplied authorized evidence (with its
+  limits) or reports the gap and hands off through `multisession.md`;
+- the report shape: (1) decision and question; (2) scope and snapshot (revision or environment and
+  time; in and out of scope); (3) selection: per basis or freestyle card, slug, reason, access used,
+  anchors if cited; (4) claims: conclusion `supported` | `not supported within coverage` |
+  `inconclusive`, oracle status, evidence (what was examined, where, at which revision or snapshot,
+  method, outcome), limits, and for supported findings the MRE and regression check;
+  (5) compositions established or ruled out, with the deciding link and limits; (6) material gaps:
+  what is unanswered or omitted (roles, surfaces), the evidence that would answer it, and its owner.
+  The conclusion values equal the review ledger's `Conclusion` values so handoff needs no
+  translation; the review reference stays the authority for their ledger semantics.
+
+`multisession.md` loads only on handoff and is a mapping plus at most four rules, restating nothing:
+
+| Report element | Review PLAN / review reference slot |
+|---|---|
+| decision and question | Unit list `Question`; Unit detail question and coverage |
+| scope and snapshot | Purpose snapshot; Unit detail in and out of scope |
+| selection and anchors | Unit detail question and coverage (the selection is the coverage) |
+| access per method | Unit detail worker access per role (`inspect`, `checks`); an `authorized` need → Collection and the review reference's execution-evidence path |
+| oracle status | Unit detail evidence obligations; the claim in the record |
+| evidence locations | observations per the review reference's observation and run-record shape |
+| conclusion | ledger `Conclusion` |
+| material gaps | Unit detail remaining work; for `inconclusive`, the unresolved part and its owner |
+| regression-check criteria | code and owner handoffs; fix-review revision binding |
+
+Rules: the report is the investigator's candidate content, never a second record or ledger; the
+skill never sets Work or Owner disposition; containment, run-record, dispatch, and ledger rules are
+referenced by section name only; assignment, authorization gates, resumption, and independent cold
+review stay with multisession. A standalone report never needs this file.
+
+**G. File map and `SKILL.md` loading.**
+
+```
+skills/security-assessment/
+  SKILL.md                         entry: contract, pruning, freestyle permission, neutrality,
+                                   access gloss, report shape, resources, loading
+  references/surfaces.md           partition principle, boundary table, 10 surface cards
+  references/modes.md              7 mode cards, freestyle rules, stacking contract
+  references/standards.md          slug-keyed crosswalk, version pinning, non-certification
+  references/active-testing.md     active and input-generation depth
+  references/operational-evidence.md  live-evidence and ownership-gap depth
+  references/multisession.md       handoff mapping
+```
+
+Frontmatter: `name: security-assessment`; `description` one line: the domain (security assessment
+methodology over system surfaces, assessment modes, and standards anchors), load triggers (assessing
+the security of a system, design, change, or evidence; selecting assessment methods; drafting or
+running a security review unit), ending `T1/T2 agents only.` Body order: H1 `Security assessment`,
+an index line citing `AGENTS.md` for skill loading rules, the section F content, `## Resources`
+(table `Resource (references/)` | `Owns` | `Load when`, one row per reference above), `## Required
+loading by path`:
+
+- **Any assessment:** `surfaces.md` and `modes.md`, to select cards.
+- **Citing a standard anchor:** `standards.md`.
+- **Active selection** (`active-probing`, `input-generation`, or a freestyle step needing
+  `authorized`): `active-testing.md`.
+- **Operational selection** (`observability-recovery`, `control-ownership`,
+  `operational-verification`): `operational-evidence.md`.
+- **Multisession review unit, or an `authorized` method needed:** `multisession.md`, which routes to
+  the `multisession` skill's review reference.
+- **Mechanical agents (T3/T4)** load nothing from this skill.
+
+Row 8 may append `## Validate skill changes`; the `AGENTS.md` loading row mirrors the
+`description` triggers.
 
 ### OUT-HANDOFF (prose-enforced; outgoing `Assessment skill → Multisession review PLAN`)
 
@@ -241,7 +444,7 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 
 | # | Session | Status | Commit | Froze |
 |---|---|---|---|---|
-| 1 | Design the skill basis schema and author the entry point | pending | | |
+| 1 | Design the skill basis schema and author the entry point | done | 9b11bd9 | A-BASIS |
 | 2 | Author the ten-surface orthonormal basis | pending | | |
 | 3 | Author the seven-mode technique basis, freestyle rules, and stacking | pending | | |
 | 4 | Author the external standards and taxonomy crosswalk | pending | | |
@@ -253,7 +456,11 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 
 ## Action-frame digest
 
-*(none yet)*
+### 1 (inflection) — 2026-12-05
+Discovery/flex: Designed and resolved substrate interface A-BASIS covering card schema, 10 surfaces, 7 modes, specialist boundaries, standalone report shape, and resource loading triggers.
+Affected: A-BASIS
+Deferred: no
+Texture: Partition principle by property at risk resolved all boundary probes without overlap; vendor neutrality stated once in SKILL.md.
 
 ## Discoveries & risks
 

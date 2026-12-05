@@ -155,25 +155,23 @@ Then read the PLAN and:
    produces files. The driver runs no check itself; applying and diffing a correction patch (step
    1) and the mechanical check (step 2) are mechanical work, not checks. A worker runs only the
    checks its dispatch names under [Worker dispatch](#worker-dispatch), with no setup beyond them.
-   Outside the run, an owner-managed session may start the project normally, use ordinary shell
-   commands and network access for setup (such as package downloads), run existing non-adversarial
-   checks, and save logs and test artifacts in approved locations; its results enter the run only as
-   supplied evidence ([Execution evidence](#execution-evidence)). For access limits on security
-   testing, see [Authorized agents](#authorized-agents). Route source fixes through
-   [Code and owner handoffs](#code-and-owner-handoffs).
+   For access limits on security testing, see [Authorized agents](#authorized-agents). Route source
+   fixes through [Code and owner handoffs](#code-and-owner-handoffs).
 
 ### Select the next step
 
 The stage is an optional entry hint, never an instruction. The driver derives the unit's next step
 from the ledger (see [Resume and interruption](#resume-and-interruption)), after finishing any
-`reconcile pending` checkpoint, and the hint must name it: `investigate` for a `pending` unit, or
-for a `returned` one under the Return rule (a correction); `review` for `ready for review` with
-current evidence and no start marker. A conflicting hint stops before any dispatch, naming the
-derived step. A hint never skips required work or repeats a completed step; the run continues
-through the later steps either way. If reconciling a verdict cannot be completed (no edit
-permission for that change, failed validation, or an owner hold), the driver persists the
-reviewer's consequences verbatim in a digest entry and marks `Next` as `reconcile pending
-(revision n)`; the next run on either route finishes that reconciliation before it advances.
+`reconcile pending` checkpoint, and the hint must name it: `investigate` for a `pending` unit (when
+its authority or evidence obligations require evidence that is not yet recorded, collect it first,
+as in [Execution evidence](#execution-evidence)), or for a `returned` one under the Return rule (a
+correction); `review` for `ready for review` with current evidence and no start marker. A
+conflicting hint stops before any dispatch, naming the derived step. A hint never skips required
+work or repeats a completed step; the run continues through the later steps either way. If
+reconciling a verdict cannot be completed (no edit permission for that change, failed validation,
+or an owner hold), the driver persists the reviewer's consequences verbatim in a digest entry and
+marks `Next` as `reconcile pending (revision n)`; the next run on either route finishes that
+reconciliation (step 3, from the persisted verdict and consequences) before it advances.
 
 **Ready.** A `pending` unit is ready only when every consumed edge is `satisfied` and current, with
 accepted evidence or its required decision. A candidate satisfies nothing. Independent units are
@@ -188,7 +186,8 @@ returns to `open` with its new definition.
 
 Separate observations from inferences and report what was not covered. The result is a candidate
 conclusion `ready for review`, or the unit `blocked` with the reason and next owner. Persist `in
-progress` before dispatch; an interruption stays `in progress` and is not a result. Make the
+progress` before dispatch (for an interruption, see
+[Resume and interruption](#resume-and-interruption)). Make the
 [dispatch record](#evidence-acceptance-and-resume) as the dispatch starts. The investigator writes
 its candidate to the dispatch's `RECORD`; the driver cites that path and full SHA-256 in the ledger
 as the candidate, assigned a unique record revision within the unit (unrelated ledger writes do not
@@ -220,9 +219,10 @@ of `ready for review` reruns it), the driver reads review records only and judge
 1. Width: no line over the PLAN's width, default the `AGENTS.md` line width; fenced blocks and
    single unbreakable tokens excepted.
 2. Every hash the candidate cites is full length.
-3. Locators resolve: each evidence ID names a run directory that a dispatch record or
-   supplied-evidence entry holds, each path exists, each line range lies in the file, each quoted
-   excerpt appears there, and each cited file hash matches or a pin note covers it.
+3. Locators resolve: each evidence ID of an executed command names a run directory that a dispatch
+   record or supplied-evidence entry holds; every other observation ID resolves by its locator
+   alone. Each path exists, each line range lies in the file, each quoted excerpt appears there, and
+   each cited file hash matches or a pin note covers it.
 4. Register: no term from the PLAN's register list appears in the sections the PLAN names as
    deliverable prose (literal match; with no sections named, there is no register check). Default
    register list: unit IDs, PLAN and ledger field and state names, role and dispatch-line names,
@@ -261,7 +261,8 @@ Bind the verdict to the saved candidate revision and evidence IDs, and record th
 the investigator and reviewer (from their dispatch records) are distinct and that their inputs are
 current. `Accept` makes the work `complete` for that snapshot; `return` leaves it `returned` and
 names what to correct or recollect. The driver may record a verdict as returned but may not infer or
-amend one. An interrupted or invalid review keeps the start marker (see resume).
+amend one. An interrupted or invalid review keeps the start marker (see
+[Resume and interruption](#resume-and-interruption)).
 
 ### 3. Reconcile
 
@@ -304,13 +305,13 @@ count as an owner entry (`+k`, owner, date). A mechanical return (step 2) is out
 
 ### 4. Advance
 
-Finish any `reconcile pending` checkpoint first (a focused run, only the named unit's). Save each
-handoff, then re-read the ledger and handoff before advancing; if a worker result is missing,
-malformed, or refers to changed inputs, do not advance on chat or silently accept it. Select the
-next ready unit in PLAN order, recheck authority, record identity, and input freshness, and
-dispatch it in a fresh session, one child at a time. Reuse current persisted results on rerun;
-never reuse worker sessions. Stop the run on disputed or expired authority, unsafe scope, or an
-unavailable PLAN write.
+Finish any `reconcile pending` checkpoint first
+([Select the next step](#select-the-next-step)). Save each handoff, then re-read the ledger and
+handoff before advancing; if a worker result is missing, malformed, or refers to changed inputs, do
+not advance on chat or silently accept it. Select the next ready unit in PLAN order, recheck
+authority, record identity, and input freshness, and dispatch it in a fresh session, one child at a
+time. Reuse current persisted results on rerun; never reuse worker sessions. Stop the run on
+disputed or expired authority, unsafe scope, or an unavailable PLAN write.
 
 A focused run advances nowhere: it reports the unit's persisted state, any unit that became ready,
 and the next action and owner for a blocker. When nothing can progress in a whole run, apply the
@@ -321,8 +322,9 @@ blocker. Judgment beyond a unit's approved review question goes to the owner.
 ## Worker dispatch
 
 Dispatch `@plan-review-investigator` for investigation or correction, `@plan-review-checker` for
-routine cold review, or `@plan-review-judgment` for a declared T1 cold review. Active security
-testing is not one of these dispatches; it is only the foreground dispatch in
+routine cold review, or `@plan-review-judgment` for a declared T1 cold review, each in background
+mode (see the [dispatch record](#evidence-acceptance-and-resume)). Active security testing is not
+one of these dispatches; it is only the foreground dispatch in
 [Authorized agents](#authorized-agents). Workers load nothing from this skill and work only within
 the approved inputs and their `ACCESS`; every dispatch carries what they need. A worker that needs
 a check beyond its `ACCESS`, or hits a tool denial or prompt, returns the blocker to the driver
@@ -380,8 +382,8 @@ CORRECTIONS (review only): <n> of <m> corrections run before this candidate (m i
   follows.
 
 RETURN
-- Every role: the full return in `RECORD`; the chat return is the digest return (see review.md),
-  and a reviewer's also names its verdict word.
+- Every role: the full return in `RECORD`; the chat return is the digest return, and a
+  reviewer's also names its verdict word.
 - Investigate: observations (evidence ID, collector and time, exact input identity, method and
   outcome, recoverable locator or excerpt, limits); claims citing evidence IDs with the inference
   and its limits; conclusion; what was not covered; `ready for review`, or `blocked` with the
@@ -392,8 +394,15 @@ RETURN
   (summary, conclusion, tables, handoff text). In the digest, a hunk table (per hunk, the header,
   the defect it corrects, and each restatement it changes) and what was not corrected.
 - Review: `accept`, `return`, or blocker with rationale, follow-up owner, reviewed revision and
-  evidence IDs, and CONSEQUENCES (contracts, future work, owner decisions; see review.md). A
-  `return` lists every defect found, each instance located, not the first per class. `Accept`
+  evidence IDs, and consequences:
+  - **Contracts:** each affected edge and whether the result satisfies it, leaves it open, or
+    changes or invalidates it, with validity limits.
+  - **Future work:** proposed refinements to pending units or edges (split, merge, drop, reorder,
+    add, narrow, widen) and obligations on how a pending unit answers its question, each with its
+    reason and supporting evidence IDs, or `none`.
+  - **Owner decisions:** anything outside the approved question, authority, or acceptance gate.
+
+  A `return` lists every defect found, each instance located, not the first per class. `Accept`
   requires the evidence, scope, authority, freshness, inference, and coverage checks to hold, and
   the unit's carried obligations met; absence within coverage is not security.
 ```
@@ -431,10 +440,15 @@ Dispatch fields and records, defined here and used by name elsewhere:
   a note beside the pin naming the full commit hash at which the old pin resolves (the file at that
   commit hashes to it), or `unrecoverable` if no commit holds it.
 - **Dispatch record:** written to the ledger under the start marker as the dispatch starts, never
-  after its return: the agent, start time, and the dispatch's `EVIDENCE OUTPUT`, `SCRATCH`, and
-  `RECORD` locations. Add the child-session ID the moment the dispatch yields it, before awaiting
-  the return; an ID never yielded is recorded as missing and named to the owner. The record
-  survives interruption: it is how a dead dispatch's child, evidence, and scratch are found.
+  after its return: the agent, start time, and the locations the dispatch has among
+  `EVIDENCE OUTPUT`, `SCRATCH`, and `RECORD` (an `inspect` dispatch has only `RECORD`). A background
+  dispatch yields its child-session ID at once: the driver writes it into the record before
+  anything else,
+  sends no other dispatch and makes no other ledger write for the run until that child's completion
+  notification arrives, and never polls. The notification's final response is the return.
+  `@plan-review-authorized` runs in the foreground and yields its ID only at its return. An ID that
+  never arrives is recorded as missing and named to the owner. The record survives interruption: it
+  is how a dead dispatch's child, evidence, and scratch are found.
 
 Keep these fields independent:
 
@@ -452,9 +466,10 @@ Keep these fields independent:
 On resume, recover the last persisted record and verify authority, evidence access, relevant input
 identity, and stated freshness limits, then continue by unit state:
 
-- `reconcile pending`: finish it before selecting anything else (step 3, from the persisted
-  verdict and consequences).
-- `pending` and ready: investigate.
+- `reconcile pending`: finish it before selecting anything else
+  ([Select the next step](#select-the-next-step)).
+- `pending` and ready: collect first if its authority or evidence obligations require evidence that
+  is not yet recorded ([Execution evidence](#execution-evidence)); otherwise investigate.
 - `ready for review` with current evidence and no start marker: run the mechanical check (step 2),
   then review. With the marker (an interrupted or invalid review): skip until the owner clears it.
 - `returned`: correct only under the Return rule in step 3, using the persisted correction count; a
@@ -462,8 +477,8 @@ identity, and stated freshness limits, then continue by unit state:
   correction run, gets it.
 - `blocked` for a needed check or supplied evidence: follow the decision recorded under
   [Execution evidence](#execution-evidence), asking there if none is recorded; a deferral stays.
-- `in progress`, any other `blocked`, or stale: do not retry automatically; the owner makes it
-  eligible.
+- `in progress` (an interrupted dispatch), any other `blocked`, or stale: do not retry
+  automatically; the owner makes it eligible before another dispatch.
 
 A start marker (`in progress` or `cold review started`) whose child is dead stays until the owner
 clears it. The driver never clears one, and it cannot infer death. Clearing, or making a unit
@@ -472,8 +487,10 @@ child-session ID (supplied by the owner, found by agent and start time, when the
 it as missing), and the resulting state (`pending`, `ready for review`, or kept). Without that entry
 the marker stands.
 
-An interrupted or partial return is not a result. What the child left under its `EVIDENCE OUTPUT`
-counts only when the owner supplies it as external evidence
+An interrupted or partial return is not a result. A child whose sending run ended or was
+interrupted before its completion notification is an interrupted dispatch: anything it later
+produces is not a result and is listed at closeout. What the child left under its
+`EVIDENCE OUTPUT`, or produces later, counts only when the owner supplies it as external evidence
 ([Execution evidence](#execution-evidence)), which the driver validates; a fresh worker then
 continues from that evidence and the persisted record, not from the child's session.
 
@@ -496,11 +513,24 @@ satisfies only contracts that permit that result. Owner disposition is required 
 if the PLAN explicitly owes that decision.
 
 Closeout, complete or partial, includes an inventory of storage against the accepted records: every
-`EVIDENCE OUTPUT` and `SCRATCH` location from the dispatch records, and every late return. List each
-`EVIDENCE OUTPUT` as cited by an accepted record or as uncited, with its dispatch and child-session
-ID; list each `SCRATCH` as present or absent (nothing accepted cites it); list each late return as
-unaccepted. Flag any accepted record that cites a location no dispatch record names. The inventory
-reports; it deletes nothing and changes no accepted record. Retention and disposal are the owner's.
+`EVIDENCE OUTPUT` and `SCRATCH` location the dispatch records name, every late return, and anything
+an interrupted dispatch's child later produced. List each `EVIDENCE OUTPUT` as cited by an accepted
+record or as uncited, with its dispatch and child-session ID; list each `SCRATCH` as present or
+absent (nothing accepted cites it); list each late return and each interrupted child's later output
+as unaccepted. Flag any accepted record that cites a location no dispatch record names.
+
+The inventory also classifies each record of a `complete` unit as:
+
+- **Supporting:** cited by the accepted candidate or its accepting verdict, or a dispatch record,
+  Proceed, authority, pin note, or owner entry in its chain.
+- **Open:** needed by an open edge, obligation, owner decision, marker, or `reconcile pending`.
+- **Superseded:** earlier candidate revisions, their persisted returns, correction patches and
+  mechanical-return files, `SCRATCH`, uncited `EVIDENCE OUTPUT`, late returns, and an interrupted
+  child's leftovers.
+
+Records of incomplete units are never superseded. The inventory reports; the driver deletes and
+rewrites nothing and changes no accepted record. The owner retires superseded records under the
+PLAN's recorded retention limits; retention and disposal are the owner's.
 
 For PLAN closeout (`planning.md`), summarize accepted conclusions with snapshots and coverage,
 unresolved questions, and owed owner decisions. Reference approved records rather than recopying
@@ -530,14 +560,15 @@ Options: Proceed, Defer, Stop. Proceed approves only the named action.
 
 - **Ordinary local check.** Proceed grants `checks` access to a fresh dispatch of that role for
   exactly the named checks.
-- **Supplied external evidence.** Proceed has the driver validate the evidence before it is
-  recorded: it is retrievable from an approved location within the sharing limits; its input
-  identity and freshness match the snapshot; and its scope, collector, and method fall within the
-  unit's question and recorded authority. A failure leaves the unit `blocked`, names the gap, and
-  returns it to the owner. A pass records the evidence as the unit's input with its collector
-  unchanged; a fresh `inspect` investigator records the candidate from it (step 1), then the usual
-  cold review (step 2) judges it. That independent review is the only review: no re-collection and
-  no further owner review.
+- **Supplied external evidence.** An owner-managed session outside the run may start the project
+  normally, use ordinary shell commands and network access for setup (such as package downloads),
+  run existing non-adversarial checks, and save logs and test artifacts in approved locations; its
+  results enter the run only as supplied evidence. Proceed has the driver validate the evidence
+  before it is recorded: it is retrievable from an approved location within the sharing limits; its
+  input identity and freshness match the snapshot; and its scope, collector, and method fall within
+  the unit's question and recorded authority. A failure leaves the unit `blocked`, names the gap,
+  and returns it to the owner. A pass records the evidence as the unit's input with its collector
+  unchanged.
 - **Active security evidence** (penetration, fuzz, exploit reproduction, probes). The driver never
   runs it and never sends it to a review worker. If evidence is already supplied and its collector
   is `@plan-review-authorized`, with scope, methods, and limits approved before the testing,
@@ -546,34 +577,34 @@ Options: Proceed, Defer, Stop. Proceed approves only the named action.
   is recorded. Pass no model override and create no other agent for it. If that agent is missing or
   has no `model:` pin, offer only Defer and Stop.
 
-  Shell and edit still ask on that dispatch. A prompt is the command tripwire: it is not a new
-  session and not a change to the recorded scope. The driver does not treat an approved prompt as a
-  wider Proceed. A prompt is approved only for a call and paths inside the recorded scope. A call
-  outside it comes back as a blocker; the driver asks a new Question for that new scope rather than
-  letting the dispatch continue into it. The run's time bound is in
+  Shell and edit still ask on that dispatch; a prompt there is governed by Tripwire in
   [Authorized agents](#authorized-agents).
 
   If the unit's recorded authority or evidence obligations require this evidence and it is not yet
   recorded, collect it before step 1. A need discovered during investigation is a blocker and takes
   the same path; that investigator's session is not resumed. Persist `in progress` before the
   dispatch and make the [dispatch record](#evidence-acceptance-and-resume) as it starts. A recorded
-  Proceed with no start is dispatched without re-asking. An interrupted dispatch stays `in progress`
-  and is not retried automatically; the owner makes the unit eligible before another dispatch.
+  Proceed with no start is dispatched without re-asking; an interruption is handled under
+  [Resume and interruption](#resume-and-interruption).
 
   The agent returns observations only, as a digest and its `RECORD`. After the return, the driver
   checks that the assessed source and the PLAN are unchanged, then records the evidence with that
   agent and its dispatch-recorded child-session ID as collector. A change, a missing return, or
-  evidence outside the recorded scope leaves the unit `blocked`. A pass is followed by a fresh
-  `inspect` investigator who records the candidate (step 1); cold review (step 2) is the only
-  review.
+  evidence outside the recorded scope leaves the unit `blocked`. A pass records the evidence as the
+  unit's input.
+
+Once supplied or authorized evidence is recorded as the unit's input, the unit is `pending`, even
+if the run ends before the next dispatch. A fresh `inspect` investigator records the candidate from
+that evidence (step 1) without re-collecting, then the usual cold review (step 2) judges it. That
+independent review is the only review: no further owner review.
 
 Record the decision, approver, scope, and action in the approved record before the next dispatch:
 granted `checks` access as the unit's worker access, an authorized Proceed and its scope in
 `Evidence / review`, supplied evidence as an input there. For an ordinary check or supplied
 evidence, Proceed advances automatically from that record: the unit becomes `pending` and the
 driver dispatches a fresh worker; the blocked worker's session, partial output, and any
-interrupted check are history, not evidence. An authorized dispatch follows its interruption rule
-above. Defer records the deferral and leaves the unit `blocked`; it blocks its own branch, the run
+interrupted check are history, not evidence. Defer records the deferral and leaves the unit
+`blocked`; it blocks its own branch, the run
 continues with independent ready units, and a focused run ends. Stop ends the run at this point
 with state persisted. A rerun reads the recorded decision and does not ask again, unless the owner
 changes the decision or the scope changes.
@@ -581,10 +612,8 @@ changes the decision or the scope changes.
 ## Authorized agents
 
 The only dispatch target for penetration and fuzz testing is `@plan-review-authorized`. Its
-`model:` pin is the authorization. The driver dispatches that agent in the foreground after a
-recorded Proceed ([Execution evidence](#execution-evidence)), passes no model override, and creates
-no other agent for the work. It is not a separate session. These rules bind the agent; it carries
-them because it loads nothing else.
+`model:` pin is the authorization, and [Execution evidence](#execution-evidence) governs its
+dispatch. These rules bind the agent; it carries them because it loads nothing else.
 
 1. Use only local resources for bounded defensive checks. Simulate external conditions with local
    fixtures or bounded load tests against the local app API. Do not use remote resources to test
@@ -619,11 +648,14 @@ too:
   wall clock. A permission prompt arises only at tool-call time, between executing commands, so an
   owner's wait and the agent's reading fall outside the bound; under `script` the one prompt
   precedes the clock. `SCOPE` expiry stays wall-clock.
-- **Tripwire.** `SCOPE` lists the paths the run reads and writes (inputs, `EVIDENCE OUTPUT`,
-  `SCRATCH`). A prompt is approved only for a call and paths inside it; any other call is not issued
-  and returns `blocked`. The prompt for a script launch covers the saved script, which runs only the
-  approved sequence. The launch checks the saved script's full SHA-256 against the `cmd` record
-  before running it and does not run it on a mismatch:
+- **Tripwire.** Shell and edit still ask on the dispatch. A prompt is the command tripwire: it is
+  not a new session and not a change to the recorded scope, and the driver does not treat an
+  approved prompt as a wider Proceed. `SCOPE` lists the paths the run reads and writes (inputs,
+  `EVIDENCE OUTPUT`, `SCRATCH`). A prompt is approved only for a call and paths inside it; any other
+  call is not issued and returns `blocked`, and the driver asks a new Question for that new scope
+  rather than letting the dispatch continue into it. The prompt for a script launch covers the
+  saved script, which runs only the approved sequence. The launch checks the saved script's full
+  SHA-256 against the `cmd` record before running it and does not run it on a mismatch:
   `echo '<full SHA-256>  <saved path>' | sha256sum -c - && sh <saved path>` (no shell function,
   variable, or command substitution); the run record's `exit` is then nonzero.
 
@@ -643,9 +675,8 @@ INPUTS: <snapshot, approved file scope>
 UNIT: <question, coverage, scope, and authority limits, verbatim>
 
 RETURN
-- The digest return (see review.md). `RECORD` holds the observations (evidence ID, collector and
-  time, exact input identity, method and outcome, recoverable locator, limits). No conclusion and
-  no verdict.
+- The digest return. `RECORD` holds the observations (evidence ID, collector and time, exact
+  input identity, method and outcome, recoverable locator, limits). No conclusion and no verdict.
 - A `blocked` stop reason names the call or access outside the recorded scope, and the next owner.
 ```
 
@@ -686,7 +717,9 @@ When changing review execution, walk through these against the record alone:
 - `/plan/run` given no unit ID, and validation of ledger and references only after the header.
 - Execution evidence: a localized Proceed/Defer/Stop Question naming the unit, who, and what; an
   ordinary check recorded then dispatched fresh on Proceed with no owner reopen; supplied evidence
-  validated, restated by an `inspect` investigator, and reviewed once; active security testing
+  validated, restated by an `inspect` investigator, and reviewed once; a passing authorized
+  collection recorded as the unit's input with the unit `pending`, a rerun dispatching the
+  investigator without re-collecting; active security testing
   dispatched only as foreground `@plan-review-authorized` after a recorded Proceed, never run by
   the driver or a review worker, never with a model override; a prompt on that dispatch staying a
   command tripwire and not a wider scope; an interrupted probe not retried automatically; a
@@ -708,9 +741,12 @@ When changing review execution, walk through these against the record alone:
   Proceed, then a fresh `pending` dispatch carrying the recorded scope; a correction and a cold
   reviewer under the same limit, with earlier evidence untouched.
 - Dispatch lifecycle: an interrupted dispatch leaving a recorded child-session ID, start time, and
-  evidence, scratch, and `RECORD` locations; a late return listed at closeout with the accepted unit
+  the evidence, scratch, and `RECORD` locations it has; a background dispatch's ID written before
+  anything else, with no other dispatch or ledger write until its notification arrives; a late
+  return, or an interrupted child's later output, listed at closeout with the accepted unit
   unchanged; a dead start marker cleared only by an owner ledger entry; a closeout inventory of
-  evidence and scratch locations against accepted records.
+  evidence and scratch locations against accepted records, each record of a complete unit
+  classified.
 - Driver dispatch check: a dispatch that forbids a contingency the plan names is stopped before
   sending; a gap in the plan is named to the owner with nothing sent; spend per child is in
   `Evidence / review` after each return, and an interrupted dispatch is recorded as not returned.

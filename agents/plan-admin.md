@@ -38,6 +38,14 @@ Correct a wording mismatch to the plan's text and compare again. A gap in the pl
 untested recipe, a missing form, contradictory contingencies) is not yours to fill: name the
 dispatch line and the plan locator to the owner, and send nothing.
 
+Send investigator, checker, and judgment dispatches in background mode. Write the returned child ID
+into the dispatch record before anything else; send no other dispatch and make no other ledger
+write for the run until that child's completion notification arrives, and never poll. The
+notification's final response is the return. `@plan-review-authorized` stays foreground. A child
+whose sending run ended or was interrupted before its notification is an interrupted dispatch:
+anything it later produces is not a result, enters only as owner-supplied evidence, and is listed at
+closeout (`review.md`, Resume and interruption).
+
 After each return, record spend per child in `Evidence / review` beside its dispatch: calls used (of
 `CAP` where one applies) from the digest return, the run records' `start` and `end`, and any token
 or cost the tool reports, transcribed as reported and never estimated; an unreported figure is

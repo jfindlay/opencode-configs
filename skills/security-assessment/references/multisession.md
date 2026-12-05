@@ -1,6 +1,6 @@
 # Multisession handoff
 
-Loaded only when drafting or running a review unit in a multisession campaign, or when an
+Loaded only when drafting a review unit in a multisession campaign, or when an
 assessment needs gated `authorized` collection. A standalone one-sitting assessment never needs
 this file. The assessment report supplies candidate content for an investigator; it is never a
 second ledger, audit trail, or separate record.
@@ -26,6 +26,10 @@ Each report element lands in an existing slot of the review plan or the review r
 
 ## Rules
 
+- For defensive inspection and evidence review, write the selected methods' decision criteria in
+  `Unit detail`: the oracle and whether the owner confirmed it, evidence requirements and limits,
+  and any relevant safe regression criterion, inference across observations, or coverage gap. The
+  dispatch carries these in `UNIT`; workers do not load this skill, so bare card slugs are not enough.
 - Report content as the investigator's candidate; never author a second ledger or audit trail.
 - This skill never sets Work, Next, or Owner disposition; the review workflow does.
 - Containment, run-record, dispatch, and ledger rules are cited by section name only

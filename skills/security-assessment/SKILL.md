@@ -1,6 +1,6 @@
 ---
 name: security-assessment
-description: Security assessment methodology over system surfaces, assessment modes, and standards anchors. Load when assessing the security of a system, design, change, or evidence; selecting assessment methods; or drafting or running a security review unit. T1/T2 agents only.
+description: Security assessment methodology over system surfaces, assessment modes, and standards anchors. Load when assessing the security of a system, design, change, or evidence; selecting assessment methods; or drafting a security review unit. T1/T2 agents only.
 ---
 
 # Security assessment
@@ -68,7 +68,7 @@ limits, or reports the gap and hands off through `references/multisession.md`.
 | `standards.md` | slug-keyed crosswalk to external frameworks and taxonomies | citing a standard |
 | `active-testing.md` | active probing and input-generation depth | active selection |
 | `operational-evidence.md` | live-evidence and control-ownership depth | operational selection |
-| `multisession.md` | report-to-review-workflow mapping | review unit or `authorized` need |
+| `multisession.md` | report-to-review-workflow mapping | drafting a review unit or `authorized` need |
 
 ## Required loading by path
 
@@ -78,8 +78,8 @@ limits, or reports the gap and hands off through `references/multisession.md`.
   `authorized`): `active-testing.md`.
 - **Operational selection** (`observability-recovery`, `control-ownership`,
   `operational-verification`): `operational-evidence.md`.
-- **Multisession review unit, or an `authorized` method needed:** `multisession.md`, which routes to
-  the `multisession` skill's review reference.
+- **Drafting a multisession review unit, or an `authorized` method needed:** `multisession.md`,
+  which routes to the `multisession` skill's review reference.
 - **Mechanical agents (T3/T4)** load nothing from this skill.
 
 ## Validate skill changes

@@ -20,7 +20,6 @@ for it first.
 
 ## Procedure
 
-Load the `multisession` skill, `references/plan-format.md`, and `references/review.md`. Follow the
-entry checks, run preflight, and the focused-run route in the Transition section, and ask the
-owner only the localized questions in Execution evidence. Compare each dispatch with the approved
-plan before sending and record spend per child, as `@plan-admin` defines. Make no commit.
+Load the `multisession` skill and follow its PLAN-kind routing, then the focused-run route in
+`review.md`. Compare each dispatch with the approved plan before sending and record spend per
+child, as `@plan-admin` defines. Make no commit.

@@ -32,7 +32,7 @@ ROADMAP (optional) ──shard──► PLAN ──/plan/run by kind──► PL
 |---|---|---|
 | `planning.md` | graph, horizons, authoring, code sizing and F/C selection, closeout | construction, sharding, closeout |
 | `plan-format.md` | ROADMAP/PLAN shapes, statuses, markers, ledger schema, juncture vocabulary | constructing, sharding, executing |
-| `execution.md` | PLAN-kind routing, code loop, dispatch templates, and exit report | `/plan/run` or direct `@plan-admin` |
+| `execution.md` | code loop, dispatch templates, and exit report | code execution |
 | `paired-units.md` | F/C stages, capsule, checkpoint validation and recovery, stage prompts, defect routing | a row marked `(F/C)` is selected for inclusion or execution; before refusing a dirty tree that may hold a recorded checkpoint |
 | `verification.md` | declared gate cadence, evidence records, identity, reuse, freshness, outcomes | preflight finds an explicit cadence declaration; an enclosing dispatch supplies one |
 | `review.md` | private review setup, the transition loop, evidence, independent review, worker dispatch, and handoffs | drafting or running a review campaign |
@@ -42,14 +42,30 @@ ROADMAP (optional) ──shard──► PLAN ──/plan/run by kind──► PL
 `rationale.md` is optional and grants no execution authority; every rule it explains is stated in
 the resource that owns it.
 
+## Route a PLAN before loading execution references
+
+For `/plan/run` or direct `@plan-admin` use the first path-like argument, defaulting to
+`docs/PLAN.md`. Ask which if several plans exist and no path was named. Remaining arguments are
+code-only run flags. `/plan/review` instead requires an explicit path, with unit ID and stage hint
+as defined in `review.md`.
+
+For a private or known review record, confirm the path and session are approved before opening it.
+Read only the PLAN header to determine the kind (`plan-format.md`) before loading the execution
+reference, reading evidence, discovering verification commands, writing, or dispatching.
+
+- **Review:** reject code-only flags. Load `review.md`; use its focused route for `/plan/review`.
+- **Code:** refuse `/plan/review`. Load `execution.md` for the code route. An unmarked PLAN is
+  eligible only if it meets the code preconditions.
+- **Other:** refuse unknown or conflicting declarations. For `# Project assessment (manual)`, use
+  the migration guidance in `review.md` before running.
+
 ## Required loading by path
 
 - **Construction and sharding:** `planning.md`, `plan-format.md`; add `review.md` for review,
   or `artifact-hygiene.md` for code sharding and `paired-units.md` when an F/C row is selected.
-- **Code execution:** this skill, `execution.md`, `plan-format.md`, `artifact-hygiene.md` before the
-  first dispatch. No declared cadence means `verification.md` is not loaded and no evidence-reuse
-  exception exists.
-- **Review execution:** `plan-format.md`, `review.md`.
+- **Execution:** load `plan-format.md`, then route by the header above. For code, also load
+  `artifact-hygiene.md` before the first dispatch. No declared cadence means `verification.md` is
+  not loaded and no evidence-reuse exception exists.
 - **Closeout:** `planning.md`, `plan-format.md`; add `review.md` for review.
 - **Standalone annealing:** `artifact-hygiene.md`; add `verification.md` only when the enclosing
   dispatch supplies a declared cadence.

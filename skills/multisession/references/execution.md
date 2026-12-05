@@ -1,22 +1,6 @@
 # Execution: running a sharded PLAN
 
-## Bind and route the PLAN
-
-Use the first path-like argument as the PLAN; default to `docs/PLAN.md`. Ask which if several
-sharded plans exist and no path was named. The remaining arguments are code-only run flags, except
-for `/plan/review`, whose unit ID and stage hint `review.md` owns. For a private or known review
-record, confirm the path and session are approved before reading. Determine the campaign kind from
-the PLAN header (`plan-format.md`) before reading evidence, discovering verification commands,
-writing, or dispatching.
-
-- **Review:** reject code-only flags. Load `review.md` and follow its transition loop (a focused
-  run under `/plan/review`) instead of the code loop below. `/plan/review` on a code PLAN is
-  refused.
-- **Code:** follow the code loop below. Read `artifact-hygiene.md` before the first dispatch; load
-  `paired-units.md` and `verification.md` only on the triggers named below. An unmarked PLAN must
-  meet the code preconditions.
-- **Other:** refuse unknown or conflicting declarations. For `# Project assessment (manual)`, use
-  the migration guidance in `review.md` before running.
+This reference is for code delivery. Route the PLAN first as directed by the `multisession` skill.
 
 ## Roles and invariants
 
@@ -43,7 +27,7 @@ writing, or dispatching.
 
 ## Preflight (once, before the loop)
 
-1. **Bind PLAN.** Complete kind routing above. Proceed below only on the code route.
+1. **Bind PLAN.** Proceed only once the PLAN is routed to code delivery.
 2. **Bind VERIFY.** Discover; do not assume `make`. Check in order: `Makefile` `test`/`typecheck`
    targets; `tox.ini` / `pyproject.toml [tool.tox]` (the project's analyze invocation, e.g.
    `~/.local/bin/tox -m analyze`, which subsumes tests, types, lint, coverage); `package.json`

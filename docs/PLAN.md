@@ -446,7 +446,7 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 |---|---|---|---|---|
 | 1 | Design the skill basis schema and author the entry point | done | 9b11bd9 | A-BASIS |
 | 2 | Author the ten-surface orthonormal basis | done | 80bdb3a | |
-| 3 | Author the seven-mode technique basis, freestyle rules, and stacking | pending | | |
+| 3 | Author the seven-mode technique basis, freestyle rules, and stacking | done | c3efeb6 | |
 | 4 | Author the external standards and taxonomy crosswalk | pending | | |
 | 5 | Author the active-testing and input-generation specialist guide | pending | | |
 | 6 | Author the operational and live-evidence specialist guide | pending | | |

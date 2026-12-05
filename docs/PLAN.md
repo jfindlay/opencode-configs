@@ -454,6 +454,17 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 | 8 ◆ | Validate the skill with four walkthroughs and wire discovery in AGENTS.md | done | 2bb1130 | |
 | 9 | Anneal cleanup (skippable) | pending | | |
 
+Boundary note (row 8 ◆):
+- Juncture fork: still-on-intent (self-cleared; design intent preserved).
+- Anneal gate: clean; canonical seed / denylist grep over durable files yielded zero hits; zero leaks in durable files.
+- Planning-reference review: clean across all 8 changed durable files (SKILL.md, surfaces.md, modes.md, standards.md, active-testing.md, operational-evidence.md, multisession.md, AGENTS.md).
+- Walkthrough traces (all 4 synthetic ROADMAP scenarios verified against written text):
+  1. Pruning and omission: report with no findings that omits out-of-hours incident responder reports the unknown, concrete evidence needed, and owning role vendor-neutrally.
+  2. Non-interference across surfaces: authorization role change (architecture-logic / backend-api) loads no specialist; recovery commitment (observability-recovery / operational-verification) loads operational-evidence.md; adding recovery adds zero steps/loads to authorization review.
+  3. Active method, freestyle, and fix-review: declared oracle before probing, minimal non-exploit MRE with stop-once-sufficient, deterministic regression check, active freestyle declared inline, authorized collection mapped to @plan-review-authorized, fix review bound to original claim and checked revision.
+  4. Cross-surface stacking: two weak observations across backend-api and runtime-isolation compose under finding-stacking; established with end-to-end demonstration or ruled out with broken link and stated limits.
+- Items for session 9 anneal: trim redundant rules in multisession.md, tune conclusion wording in operational-evidence.md, remove numeric containment reference in active-testing.md, and complete 100-column line-length pass.
+
 ## Action-frame digest
 
 ### 1 (inflection) — 2026-12-05

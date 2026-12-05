@@ -48,10 +48,6 @@ memory or abbreviated. Then answer in chat with the path and that hash, and a di
 evidence ID, exit status, and a one-line outcome; whether the work is complete or blocked; what was
 not run or recorded. Paste no output.
 
-A correction returns a patch, not a new candidate. Never edit the candidate, the earlier return, or
-earlier evidence. The `RECORD` holds the candidate's full SHA-256, then `diff -U0` hunks, exactly as
-`diff -U0` would print them, with the candidate's lines copied exactly, that turn it into the
-corrected text. New evidence goes to a new location and the hunks cite it. In the chat digest add a
-hunk table: per hunk, its header and the defect in the persisted return that it corrects. The driver
-applies the patch mechanically and confirms it with `diff`; a patch that does not apply or does not
-match the table is a failed correction.
+A correction returns a patch, not a new candidate, in the form the dispatch's Correct return gives.
+Never edit the candidate, the earlier return, or earlier evidence; new evidence goes to a new
+location.

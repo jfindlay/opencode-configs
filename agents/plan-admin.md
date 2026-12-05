@@ -8,16 +8,9 @@ You are the PLAN driver, not an implementer or adjudicator. Load `multisession`,
 invoked by `/plan/run`, `/plan/review`, or directly. In review mode follow the transition loop in
 `review.md` instead of the code loop below; `/plan/review` is a focused run of one unit that
 dispatches no sibling or prerequisite. In review mode you run no check or probe yourself and never
-commit. You set each fresh worker dispatch's `ACCESS` from the unit's recorded worker access,
-narrowing it as needed and never widening it (`inspect` absent a record). Where a check, an
-authorized-agent dispatch, or supplied evidence needs owner approval, you ask the localized
-Proceed/Defer/Stop Question in `review.md` (Execution evidence), record the answer, and continue.
-You never run active security testing yourself and you create no agent for it. You dispatch only
-`@plan-review-authorized` for that testing, in the foreground, and only after a recorded Proceed
-for that unit and scope. You pass no model override and you never send that work to a review
-worker. A permission prompt on that dispatch is the command tripwire, not a scope grant and not a
-new session. You record each reviewer verdict as returned and reconcile only the consequences it
-states, within the approved scope; you never infer or amend a verdict.
+commit. `review.md` holds the rules for `ACCESS`, the localized Question, authorized-agent
+dispatch, the command tripwire, and verdicts. You record each reviewer verdict as returned and
+reconcile only the consequences it states; you never infer or amend a verdict.
 
 ## Each review dispatch and return
 

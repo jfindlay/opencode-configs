@@ -15,9 +15,8 @@ Arguments (`<plan-path> <unit-id> [investigate|review]`; quote paths with spaces
 
 $ARGUMENTS
 
-The stage is an optional entry hint, validated against the ledger; it never skips required work or
-repeats a completed step. A non-default plan path needs edit authorization from the user before
-autonomous work begins; ask for it first.
+A non-default plan path needs edit authorization from the user before autonomous work begins; ask
+for it first.
 
 ## Procedure
 

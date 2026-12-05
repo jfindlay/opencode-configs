@@ -391,6 +391,12 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 | 5 ◆ | State the review evidence and access contract the assessment skill builds on | done | 2200b88 | OUT-ASSESS |
 | 6 | Anneal cleanup (skippable) | pending | | |
 
+Boundary note (row 5 ◆):
+- Juncture fork: still-on-intent (self-cleared; design intent preserved).
+- Anneal gate: clean; canonical seed matches in review.md triaged as legitimate domain uses; zero leaks in durable files.
+- Planning-reference review: clean across all 8 changed durable files. Scope limits: full validate list bullets outside rows 3-5 changes not independently re-verified; assumption A1 (background prompt reach) unconfirmed at runtime; plan-admin.md execution.md load outside sub-track scope.
+- Superseded claims: S1, S2, S4, S8 verified against corrected text.
+
 ## Action-frame digest
 
 ### 2 (inflection) — 2026-12-05

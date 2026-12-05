@@ -388,7 +388,7 @@ row touches `plugins/` or `lib/`. Cadence: none declared.
 | 2 | Restructure review guidance so the ordinary inspection path reads straight through | done | 89c9624 | W-PATH |
 | 3 | Simplify the ordinary inspection path's rules per the walkthrough findings | done | f9ebd43 | |
 | 4 | Narrow each review role's agent body and command to the decisions it makes | done | 37b70e5 | |
-| 5 ◆ | State the review evidence and access contract the assessment skill builds on | pending | | |
+| 5 ◆ | State the review evidence and access contract the assessment skill builds on | done | 2200b88 | OUT-ASSESS |
 | 6 | Anneal cleanup (skippable) | pending | | |
 
 ## Action-frame digest

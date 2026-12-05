@@ -123,26 +123,6 @@ session is launched by hand. Both resume from the ledger alone, which is also ho
   `reconcile pending` checkpoint, and at the advance step reports the units now ready instead of
   dispatching them. A `complete` unit is reported, not redone.
 
-The stage is an optional entry hint, never an instruction. The driver derives the unit's next step
-from the ledger (see [Evidence, acceptance, and resume](#evidence-acceptance-and-resume)), after
-finishing any `reconcile pending` checkpoint, and the hint must name it: `investigate` for a
-`pending` unit, or for a `returned` one under the Return rule (a correction); `review` for `ready
-for review` with current evidence and no start marker. A conflicting hint stops before any
-dispatch, naming the derived step. A hint never skips required work or repeats a completed step;
-the run continues through the later steps either way. If reconciling a verdict cannot be completed
-(no edit permission for that change, failed validation, or an owner hold), the driver persists the
-reviewer's consequences verbatim in a digest entry and marks `Next` as `reconcile pending
-(revision n)`; the next run on either route finishes that reconciliation before it advances.
-
-**Ready.** A `pending` unit is ready only when every consumed edge is `satisfied` and current, with
-accepted evidence or its required decision. A candidate satisfies nothing. Independent units are
-never ordered artificially; a blocked or deferred unit blocks only the units that consume its edges.
-
-**Edge states.** Record each edge as `open`, `satisfied` (unit, record revision, evidence IDs), or
-`stale`. Acceptance satisfies an edge only if the edge's required result permits the accepted
-conclusion; an accepted inconclusive unit satisfies only edges that permit it. A refined edge
-returns to `open` with its new definition.
-
 ### Entry checks
 
 Before reading beyond the PLAN header, on either route: confirm the session and path are approved
@@ -157,6 +137,52 @@ owner's approval or this workflow.
 Update only approved review records under existing agent permissions, with one writer per PLAN. If
 edits aren't permitted, return the proposed entry to the owner in the authorized session and say it
 hasn't been recorded.
+
+### Run preflight
+
+Then read the PLAN and:
+
+1. The PLAN, approved inputs, and evidence must be readable inside the current workspace. Bind a
+   fixed input snapshot and approved file scope; stop if identity or freshness cannot be
+   established from approved records. Verify approval to share scoped evidence with the selected
+   workers and persist handoffs; use Question for any missing owner approval. Only `docs/PLAN.md`
+   has standing tool edit permission; another path may prompt.
+2. Validate the structure: unit IDs and ledger rows are unambiguous, every `Consumes` and contract
+   reference resolves, and the graph is acyclic. A unit may declare `Cold review: T1` for
+   cross-cutting judgment; otherwise use T2. T1 routing must be approved before dispatch like any
+   other worker access.
+3. Scope work by the approved question, inputs, methods, and evidence, not by whether a step
+   produces files. The driver runs no check itself; applying and diffing a correction patch (step
+   1) and the mechanical check (step 2) are mechanical work, not checks. A worker runs only the
+   checks its dispatch names under [Worker dispatch](#worker-dispatch), with no setup beyond them.
+   Outside the run, an owner-managed session may start the project normally, use ordinary shell
+   commands and network access for setup (such as package downloads), run existing non-adversarial
+   checks, and save logs and test artifacts in approved locations; its results enter the run only as
+   supplied evidence ([Execution evidence](#execution-evidence)). For access limits on security
+   testing, see [Authorized agents](#authorized-agents). Route source fixes through
+   [Code and owner handoffs](#code-and-owner-handoffs).
+
+### Select the next step
+
+The stage is an optional entry hint, never an instruction. The driver derives the unit's next step
+from the ledger (see [Resume and interruption](#resume-and-interruption)), after finishing any
+`reconcile pending` checkpoint, and the hint must name it: `investigate` for a `pending` unit, or
+for a `returned` one under the Return rule (a correction); `review` for `ready for review` with
+current evidence and no start marker. A conflicting hint stops before any dispatch, naming the
+derived step. A hint never skips required work or repeats a completed step; the run continues
+through the later steps either way. If reconciling a verdict cannot be completed (no edit
+permission for that change, failed validation, or an owner hold), the driver persists the
+reviewer's consequences verbatim in a digest entry and marks `Next` as `reconcile pending
+(revision n)`; the next run on either route finishes that reconciliation before it advances.
+
+**Ready.** A `pending` unit is ready only when every consumed edge is `satisfied` and current, with
+accepted evidence or its required decision. A candidate satisfies nothing. Independent units are
+never ordered artificially; a blocked or deferred unit blocks only the units that consume its edges.
+
+**Edge states.** Record each edge as `open`, `satisfied` (unit, record revision, evidence IDs), or
+`stale`. Acceptance satisfies an edge only if the edge's required result permits the accepted
+conclusion; an accepted inconclusive unit satisfies only edges that permit it. A refined edge
+returns to `open` with its new definition.
 
 ### 1. Investigate or correct
 
@@ -292,95 +318,6 @@ and the next action and owner for a blocker. When nothing can progress in a whol
 required handoffs. Otherwise report the partial boundary and the next action and owner for each
 blocker. Judgment beyond a unit's approved review question goes to the owner.
 
-## Run preflight
-
-Before either route reads beyond the header, complete the entry checks above. Then read the PLAN
-and:
-
-1. The PLAN, approved inputs, and evidence must be readable inside the current workspace. Bind a
-   fixed input snapshot and approved file scope; stop if identity or freshness cannot be
-   established from approved records. Verify approval to share scoped evidence with the selected
-   workers and persist handoffs; use Question for any missing owner approval. Only `docs/PLAN.md`
-   has standing tool edit permission; another path may prompt.
-2. Validate the structure: unit IDs and ledger rows are unambiguous, every `Consumes` and contract
-   reference resolves, and the graph is acyclic. A unit may declare `Cold review: T1` for
-   cross-cutting judgment; otherwise use T2. T1 routing must be approved before dispatch like any
-   other worker access.
-3. Scope work by the approved question, inputs, methods, and evidence, not by whether a step
-   produces files. The driver runs no check itself; applying and diffing a correction patch (step
-   1) and the mechanical check (step 2) are mechanical work, not checks. A worker runs only the
-   checks its dispatch names under [Worker dispatch](#worker-dispatch), with no setup beyond them.
-   Outside the run, an owner-managed session may start the project normally, use ordinary shell
-   commands and network access for setup (such as package downloads), run existing non-adversarial
-   checks, and save logs and test artifacts in approved locations; its results enter the run only as
-   supplied evidence ([Execution evidence](#execution-evidence)). For access limits on security
-   testing, see [Authorized agents](#authorized-agents). Route source fixes through
-   [Code and owner handoffs](#code-and-owner-handoffs).
-
-## Execution evidence
-
-A worker runs only the checks its dispatch names (see [Worker dispatch](#worker-dispatch)). Three
-needs arise in a run: a check that the unit's recorded worker access and authority do not cover (a
-ready unit, or a worker's blocker), evidence the owner supplies that was collected outside the
-run, and active security evidence that is not already supplied. The driver handles each with one
-localized Question before anything is dispatched, once for that unit and scope only; never in
-advance for the whole PLAN, and never as a separate session. Cite existing recorded authority
-instead of asking again. No answer or ambiguous authority is not approval.
-
-The Question names the unit, who (the role and worker, or the evidence's collector), and what (the
-exact action, snapshot and environment, limits, and required evidence with its output location).
-Options: Proceed, Defer, Stop. Proceed approves only the named action.
-
-- **Ordinary local check.** Proceed grants `checks` access to a fresh dispatch of that role for
-  exactly the named checks.
-- **Supplied external evidence.** Proceed has the driver validate the evidence before it is
-  recorded: it is retrievable from an approved location within the sharing limits; its input
-  identity and freshness match the snapshot; and its scope, collector, and method fall within the
-  unit's question and recorded authority. A failure leaves the unit `blocked`, names the gap, and
-  returns it to the owner. A pass records the evidence as the unit's input with its collector
-  unchanged; a fresh `inspect` investigator records the candidate from it (step 1), then the usual
-  cold review (step 2) judges it. That independent review is the only review: no re-collection and
-  no further owner review.
-- **Active security evidence** (penetration, fuzz, exploit reproduction, probes). The driver never
-  runs it and never sends it to a review worker. If evidence is already supplied and its collector
-  is `@plan-review-authorized`, with scope, methods, and limits approved before the testing,
-  validate it as supplied external evidence and do not re-collect. Otherwise Proceed dispatches
-  only `@plan-review-authorized`, in the foreground, for exactly the named scope, after that scope
-  is recorded. Pass no model override and create no other agent for it. If that agent is missing or
-  has no `model:` pin, offer only Defer and Stop.
-
-  Shell and edit still ask on that dispatch. A prompt is the command tripwire: it is not a new
-  session and not a change to the recorded scope. The driver does not treat an approved prompt as a
-  wider Proceed. A prompt is approved only for a call and paths inside the recorded scope. A call
-  outside it comes back as a blocker; the driver asks a new Question for that new scope rather than
-  letting the dispatch continue into it. The run's time bound is in
-  [Authorized agents](#authorized-agents).
-
-  If the unit's recorded authority or evidence obligations require this evidence and it is not yet
-  recorded, collect it before step 1. A need discovered during investigation is a blocker and takes
-  the same path; that investigator's session is not resumed. Persist `in progress` before the
-  dispatch and make the [dispatch record](#evidence-acceptance-and-resume) as it starts. A recorded
-  Proceed with no start is dispatched without re-asking. An interrupted dispatch stays `in progress`
-  and is not retried automatically; the owner makes the unit eligible before another dispatch.
-
-  The agent returns observations only, as a digest and its `RECORD`. After the return, the driver
-  checks that the assessed source and the PLAN are unchanged, then records the evidence with that
-  agent and its dispatch-recorded child-session ID as collector. A change, a missing return, or
-  evidence outside the recorded scope leaves the unit `blocked`. A pass is followed by a fresh
-  `inspect` investigator who records the candidate (step 1); cold review (step 2) is the only
-  review.
-
-Record the decision, approver, scope, and action in the approved record before the next dispatch:
-granted `checks` access as the unit's worker access, an authorized Proceed and its scope in
-`Evidence / review`, supplied evidence as an input there. For an ordinary check or supplied
-evidence, Proceed advances automatically from that record: the unit becomes `pending` and the
-driver dispatches a fresh worker; the blocked worker's session, partial output, and any
-interrupted check are history, not evidence. An authorized dispatch follows its interruption rule
-above. Defer records the deferral and leaves the unit `blocked`; it blocks its own branch, the run
-continues with independent ready units, and a focused run ends. Stop ends the run at this point
-with state persisted. A rerun reads the recorded decision and does not ask again, unless the owner
-changes the decision or the scope changes.
-
 ## Worker dispatch
 
 Dispatch `@plan-review-investigator` for investigation or correction, `@plan-review-checker` for
@@ -510,6 +447,8 @@ Keep these fields independent:
 - **Owner disposition:** initially `not decided`; then record the owner's decision, authority,
   rationale, and next obligation. Work completion implies neither risk acceptance nor remediation.
 
+## Resume and interruption
+
 On resume, recover the last persisted record and verify authority, evidence access, relevant input
 identity, and stated freshness limits, then continue by unit state:
 
@@ -547,6 +486,97 @@ If evidence is stale, missing, or unverifiable, retain the old result as histori
 it satisfied to `stale`, block affected handoffs, and name what needs recollection or re-review.
 Re-review any changed claim or snapshot before relying on it; do not silently replace evidence or
 carry acceptance forward.
+
+## Review closeout criteria
+
+A review PLAN is done when its required units are complete, its PLAN-level acceptance gate is met,
+and its required outgoing handoffs are satisfied. If a required result is missing or stale, mark
+the boundary partial, name what remains, and keep consumers blocked. An accepted inconclusive unit
+satisfies only contracts that permit that result. Owner disposition is required for completion only
+if the PLAN explicitly owes that decision.
+
+Closeout, complete or partial, includes an inventory of storage against the accepted records: every
+`EVIDENCE OUTPUT` and `SCRATCH` location from the dispatch records, and every late return. List each
+`EVIDENCE OUTPUT` as cited by an accepted record or as uncited, with its dispatch and child-session
+ID; list each `SCRATCH` as present or absent (nothing accepted cites it); list each late return as
+unaccepted. Flag any accepted record that cites a location no dispatch record names. The inventory
+reports; it deletes nothing and changes no accepted record. Retention and disposal are the owner's.
+
+For PLAN closeout (`planning.md`), summarize accepted conclusions with snapshots and coverage,
+unresolved questions, and owed owner decisions. Reference approved records rather than recopying
+private evidence. A ROADMAP may only receive material approved for its audience.
+
+## Code and owner handoffs
+
+Send adverse results to the owner, not to a fix loop. If remediation is separately authorized, use
+a follow-up code PLAN and its existing gates. Manually return the delivered revision and validation
+references to the private record, including across repositories. Check the original claim on that
+revision in a separate authorized defensive review before saying it was resolved. Keep assessment
+records out of shipped artifacts; state the actual property in code, tests, and documentation, not
+the review-unit ID or private evidence location.
+
+## Execution evidence
+
+Three needs arise in a run: a check that the unit's recorded worker access and authority do not
+cover (a ready unit, or a worker's blocker), evidence the owner supplies that was collected outside
+the run, and active security evidence that is not already supplied. The driver handles each with one
+localized Question before anything is dispatched, once for that unit and scope only; never in
+advance for the whole PLAN, and never as a separate session. Cite existing recorded authority
+instead of asking again. No answer or ambiguous authority is not approval.
+
+The Question names the unit, who (the role and worker, or the evidence's collector), and what (the
+exact action, snapshot and environment, limits, and required evidence with its output location).
+Options: Proceed, Defer, Stop. Proceed approves only the named action.
+
+- **Ordinary local check.** Proceed grants `checks` access to a fresh dispatch of that role for
+  exactly the named checks.
+- **Supplied external evidence.** Proceed has the driver validate the evidence before it is
+  recorded: it is retrievable from an approved location within the sharing limits; its input
+  identity and freshness match the snapshot; and its scope, collector, and method fall within the
+  unit's question and recorded authority. A failure leaves the unit `blocked`, names the gap, and
+  returns it to the owner. A pass records the evidence as the unit's input with its collector
+  unchanged; a fresh `inspect` investigator records the candidate from it (step 1), then the usual
+  cold review (step 2) judges it. That independent review is the only review: no re-collection and
+  no further owner review.
+- **Active security evidence** (penetration, fuzz, exploit reproduction, probes). The driver never
+  runs it and never sends it to a review worker. If evidence is already supplied and its collector
+  is `@plan-review-authorized`, with scope, methods, and limits approved before the testing,
+  validate it as supplied external evidence and do not re-collect. Otherwise Proceed dispatches
+  only `@plan-review-authorized`, in the foreground, for exactly the named scope, after that scope
+  is recorded. Pass no model override and create no other agent for it. If that agent is missing or
+  has no `model:` pin, offer only Defer and Stop.
+
+  Shell and edit still ask on that dispatch. A prompt is the command tripwire: it is not a new
+  session and not a change to the recorded scope. The driver does not treat an approved prompt as a
+  wider Proceed. A prompt is approved only for a call and paths inside the recorded scope. A call
+  outside it comes back as a blocker; the driver asks a new Question for that new scope rather than
+  letting the dispatch continue into it. The run's time bound is in
+  [Authorized agents](#authorized-agents).
+
+  If the unit's recorded authority or evidence obligations require this evidence and it is not yet
+  recorded, collect it before step 1. A need discovered during investigation is a blocker and takes
+  the same path; that investigator's session is not resumed. Persist `in progress` before the
+  dispatch and make the [dispatch record](#evidence-acceptance-and-resume) as it starts. A recorded
+  Proceed with no start is dispatched without re-asking. An interrupted dispatch stays `in progress`
+  and is not retried automatically; the owner makes the unit eligible before another dispatch.
+
+  The agent returns observations only, as a digest and its `RECORD`. After the return, the driver
+  checks that the assessed source and the PLAN are unchanged, then records the evidence with that
+  agent and its dispatch-recorded child-session ID as collector. A change, a missing return, or
+  evidence outside the recorded scope leaves the unit `blocked`. A pass is followed by a fresh
+  `inspect` investigator who records the candidate (step 1); cold review (step 2) is the only
+  review.
+
+Record the decision, approver, scope, and action in the approved record before the next dispatch:
+granted `checks` access as the unit's worker access, an authorized Proceed and its scope in
+`Evidence / review`, supplied evidence as an input there. For an ordinary check or supplied
+evidence, Proceed advances automatically from that record: the unit becomes `pending` and the
+driver dispatches a fresh worker; the blocked worker's session, partial output, and any
+interrupted check are history, not evidence. An authorized dispatch follows its interruption rule
+above. Defer records the deferral and leaves the unit `blocked`; it blocks its own branch, the run
+continues with independent ready units, and a focused run ends. Stop ends the run at this point
+with state persisted. A rerun reads the recorded decision and does not ask again, unless the owner
+changes the decision or the scope changes.
 
 ## Authorized agents
 
@@ -618,34 +648,6 @@ RETURN
   no verdict.
 - A `blocked` stop reason names the call or access outside the recorded scope, and the next owner.
 ```
-
-## Review closeout criteria
-
-A review PLAN is done when its required units are complete, its PLAN-level acceptance gate is met,
-and its required outgoing handoffs are satisfied. If a required result is missing or stale, mark
-the boundary partial, name what remains, and keep consumers blocked. An accepted inconclusive unit
-satisfies only contracts that permit that result. Owner disposition is required for completion only
-if the PLAN explicitly owes that decision.
-
-Closeout, complete or partial, includes an inventory of storage against the accepted records: every
-`EVIDENCE OUTPUT` and `SCRATCH` location from the dispatch records, and every late return. List each
-`EVIDENCE OUTPUT` as cited by an accepted record or as uncited, with its dispatch and child-session
-ID; list each `SCRATCH` as present or absent (nothing accepted cites it); list each late return as
-unaccepted. Flag any accepted record that cites a location no dispatch record names. The inventory
-reports; it deletes nothing and changes no accepted record. Retention and disposal are the owner's.
-
-For PLAN closeout (`planning.md`), summarize accepted conclusions with snapshots and coverage,
-unresolved questions, and owed owner decisions. Reference approved records rather than recopying
-private evidence. A ROADMAP may only receive material approved for its audience.
-
-## Code and owner handoffs
-
-Send adverse results to the owner, not to a fix loop. If remediation is separately authorized, use
-a follow-up code PLAN and its existing gates. Manually return the delivered revision and validation
-references to the private record, including across repositories. Check the original claim on that
-revision in a separate authorized defensive review before saying it was resolved. Keep assessment
-records out of shipped artifacts; state the actual property in code, tests, and documentation, not
-the review-unit ID or private evidence location.
 
 ## Validate workflow changes
 

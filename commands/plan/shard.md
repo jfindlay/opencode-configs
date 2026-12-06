@@ -20,4 +20,5 @@ Load the `multisession` skill and its sharding references. Follow the "Sharding"
 `review.md` instead of writing to the default path.
 
 Every write (ROADMAP reconciliation, PLAN, project `AGENTS.md` seed) sits behind the
-Question-tool confirmation described there. Sharding only: never execute a session or commit code.
+Question-tool confirmation described there, as does the final commit of those documents via
+`@committer`. Sharding only: never execute a session or commit code.

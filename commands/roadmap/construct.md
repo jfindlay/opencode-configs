@@ -24,6 +24,7 @@ procedure in `planning.md` with the intent seed above. For private review paths,
 route in `review.md` instead of writing to the default path.
 
 Construction only: never shard, execute, or commit code. Writes are limited to `docs/ROADMAP.md`
-(and, on approval, an `IDEAS.md`/NOTES capture), behind the Question-tool confirmation. Do not
+(and, on approval, an `IDEAS.md`/NOTES capture), behind the Question-tool confirmation; the final
+commit of the ROADMAP via `@committer` sits behind it too. Do not
 enumerate sessions inside sub-tracks, and do not mechanize the iterate loop or juncture transform;
 hold those as open questions for the `IDEAS.md` "Agent hierarchy" theme.

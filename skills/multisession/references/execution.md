@@ -41,11 +41,10 @@ This reference is for code delivery. Route the PLAN first as directed by the `mu
 4. **Structural preconditions** (refuse and stop on failure):
    1. Running from `@plan-admin`; else tell the user to switch.
    2. PLAN exists with `## Session list` and `## Cross-session contracts`. If any row is `(F/C)`,
-      PLAN also needs `## Completion handoffs` (add it empty and commit via `@committer` as
-      "Initialize PLAN completion handoffs" if absent).
+      PLAN also needs `## Completion handoffs` (add it empty if absent; step 5 commits it).
    3. PLAN has a `## Progress ledger` table; if absent, stop and tell the user to add it.
-   4. PLAN has `## Action-frame digest` (may be empty); if absent, add it empty and commit via
-      `@committer` as "Initialize PLAN digest".
+   4. PLAN has `## Action-frame digest` (may be empty); if absent, add it empty (step 5
+      commits it).
    5. **Tier markers.** Every row whose `Tier` is T1 carries the `@architect` inflection marker. A
       T1 row without it is surfaced for reconciliation (re-shard or user decision) before the loop
       starts; never ignore the tier and never change the worker model.
@@ -55,9 +54,12 @@ This reference is for code delivery. Route the PLAN first as directed by the `mu
    the tree matches a recorded checkpoint, resume as it directs. Otherwise the tree must be clean,
    including PLAN: any dirty file means a prior session or ledger commit did not land, so refuse and
    surface; never stomp uncommitted work, and never `git reset`, `git stash`, or commit drift to
-   manufacture a baseline. One exception: if PLAN is dirty only because it was just sharded or
-   ledger-initialized and never committed, commit it first via `@committer` ("Initialize PLAN
-   ledger") to establish the baseline.
+   manufacture a baseline. One exception, the campaign-start baseline: if the only dirty or
+   untracked paths are PLAN and its parent ROADMAP, left uncommitted by construction, sharding,
+   reconciliation, or the initializations above, commit exactly those paths first in one
+   `@committer` dispatch (default `strict` mode; `EXPECTED FILES`: those paths; title "Initialize
+   PLAN ledger", plus " and ROADMAP" when it is included). The commit precedes the first dispatch.
+   The driver only commits the ROADMAP; it never writes it.
 
 ## The loop
 

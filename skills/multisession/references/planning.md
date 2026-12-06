@@ -132,6 +132,17 @@ requirements are in `paired-units.md`; load it when a row is selected.
   evidenced negative result can fulfil an experiment. Report demonstrated results, residual
   uncertainty, and deferred work separately; delegation does not waive owed validation.
 
+## Committing campaign documents
+
+`/roadmap/construct` and `/plan/shard` end here, so `/plan/run` starts from a clean tree. After the
+review pause, draft the commit message (`AGENTS.md` git conventions) and gate it with the Question
+tool. On approval delegate to `@committer`: the approved text as `COMMIT MESSAGE (verbatim)`; the
+documents this command wrote (ROADMAP, PLAN, seeded project `AGENTS.md`) as `EXPECTED FILES`;
+`STAGING MODE` `strict` only when they are every dirty path, else `exact`; `CO_AUTHOR` yourself
+(identity per `AGENTS.md`). If declined or refused, leave the tree dirty and report; the run's
+preflight baselines PLAN and ROADMAP. Never commit anything else or push. A private review draft is
+never committed here (`review.md` owns persistence).
+
 ## ROADMAP construction (`/roadmap/construct`)
 
 Construction is a dialogue, not a procedure. Establish the campaign kind; stop on an unsupported
@@ -158,10 +169,10 @@ Use the Question tool for load-bearing choices (sub-track boundaries, dependency
 substrate), not silent decisions.
 
 Output: show the proposed ROADMAP (shape in `plan-format.md`) as a fenced block; confirm via the
-Question tool before writing; write it and pause for review; suggest the next sharding step.
-Command writes are limited to `docs/ROADMAP.md` (and, on approval, an `IDEAS.md`/NOTES capture).
-For private review drafts, follow `review.md` for output and persistence. Never shard,
-execute, or commit code.
+Question tool before writing; write it and pause for review; commit it (Committing campaign
+documents); suggest the next sharding step. Command writes are limited to `docs/ROADMAP.md` (and,
+on approval, an `IDEAS.md`/NOTES capture). For private review drafts, follow `review.md` for output
+and persistence. Never shard, execute, or commit code.
 
 Three questions stay open; do not resolve them here. Surface evidence bearing on them as a
 `CAPTURE-CANDIDATE` for the `IDEAS.md` "Agent hierarchy" theme: whether the iterate loop should
@@ -174,7 +185,8 @@ and next sharding step.
 ## Sharding (`/plan/shard`)
 
 Turns a ROADMAP, prose plan, or design statement into `docs/PLAN.md`, then pauses for review. The
-command selects `@architect` (T1). It never executes a PLAN or commits. Preserve the source's kind;
+command selects `@architect` (T1). It never executes a PLAN and commits only the campaign
+documents. Preserve the source's kind;
 for free-form intent establish it before choosing a format. A review finding is not authorization
 to shard linked code delivery. Stop on an unsupported kind.
 
@@ -284,6 +296,7 @@ one dialogue: elicit intent → propose sub-track decomposition → confirm → 
    behind the same confirm gate (a prompted write outside `@architect`'s auto-allowed docs).
 5. Surface any durable roadmap-level fact not already folded in as a `CAPTURE-CANDIDATE` for the
    ROADMAP or NOTES.
+6. Commit the written documents (Committing campaign documents).
 
 Command writes are limited to `docs/PLAN.md`, boundary reconciliation of `docs/ROADMAP.md`, and
 approved captures and code seeds as above. For private review drafts, follow `review.md`

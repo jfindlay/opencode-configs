@@ -134,14 +134,19 @@ requirements are in `paired-units.md`; load it when a row is selected.
 
 ## Committing campaign documents
 
-`/roadmap/construct` and `/plan/shard` end here, so `/plan/run` starts from a clean tree. After the
-review pause, draft the commit message (`AGENTS.md` git conventions) and gate it with the Question
-tool. On approval delegate to `@committer`: the approved text as `COMMIT MESSAGE (verbatim)`; the
-documents this command wrote (ROADMAP, PLAN, seeded project `AGENTS.md`) as `EXPECTED FILES`;
-`STAGING MODE` `strict` only when they are every dirty path, else `exact`; `CO_AUTHOR` yourself
-(identity per `AGENTS.md`). If declined or refused, leave the tree dirty and report; the run's
-preflight baselines PLAN and ROADMAP. Never commit anything else or push. A private review draft is
-never committed here (`review.md` owns persistence).
+A private review draft is never committed here (`review.md` owns persistence).
+
+After `/roadmap/construct` or `/plan/shard` writes the approved documents, inspect the diff.
+Use a Question as the review pause: show the paths this command wrote and the proposed commit
+message, and offer **Reviewed — commit**, **Revise**, or **Hold**. Write approval is not commit
+approval. For Revise, preview the changes and confirm before writing again. For Hold, stop.
+
+On commit approval, dispatch using `agents/committer.md` § Expected input from the caller.
+Use the project root as `Working directory` and derive `SESSION CONTRACT` from the approved
+document changes, not the future work they describe. `EXPECTED FILES` lists only the documents
+this command wrote. Use `strict` if those are all dirty paths, otherwise `exact`. Pass the
+approved message verbatim and attribute the content per `AGENTS.md`. If the worker refuses,
+leave the tree dirty and report. Never commit anything else or push.
 
 ## ROADMAP construction (`/roadmap/construct`)
 
@@ -169,7 +174,7 @@ Use the Question tool for load-bearing choices (sub-track boundaries, dependency
 substrate), not silent decisions.
 
 Output: show the proposed ROADMAP (shape in `plan-format.md`) as a fenced block; confirm via the
-Question tool before writing; write it and pause for review; commit it (Committing campaign
+Question tool before writing; write it; review and commit it (Committing campaign
 documents); suggest the next sharding step. Command writes are limited to `docs/ROADMAP.md` (and,
 on approval, an `IDEAS.md`/NOTES capture). For private review drafts, follow `review.md` for output
 and persistence. Never shard, execute, or commit code.
@@ -291,12 +296,12 @@ one dialogue: elicit intent → propose sub-track decomposition → confirm → 
    re-shard mode) as fenced blocks.
 2. Confirm via the Question tool before writing either; the write is a checkpoint, not a unilateral
    act.
-3. Write the ROADMAP (if reconciled), then the PLAN. Pause for review. Do not run `/plan/run`.
+3. Write the ROADMAP (if reconciled), then the PLAN. Do not run `/plan/run`.
 4. For code, seed the project's `AGENTS.md` with the register rule per `artifact-hygiene.md`,
    behind the same confirm gate (a prompted write outside `@architect`'s auto-allowed docs).
 5. Surface any durable roadmap-level fact not already folded in as a `CAPTURE-CANDIDATE` for the
    ROADMAP or NOTES.
-6. Commit the written documents (Committing campaign documents).
+6. Review and commit the written documents (Committing campaign documents).
 
 Command writes are limited to `docs/PLAN.md`, boundary reconciliation of `docs/ROADMAP.md`, and
 approved captures and code seeds as above. For private review drafts, follow `review.md`

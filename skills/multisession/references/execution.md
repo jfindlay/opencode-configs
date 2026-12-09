@@ -134,6 +134,28 @@ before gating or capsuling it, compare the stash list and read the return's owne
 Accepted returns with valid evidence records proceed to step 4; the driver does not rerun a
 completed check whose evidence is valid.
 
+### 3b. Bounded runbook dispatch (opt-in)
+
+Only when the project PLAN explicitly calls for a bounded runbook and per-row handoffs would lose
+state or operator time. Otherwise rows keep the default one-fork-per-row dispatch.
+
+- **Dispatch.** Fork one foreground worker for the eligible steps inside the PLAN-declared
+  execution scope. The prompt carries the runbook, the scope, the continue and stop conditions, and
+  the evidence destination, plus the REGISTER and WORKER HYGIENE blocks where the worker edits
+  files.
+- **Conduct.** The worker performs routine steps without prompting; batching is of work, never of
+  approvals. A required observation, authorization, or decision is asked directly in the PLAN
+  session when the worker can; otherwise the driver relays the question once and resumes the same
+  child with the answer. Combine questions only when no earlier answer can change a later
+  authorization.
+- **Return** before a change of scope, an independent or cold review, or an unexpected finding that
+  needs adjudication. The worker returns the outcome, evidence references, unresolved issues and
+  discoveries, and proposed revisions; the driver routes them through 3a, the discovery check, and
+  the existing reporting and closeout path.
+
+It overrides no role or authority, gate, or verification requirement, and adds no agent or plan
+kind.
+
 ### 4. Gate (mechanical; driver only)
 
 Runs once per row after its dispatch and 3a: for an `(F/C)` row, once after C, against the combined
